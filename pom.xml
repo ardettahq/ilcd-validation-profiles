@@ -19,6 +19,7 @@
         <module>ef/1.0</module>
         <module>ef/2.0</module>
         <module>ef/3.0</module>
+        <module>epd/1.0</module>
     </modules>
 
 </project>
