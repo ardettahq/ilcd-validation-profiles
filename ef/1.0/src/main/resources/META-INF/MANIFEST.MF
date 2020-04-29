@@ -1,0 +1,18 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.7.1
+Created-By: com.okworx.ilcd.validation.util.ReferenceListCreator 1.4.0
+
+Name: ILCD-Validator-Profile
+Profile-Name: Environmental Footprint (EF) 
+Profile-Version: 1.0.9e
+Profile-ILCD-Validation-Version: 1.3
+Profile-SchemasPath: eu/europa/ec/jrc/lca/ilcd/schemas
+Profile-Schemas: ILCD_ProcessDataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDataSet.xsd,ILCD_FlowPropertyDataSet.xsd,ILCD_UnitGroupDataSet.xsd,ILCD_SourceDataSet.xsd,ILCD_ContactDataSet.xsd,ILCD_LifeCycleModelDataSet.xsd
+Profile-Categories: eu/europa/ec/jrc/lca/ilcd/categories/ILCDClassification.xml
+Profile-StylesheetsPath: eu/europa/ec/jrc/lca/ilcd/stylesheets
+Profile-ValidationStylesheet: validate.xsl
+Profile-Reference: eu/europa/ec/jrc/lca/ilcd/reference
+Profile-ReferenceElementaryFlows: EF_elementary_flows_06_2017_rev1.8.9ter.ser.z
+Profile-ReferenceObjectsOther: EF_reference_objects_rev1.8.9ter.ser.z
+
+
