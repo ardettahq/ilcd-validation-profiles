@@ -1,0 +1,14 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.okworx.ilcd.validation-profiles</groupId>
+    <artifactId>ef-3.0</artifactId>
+    <version>3.0.3</version>
+    <packaging>jar</packaging>
+
+    <parent>
+        <groupId>com.okworx.ilcd.validation-profiles</groupId>
+        <artifactId>ilcd-validation-profiles</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../..</relativePath>
+    </parent>
+</project>

@@ -5,10 +5,6 @@
     <version>1.0.9e</version>
     <packaging>jar</packaging>
 
-<!--    <build>-->
-<!--        <finalName>EF_profile_${project.version}</finalName>-->
-<!--    </build>-->
-
     <parent>
         <groupId>com.okworx.ilcd.validation-profiles</groupId>
         <artifactId>ilcd-validation-profiles</artifactId>
