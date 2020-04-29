@@ -17,6 +17,7 @@
 
     <modules>
         <module>ef/1.0</module>
+        <module>ef/2.0</module>
     </modules>
 
 </project>
