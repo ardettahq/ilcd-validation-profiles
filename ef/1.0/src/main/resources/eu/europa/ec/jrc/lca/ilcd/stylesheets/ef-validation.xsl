@@ -8,10 +8,6 @@
 
     <xsl:import href="common.xsl"/>
     
-    <xsl:param name="regionalizationLocations">
-        <xsl:copy-of select="document('EF_Regionalization_Locations_Reference.xml')"/>
-    </xsl:param>
-    
      <xsl:template name="checkFieldsProcessEF">
         
          <xsl:call-template name="checkDQI">
@@ -35,8 +31,6 @@
          <xsl:call-template name="checkDQI">
              <xsl:with-param name="indicatorName" select="'Overall quality'"/>
          </xsl:call-template>
-         
-         <xsl:call-template name="checkLocationsForFlowRegionalization"/>
          
     </xsl:template>
 
@@ -71,42 +65,5 @@
         
     </xsl:template>
 
-
-    <!-- all datasets: locations -->
-
-    <xsl:template name="checkLocationsForFlowRegionalization">
-    
-        <xsl:for-each select="/process:processDataSet/process:exchanges/process:exchange/process:location">
-            
-            <xsl:call-template name="checkLocationSpecial">
-                <xsl:with-param name="messageSuffix" select="'exchange'"/>
-            </xsl:call-template>
-            
-        </xsl:for-each>
-        
-        
-    </xsl:template>
-
-
-    
-
-
-
-
-    <xsl:template name="checkLocationSpecial">
-        <xsl:param name="messageSuffix"/>
-        
-        <xsl:variable name="presentLocation" select="."/>
-        
-        <xsl:if test="count(exslt:node-set($regionalizationLocations)/locations:ILCDLocations/locations:location[@value=$presentLocation])=0 and $presentLocation!=''">
-            <xsl:call-template name="validationEvent">
-                <xsl:with-param name="type" select="'error'"/>
-                <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
-                <xsl:with-param name="message">Location "<xsl:value-of select="."/>" is not valid for <xsl:value-of select="$messageSuffix"/></xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
-        
-        
-    </xsl:template>
     
 </xsl:stylesheet>
