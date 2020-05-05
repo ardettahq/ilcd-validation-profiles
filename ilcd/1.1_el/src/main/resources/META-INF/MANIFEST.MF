@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.7.1
+Created-By: 
+
+Name: ILCD-Validator-Profile
+Profile-Name: ILCD 1.1 Entry Level (EL)
+Profile-Version: 1.0.6
+Profile-ILCD-Validation-Version: 1.5
+Profile-Description: ILCD Entry Level (EL) with ILCD ref. flows Aug 2016
+Profile-ActiveAspects: Links,Reference Flows,XML Schema Validity,Custom Validity
+Profile-SchemasPath: eu/europa/ec/jrc/lca/ilcd/schemas
+Profile-Schemas: ILCD_ProcessDataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDataSet.xsd,ILCD_FlowPropertyDataSet.xsd,ILCD_UnitGroupDataSet.xsd,ILCD_SourceDataSet.xsd,ILCD_ContactDataSet.xsd,ILCD_LifeCycleModelDataSet.xsd
+Profile-Categories: eu/europa/ec/jrc/lca/ilcd/categories/ILCDClassification.xml
+Profile-StylesheetsPath: eu/europa/ec/jrc/lca/ilcd/stylesheets
+Profile-ValidationStylesheet: validate.xsl
+Profile-Reference: eu/europa/ec/jrc/lca/ilcd/reference
+Profile-ReferenceElementaryFlows: ILCD_ref_elementary_flows_august_2016_with_exceptions4PEF_update1.ser.z
+
+
