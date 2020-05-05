@@ -1,3 +1,8 @@
+## 3.0.4
+
+- fix syntax issue in profile specific rules stylesheet
+
+
 ## 3.0.3
 
 - add technical and semantic change logs  
