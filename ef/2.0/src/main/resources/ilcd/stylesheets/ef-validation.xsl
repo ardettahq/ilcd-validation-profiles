@@ -15,7 +15,7 @@
      <xsl:template name="checkFieldsProcessEF">
 
 		<!--  check DQI declarations only for datasets which are not declared as "EF non-primary supporting data set" -->
-		<xsl:if test="not(process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = '2f8a3ebd-befc-4ea9-a6de-34bb6d426d2f'])"/>">
+		<xsl:if test="not(process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = '2f8a3ebd-befc-4ea9-a6de-34bb6d426d2f'])">
 			<xsl:call-template name="checkDQI">
 			    <xsl:with-param name="indicatorName" select="'Technological representativeness'"/>
 			</xsl:call-template>
