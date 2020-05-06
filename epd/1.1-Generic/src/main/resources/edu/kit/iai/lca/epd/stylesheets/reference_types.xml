@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ILCD Format Version 1.1_SNAPSHOT Tools Build 1016 -->
+<!-- extended for EPD Extensions 1.2 -->
+<!-- 
+        Here is the code for checking the type of all references:
+        
+           local-name()='referenceToCommissioner'          
+        or local-name()='referenceToComplementingProcess' 
+        or local-name()='referenceToCompleteReviewReport'             
+        or local-name()='referenceToComplianceSystem' 
+        or local-name()='referenceToContact'             
+        or local-name()='referenceToConvertedOriginalDataSetFrom' 
+        or local-name()='referenceToDataHandlingPrinciples' 
+        or local-name()='referenceToDataSetFormat' 
+        or local-name()='referenceToDataSetUseApproval' 
+        or local-name()='referenceToDataSource' 
+        or local-name()='referenceToEntitiesWithExclusiveAccess' 
+        or local-name()='referenceToExternalDocumentation'             
+        or local-name()='referenceToFlowDataSet' 
+        or local-name()='referenceToFlowPropertyDataSet' 
+        or local-name()='referenceToIncludedProcesses' 
+        or local-name()='referenceToIncludedSubMethods' 
+        or local-name()='referenceToLCAMethodDetails' 
+        or local-name()='referenceToLCIAMethodDataSet' 
+        or local-name()='referenceToLogo' 
+        or local-name()='referenceToNameOfReviewerAndInstitution' 
+        or local-name()='referenceToOriginalEPD'
+        or local-name()='referenceToOwnershipOfDataSet' 
+        or local-name()='referenceToPersonOrEntityEnteringTheData' 
+        or local-name()='referenceToPersonOrEntityGeneratingTheDataSet' 
+        or local-name()='referenceToPrecedingDataSetVersion' 
+        or local-name()='referenceToPrecedingDataSetVersion' 
+        or local-name()='referenceToPublisher' 
+        or local-name()='referenceToReferenceUnitGroup' 
+        or local-name()='referenceToRegistrationAuthority' 
+        or local-name()='referenceToSource' 
+        or local-name()='referenceToSupportedImpactAssessmentMethods' 
+        or local-name()='referenceToTechnicalSpecification' 
+        or local-name()='referenceToTechnologyFlowDiagrammOrPicture' 
+        or local-name()='referenceToTechnologyPictogramme' 
+        or local-name()='referenceToUnchangedRepublication'
+        or local-name()='referenceToVendor'
+        or local-name()='isA'
+-->
+<referenceTypes>
+    <reference name="referenceToCommissioner">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToComplementingProcess">
+        <dataset type="process data set"/>
+    </reference>
+    <reference name="referenceToCompleteReviewReport">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToComplianceSystem">
+        <dataset type="source data set" subReference="no"/>
+    </reference>
+    <reference name="referenceToContact">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToConvertedOriginalDataSetFrom">
+        <dataset type="source data set" subReference="no"/>
+    </reference>
+    <reference name="referenceToDataHandlingPrinciples">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToDataSetFormat">
+        <dataset type="source data set" subReference="no"/>
+    </reference>
+    <reference name="referenceToDataSetUseApproval">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToDataSource">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToEntity">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToEntitiesWithExclusiveAccess">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToExternalDocumentation">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToFlowDataSet">
+        <dataset type="flow data set"/>
+    </reference>
+    <reference name="referenceToFlowPropertyDataSet">
+        <dataset type="flow property data set"/>
+    </reference>
+    <reference name="referenceToIncludedMethods">
+        <dataset type="LCIA method data set"/>
+    </reference>
+    <reference name="referenceToIncludedNormalisationDataSets">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToIncludedProcesses">
+        <dataset type="process data set"/>
+    </reference>
+    <reference name="referenceToIncludedSubMethods">
+        <dataset type="LCIA method data set"/>
+    </reference>
+    <reference name="referenceToIncludedWeightingDataSets">
+        <dataset type="source data set"/>
+    </reference>
+    <reference name="referenceToLCAMethodDetails">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToLCIAMethodDataSet">
+        <dataset type="LCIA method data set"/>
+    </reference>
+    <reference name="referenceToLCIAMethodFlowDiagrammOrPicture">
+        <dataset type="source data set"/>
+    </reference>
+    <reference name="referenceToLogo">
+        <dataset type="source data set" subReference="no"/>
+    </reference>
+    <reference name="referenceToMethodologyFlowChart">
+        <dataset type="source data set"/>
+    </reference>
+    <reference name="referenceToModelSource">
+        <dataset type="source data set"/>
+    </reference>
+    <reference name="referenceToNameOfReviewerAndInstitution">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToOriginalEPD">
+        <dataset type="source data set"/>
+    </reference>
+    <reference name="referenceToOwnershipOfDataSet">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToPersonOrEntityEnteringTheData">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToPersonOrEntityGeneratingTheDataSet">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToPrecedingDataSetVersion">
+        <dataset type="SELF"/>
+    </reference>
+    <reference name="referenceToPublisher">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceQuantity">
+        <dataset type="flow property data set"/>
+    </reference>
+    <reference name="referenceToRawDataDocumentation">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToReferenceUnitGroup">
+        <dataset type="unit group data set"/>
+    </reference>
+    <reference name="referenceToRegistrationAuthority">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="referenceToSource">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToSupportedImpactAssessmentMethods">
+        <dataset type="LCIA method data set"/>
+    </reference>
+    <reference name="referenceToTechnicalSpecification">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToTechnologyFlowDiagrammOrPicture">
+        <dataset type="source data set" subReference="no"/>
+    </reference>
+    <reference name="referenceToTechnologyPictogramme">
+        <dataset type="source data set" subReference="no"/>
+    </reference>
+    <reference name="referenceToUnchangedRepublication">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToUsableNormalisationDataSets">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToUsableWeightingDataSets">
+        <dataset type="source data set" subReference="yes"/>
+    </reference>
+    <reference name="referenceToVendor">
+        <dataset type="contact data set"/>
+    </reference>
+    <reference name="isA">
+        <dataset type="flow data set"/>
+    </reference>
+</referenceTypes>
