@@ -20,17 +20,9 @@
     </licenses>
 
     <modules>
-        <module>ef/1.0</module>
-        <module>ef/2.0</module>
-        <module>ef/3.0</module>
-        <module>epd/1.1</module>
-        <module>epd/1.1-Generic</module>
-        <module>epd/1.1-IBU.data</module>
-        <module>epd/1.1-Italy</module>
-        <module>epd/1.1-Norway</module>
-        <module>epd/1.1-OEKOBAUDAT</module>
-        <module>ilcd/1.1</module>
-        <module>ilcd/1.1_el</module>
+        <module>ef</module>
+        <module>epd</module>
+        <module>ilcd</module>
     </modules>
 
     <build>
