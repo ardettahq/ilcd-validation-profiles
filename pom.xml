@@ -37,9 +37,14 @@
                     <configuration>
                         <archive>
                             <manifestFile>${project.basedir}/src/main/resources/META-INF/MANIFEST.MF</manifestFile>
-                            <manifestEntries>
-                                <Profile-Version>${project.version}</Profile-Version>
-                            </manifestEntries>
+                            <manifestSections>
+                                <manifestSection>
+                                    <name>ILCD-Validator-Profile</name>
+                                    <manifestEntries>
+                                        <Profile-Version>${project.version}</Profile-Version>
+                                    </manifestEntries>
+                                </manifestSection>
+                            </manifestSections>
                         </archive>
                     </configuration>
                 </plugin>
