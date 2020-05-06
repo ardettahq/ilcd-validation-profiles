@@ -1,0 +1,18 @@
+Manifest-Version: 1.0
+Created-By: 
+
+Name: ILCD-Validator-Profile
+Profile-Name: EPD 1.1 EPD Norway
+Profile-ILCD-Validation-Version: 1.4
+Profile-Description: ILCD+EPD for EPD Norway 
+Profile-SchemasPath: edu/kit/iai/lca/epd/schemas
+Profile-Schemas: EPD_DataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDataSet.xsd,ILCD_FlowPropertyDataSet.xsd,ILCD_UnitGroupDataSet.xsd,ILCD_SourceDataSet.xsd,ILCD_ContactDataSet.xsd
+Profile-Categories: edu/kit/iai/lca/epd/categories/EPDNorge_Categories.xml
+Profile-StylesheetsPath: edu/kit/iai/lca/epd/stylesheets
+Profile-ValidationStylesheet: epd-validation.xsl
+Profile-Reference: edu/kit/iai/lca/epd/reference
+Profile-ReferenceElementaryFlows: EPD_elementary_flows_03_2018.ser.z
+Profile-ReferenceObjectsOther: EPD_reference_objects_03_2018.ser.z
+
+
+

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<CategorySystem xmlns="http://lca.jrc.it/ILCD/Categories" xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   name="EPDNorge">
+   <categories dataType="Process">
+      <category id="f0167df9-d436-462f-9969-0234c152f514" name="Bygg">
+         <category id="67dd3145-6d07-4939-8373-297d512803ca" name="Asfalt og pukk"/>
+         <category id="f107d200-244c-4c4b-9a14-0c2264316bc2" name="Betongvarer"/>
+         <category id="b62839d7-773e-4d04-a140-6c50fde89bf7" name="Byggevarer GreenEMAS"/>
+         <category id="266c796d-afa0-43b2-828a-19e5696c7076" name="Bygningsplater"/>
+         <category id="87143e56-9c1c-49d6-8b2f-6611a362bf3a" name="Dører og vinduer"/>
+         <category id="5f9bb6d4-bbcb-4238-b8ff-80395398c260" name="Eksplosiver"/>
+         <category id="467a2230-9634-4bad-a614-021a59d19eb1" name="Fasade tak membraner"/>
+         <category id="6cf99d9f-7e16-4747-83c3-6e86a60b2ff3" name="Ferdig betong"/>
+         <category id="83945e2c-a781-43c9-aa4a-b8f54657cdb0" name="Fiberarmering"/>
+         <category id="17ab1ac0-48a6-49e2-98e8-d68e08e9651d" name="Gulvbelegg"/>
+         <category id="689ab03a-6320-42cf-9b5b-d5040b6cc918" name="Heltreprodukter"/>
+         <category id="daa889fc-3d34-43d1-b6f6-a3927c8911cd" name="Isolasjon"/>
+         <category id="32d99d69-941e-4d1b-a17e-03e2f0570f5e" name="Kjemikalier"/>
+         <category id="027fcbb8-e7e8-4f4b-b293-58f42a5d3053" name="Mørtel"/>
+         <category id="f1db352e-32d1-4e79-8d9f-2f036d20c4d5" name="Naturstein"/>
+         <category id="39ca9b7e-d4d6-4ac2-9e3b-788dcd7ec0c4" name="Rørsystemer"/>
+         <category id="6c50ed4d-b856-4318-a2ce-347aa003fe1f" name="Sement"/>
+         <category id="992467c5-eec4-4d69-88ba-672f1a896481" name="Stålkonstruksjoner"/>
+         <category id="d472c91e-b5a9-43c8-bd06-115d9c5755b8" name="Takbelegg / Membraner"/>
+         <category id="071f9a38-08af-4ee5-909a-9884e93816c0" name="Teknisk-kjemiske byggevareprodukter"/>
+      </category>
+      <category id="10ff992f-ed7a-4770-b1b6-842b21b933be" name="Emballasje"/>
+      <category id="26f38886-b026-42f6-b860-1a784a381659" name="Energi"/>
+      <category id="f6d76afc-f96a-4850-acfa-e06b9761eba1" name="Kjemikalier"/>
+      <category id="33f8c8c0-fb3e-4bc7-a14d-5a62be90b8e9" name="Møbel">
+         <category id="100be240-d311-4943-a46b-8757ce05b611" name="Bord"/>
+         <category id="2997a752-07c6-47a8-af08-019f41a0e282" name="Platemøbler"/>
+         <category id="500e5d45-ee89-43e1-ad20-3f79f4d79a04" name="Sittemøbler"/>
+      </category>
+   </categories>
+</CategorySystem>
