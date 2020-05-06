@@ -1,0 +1,45 @@
+1.0.0
+
+- the following fields must be present:
+	UUID
+	name
+	reference to reference flow (section quantitative reference)
+	reference year
+	data set valid until
+	location
+	technology description
+	technical purpose
+	reviewer name and institution
+	dataset version
+	date of last revision
+	owner of dataset
+
+- classification must comply with ÖKOBAUDAT categories
+
+- type of dataset must be "EPD"
+ 
+- subtype must be one of 'generic dataset','representative dataset','average dataset','specific dataset','template dataset'
+
+- compliance to 15804 compliance system must be declared
+
+- reference to dataset format: both 'ILCD format 1.1' and 'EPD Data Format Extensions' must be declared
+
+- all indicators must be present
+
+- module name must be one of A1|A2|A3|A4|A5|A1-A3|B1|B2|B3|B4|B5|B6|B7|C1|C2|C3|C4|D
+
+- warning if for a product flow no material properties have been declared (DIFFERENCE TO OEKOBAUDAT PROFILE)
+
+- warning if any indicator value for modules A1,A2,A3,A1-A3 is negative except for GWP/POPC/CRU/MFR/MER/EEx
+
+
+- error if classId attribute for category (e.g. "2.13.01") is not present
+
+
+- the name of the required material property has been corrected to be "gross density"
+
+
+- error if module D is declared, but no module C
+
+- error if not at least 3 category levels are present
+
