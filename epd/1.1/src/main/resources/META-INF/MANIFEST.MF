@@ -3,7 +3,6 @@ Created-By:
 
 Name: ILCD-Validator-Profile
 Profile-Name: EPD 1.1
-Profile-Version: 1.0.31
 Profile-ILCD-Validation-Version: 1.5
 Profile-Description: ILCD+EPD with additional rules and categories for OEKOBAU.DAT 
 Profile-ActiveAspects: Links,XML Schema Validity,Custom Validity,Categories

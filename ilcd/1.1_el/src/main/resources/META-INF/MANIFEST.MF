@@ -4,7 +4,6 @@ Created-By:
 
 Name: ILCD-Validator-Profile
 Profile-Name: ILCD 1.1 Entry Level (EL)
-Profile-Version: 1.0.6
 Profile-ILCD-Validation-Version: 1.5
 Profile-Description: ILCD Entry Level (EL) with ILCD ref. flows Aug 2016
 Profile-ActiveAspects: Links,Reference Flows,XML Schema Validity,Custom Validity

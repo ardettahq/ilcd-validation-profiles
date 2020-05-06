@@ -4,7 +4,6 @@ Created-By: com.okworx.ilcd.validation.util.ReferenceListCreator 1.4.0
 
 Name: ILCD-Validator-Profile
 Profile-Name: Environmental Footprint (EF) 3.0
-Profile-Version: 3.0.4
 Profile-ILCD-Validation-Version: 1.6
 Profile-Description: for Environmental Footprint (EF) 3.0 flow list with eILCD 1.0
 Profile-Changelog-Semantic: Changes_Rules.md

@@ -8,6 +8,10 @@
     <description>A Java library for performing technical validation of data in ILCD data format.</description>
     <url>https://bitbucket.org/okusche/ilcdvalidation</url>
 
+    <properties>
+        <mavenJarPluginVersion>3.2.0</mavenJarPluginVersion>
+    </properties>
+
     <licenses>
         <license>
             <name>GNU Lesser General Public License</name>
@@ -24,4 +28,22 @@
         <module>ilcd/1.1_el</module>
     </modules>
 
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <configuration>
+                        <archive>
+                            <manifestFile>${project.basedir}/src/main/resources/META-INF/MANIFEST.MF</manifestFile>
+                            <manifestEntries>
+                                <Profile-Version>${project.version}</Profile-Version>
+                            </manifestEntries>
+                        </archive>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
