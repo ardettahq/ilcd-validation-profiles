@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Created-By: 
+
+Name: ILCD-Validator-Profile
+Profile-Name: Test-add-categories
+Profile-ILCD-Validation-Version: 1.5
+Profile-Description: Test profile with CPC categories 
+Profile-ActiveAspects: Links,XML Schema Validity,Custom Validity,Categories
+Profile-Categories: com/okworx/test/add_categories/categories/CPC_2_1.xml
+
+
+

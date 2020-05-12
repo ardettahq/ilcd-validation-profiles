@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Created-By: 
+
+Name: ILCD-Validator-Profile
+Profile-Name: test-add-stylesheet
+Profile-ILCD-Validation-Version: 1.5
+Profile-Description: Test profile with extra profile specific rules (stylesheet) 
+Profile-StylesheetsPath: com/okworx/test
+Profile-ValidationStylesheet: test-validation.xsl
+
+
+
