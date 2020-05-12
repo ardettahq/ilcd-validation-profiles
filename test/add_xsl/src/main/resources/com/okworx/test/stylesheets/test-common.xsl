@@ -25,7 +25,6 @@
             <xsl:with-param name="type" select="'Validation'"/>
             <xsl:with-param name="eventType" select="$type"/>
             <xsl:with-param name="message" select="$message"/>
-            <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
         </xsl:call-template>
     </xsl:template>
 
