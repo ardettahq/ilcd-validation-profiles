@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Created-By: 
+
+Name: ILCD-Validator-Profile
+Profile-Name: Test-add-schema
+Profile-ILCD-Validation-Version: 1.5
+Profile-Description: Test profile with extension of ILCD schemas (DQI ext.) 
+Profile-ActiveAspects: XML Schema Validity
+Profile-SchemasPath: com/okworx/test
+Profile-Schemas: ILCD_ProcessDataSet.xsd
+Profile-Include-1-Jar: test-base.jar
+Profile-Include-1-Select: Schemas, ValidationStylesheet

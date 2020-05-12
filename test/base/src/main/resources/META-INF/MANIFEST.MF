@@ -11,8 +11,7 @@ Profile-Schemas: ILCD_ProcessDataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDat
 Profile-StylesheetsPath: com/okworx/test
 Profile-ValidationStylesheet: test-validation.xsl
 Profile-Reference: com/okworx/test
-Profile-ReferenceElementaryFlows: EPD_elementary_flows_03a_2019.ser.z
-Profile-ReferenceObjectsOther: EPD_reference_objects_03a_2019.ser.z
+Profile-ReferenceObjectsOther: EF_reference_objects_rev3.0.ser.z
 
 
 
