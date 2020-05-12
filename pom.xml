@@ -23,6 +23,7 @@
         <module>ef</module>
         <module>epd</module>
         <module>ilcd</module>
+        <module>test</module>
     </modules>
 
     <build>

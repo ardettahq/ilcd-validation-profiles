@@ -1,0 +1,19 @@
+Manifest-Version: 1.0
+Created-By: 
+
+Name: ILCD-Validator-Profile
+Profile-Name: Test
+Profile-ILCD-Validation-Version: 1.5
+Profile-Description: ILCD+EPD with additional rules and categories for OEKOBAU.DAT 
+Profile-ActiveAspects: Links,XML Schema Validity,Custom Validity,Categories
+Profile-SchemasPath: edu/kit/iai/lca/epd/schemas
+Profile-Schemas: EPD_DataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDataSet.xsd,ILCD_FlowPropertyDataSet.xsd,ILCD_UnitGroupDataSet.xsd,ILCD_SourceDataSet.xsd,ILCD_ContactDataSet.xsd
+Profile-Categories: edu/kit/iai/lca/epd/categories/OEKOBAU.DAT_Categories.xml
+Profile-StylesheetsPath: edu/kit/iai/lca/epd/stylesheets
+Profile-ValidationStylesheet: epd-validation.xsl
+Profile-Reference: edu/kit/iai/lca/epd/reference
+Profile-ReferenceElementaryFlows: EPD_elementary_flows_03a_2019.ser.z
+Profile-ReferenceObjectsOther: EPD_reference_objects_03a_2019.ser.z
+
+
+
