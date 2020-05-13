@@ -12,6 +12,14 @@
         <relativePath>..</relativePath>
     </parent>
 
+    <dependencies>
+        <dependency>
+            <groupId>com.okworx.ilcd.validation-profiles</groupId>
+            <artifactId>test-base</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
+    </dependencies>
+
      <build>
         <plugins>
             <plugin>
@@ -29,7 +37,7 @@
                             <includeScope>runtime</includeScope>
                             <stripVersion>true</stripVersion>
                             <outputDirectory>${project.basedir}/target/jar-content/includes/</outputDirectory>
-                            <stripVersion>false</stripVersion>
+                            <stripVersion>true</stripVersion>
                         </configuration>
                     </execution>
                 </executions>
