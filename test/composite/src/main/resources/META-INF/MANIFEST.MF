@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+Created-By: 
+
+Name: ILCD-Validator-Profile
+Profile-Name: test-composite
+Profile-ILCD-Validation-Version: 1.5
+Profile-Description: Test composite profile with extra profile specific rules (stylesheet) 
+Profile-StylesheetsPath: com/okworx/test
+Profile-ValidationStylesheet: test-validation.xsl
+Profile-Include-1-Jar: test-base.jar
+Profile-Include-1-Select: Schemas, Stylesheet
+Profile-Include-2-Jar: test-add_xsl.jar
+Profile-Include-2-Select: Stylesheet
+

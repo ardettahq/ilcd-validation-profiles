@@ -18,5 +18,6 @@
         <module>add_refobjects</module>
         <module>add_xsl</module>
         <module>add_schema</module>
+        <module>composite</module>
     </modules>
 </project>
