@@ -25,7 +25,7 @@
     <xsl:template match="process:processDataSet">
         
         <xsl:call-template name="validationEvent">
-            <xsl:with-param name="message">This message is from test-validation.xsl in test-add-xsl</xsl:with-param>
+            <xsl:with-param name="message">This message is from test-validation-addxsl.xsl in test-add-xsl</xsl:with-param>
         </xsl:call-template>
         
     </xsl:template>

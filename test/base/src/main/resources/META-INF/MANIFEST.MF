@@ -4,12 +4,12 @@ Created-By:
 Name: ILCD-Validator-Profile
 Profile-Name: Test
 Profile-ILCD-Validation-Version: 1.5
-Profile-Description: Test profile with base ILCD schemas 
+Profile-Description: Test profile with base ILCD schemas and an XSLT stylesheet
 Profile-ActiveAspects: Links,XML Schema Validity,Custom Validity
-Profile-SchemasPath: com/okworx/test
+Profile-SchemasPath: com/okworx/test/schemas
 Profile-Schemas: ILCD_ProcessDataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDataSet.xsd,ILCD_FlowPropertyDataSet.xsd,ILCD_UnitGroupDataSet.xsd,ILCD_SourceDataSet.xsd,ILCD_ContactDataSet.xsd
-Profile-StylesheetsPath: com/okworx/test
-Profile-ValidationStylesheet: test-validation.xsl
+Profile-StylesheetsPath: com/okworx/test/stylesheets
+Profile-ValidationStylesheet: test-validation-base.xsl
 Profile-Reference: com/okworx/test
 Profile-ReferenceObjectsOther: EF_reference_objects_rev3.0.ser.z
 
