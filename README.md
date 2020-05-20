@@ -1,0 +1,94 @@
+## How profiles are organized
+
+There are basically three options to create a profile:
+
+- Independent: The profile does not reuse any other profile
+- Extend: The profile uses another profile and overwrites or/and extends files
+- Inclusion: The profile may has own properties / files but it also includes aspects of one or more other profiles
+
+### Independent
+
+An independent profile has all its configuration and files inside. The project structure is as follows:
+
+```
+├── src
+│   └── main
+│       └── resources
+│           ├── META-INF
+│           └── (...)
+
+```
+
+The MANIFEST.MF File is located inside `src/main/resources/META-INF`. The Manifest contains all properties of the profile.
+Every file that is referenced in the Manifest can be placed under the path `src/main/resources/`.
+
+The profile can then be build with maven `mvn install`. The configuration of the build process is done in the root pom,
+the only thing that needs be added is:
+
+```bash
+mvn archetype:generate \
+    -DarchetypeGroupId=com.okworx.ilcd.validation.profiles \
+    -DarchetypeArtifactId=generate-profile \
+    -DgroupdId=<group-id> \
+    -DartifactId=<artifact-id> \
+    -Dversion=<profile-version>
+```
+
+### Extend
+
+This option takes another profile and overwrites or adds new files to it. It extracts the parent profile and copies
+the files from the project over it.
+
+You can create a new profile of this type with following command: 
+
+```bash
+mvn archetype:generate \
+    -DarchetypeGroupId=com.okworx.ilcd.validation.profiles \
+    -DarchetypeArtifactId=generate-profile \
+    -DgroupdId=<group-id> \
+    -DartifactId=<artifact-id> \
+    -Dversion=<profile-version>
+    -DextendProfile=yes \
+    -DparentProfileGroupdId=<parent-profile-groupId> \
+    -DparentProfileArtifactId=<parent-profile-artifactId> \
+    -DparentProfileVersion=<parent-profile-version>
+```
+
+
+### Include
+
+This option bundles other profiles as included. This works by including the jars of the profiles into the final jar.
+You can select which aspects of the included profile will be executed. Aspects can be additive (every selected will be executed)
+or they will overwrite (the last selected will be used). The following table lists all aspects with its behavior:   
+
+| Aspect                    | Behavior  |
+|---------------------------|-----------|
+| Schema                    | additive  |
+| Categories                | overwrite |
+| ReferenceElementaryFlows  | overwrite |
+| ReferenceObjectsOther     | additive  |
+
+
+ ```bash
+mvn archetype:generate \
+    -DarchetypeGroupId=com.okworx.ilcd.validation.profiles \
+    -DarchetypeArtifactId=generate-profile \
+    -DgroupdId=<group-id> \
+    -DartifactId=<artifact-id> \
+    -Dversion=<profile-version>
+    -DincludeProfile=yes \
+    -DincludedProfileGroupdId=
+    -DincludedProfileArtifactId=
+    -DincludedProfileVersion= 
+ ```
+
+The configuration is only partly done automatically. You need to set the properties in the MANIFEST.MF file. Amongst other,
+you have to define which aspects of the included profile you want to include. The following is the relevant configuration
+of included profiles:
+
+```manifest
+Profile-Include-1-Jar: example-profile.jar #this is the filename of the jar (without version)
+Profile-Include-1-Select: Schemas, Stylesheet, ReferenceObjectsOther# comma separated list of the desired aspects
+```
+
+To include more profiles, add more entries to the Manifest (incremented number) and as dependency in the pom.xml. 
