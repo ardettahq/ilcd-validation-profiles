@@ -1,0 +1,23 @@
+Manifest-Version: 1.0
+Created-By: [REPLACEME]
+
+Name: ILCD-Validator-Profile
+Profile-Name: New Profile
+Profile-ILCD-Validation-Version: ${version}
+Profile-Description: [REPLACEME]
+Profile-ActiveAspects: [REPLACEME]
+Profile-SchemasPath: [REPLACEME]
+Profile-Schemas: [REPLACEME]
+Profile-StylesheetsPath: [REPLACEME]
+Profile-ValidationStylesheet: [REPLACEME]
+Profile-Reference: [REPLACEME]
+Profile-ReferenceElementaryFlows: [REPLACEME]
+Profile-ReferenceObjectsOther: [REPLACEME]
+#if (${includeProfiles} == 'yes')
+Profile-Include-1-Jar: ${includedProfileArtifactId}.jar
+Profile-Include-1-Select:
+#end
+
+
+
+
