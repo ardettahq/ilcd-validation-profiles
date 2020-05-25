@@ -1,3 +1,7 @@
+## 3.0.4
+
+- add "EU+EFTA+UK" to locations
+
 ## 3.0.3
 
 - remove checking of DQR declaration for Data Quality Indicators "Completeness" and "Methodological appropriateness and consistency" as these are not scored in EF

@@ -19,6 +19,7 @@
   <location value="EU-25&amp;CC&amp;AC">EU 25 plus candidate countries 2005 plus associated countries 2005</location>
   <location value="EU-27">EU-27 Member States</location>
   <location value="EU+EFTA">EU Member States plus EFTA countries</location>  
+  <location value="EU+EFTA+UK">EU Member States plus EFTA countries plus UK</location>  
   <location value="WEU">Western Europe</location>
   <location value="PAO">Pacific OECD (Japan, Australia, New Zealand)</location>
   <location value="FSU">Independent States of the Former Soviet Union</location>
