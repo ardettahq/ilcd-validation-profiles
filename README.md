@@ -61,12 +61,13 @@ This option bundles other profiles as included. This works by including the jars
 You can select which aspects of the included profile will be executed. Aspects can be additive (every selected will be executed)
 or they will overwrite (the last selected will be used). The following table lists all aspects with its behavior:   
 
-| Aspect                    | Behavior  |
-|---------------------------|-----------|
-| Schema                    | additive  |
-| Categories                | overwrite |
-| ReferenceElementaryFlows  | overwrite |
-| ReferenceObjectsOther     | additive  |
+| Aspect                    | Manifest-Property Names                               | Behavior  |
+|---------------------------|-------------------------------------------------------|-----------|
+| XML Schema Validity       | Profile-SchemasPath, Profile-Schemas                  | additive  |
+| Custom Validity           | Profile-StylesheetsPath, Profile-ValidationStylesheet | additive |
+| Categories                | Profile-Categories                                    | overwrite |
+| ReferenceElementaryFlows  | Profile-ReferenceElementaryFlows                      | overwrite |
+| ReferenceObjectsOther     | Profile-ReferenceObjectsOther                         | additive  |
 
 
  ```bash

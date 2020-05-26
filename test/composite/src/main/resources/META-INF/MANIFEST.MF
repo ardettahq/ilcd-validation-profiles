@@ -8,7 +8,7 @@ Profile-Description: Test composite profile with extra profile specific rules (s
 Profile-StylesheetsPath: com/okworx/test/stylesheets
 Profile-ValidationStylesheet: test-validation-composite.xsl
 Profile-Include-1-Jar: test-base.jar
-Profile-Include-1-Select: Schemas, Stylesheet
+Profile-Include-1-Select: XML Schema Validity, Custom Validity
 Profile-Include-2-Jar: test-add-stylesheet.jar
-Profile-Include-2-Select: Stylesheet
+Profile-Include-2-Select: Custom Validity
 

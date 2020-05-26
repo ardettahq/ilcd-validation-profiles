@@ -9,4 +9,4 @@ Profile-ActiveAspects: XML Schema Validity
 Profile-SchemasPath: com/okworx/test
 Profile-Schemas: ILCD_ProcessDataSet.xsd
 Profile-Include-1-Jar: test-base.jar
-Profile-Include-1-Select: Schemas, ValidationStylesheet
+Profile-Include-1-Select: XML Schema Validity, Custom Validity

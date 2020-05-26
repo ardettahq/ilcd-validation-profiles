@@ -10,7 +10,7 @@ Profile-Reference: com/okworx/test/reference
 Profile-ReferenceElementaryFlows: EPD_elementary_flows_03a_2019.ser.z
 Profile-ReferenceObjectsOther: EPD_reference_objects_03a_2019.ser.z
 Profile-Include-1-Jar: test-base.jar
-Profile-Include-1-Select: Schemas, ValidationStylesheet, ReferenceObjectsOther
+Profile-Include-1-Select: XML Schema Validity, Custom Validity, Reference Objects
 
 
 
