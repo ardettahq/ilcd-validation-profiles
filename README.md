@@ -1,3 +1,22 @@
+## Release
+
+To release a new version of a profile, change directory to the profile project.
+
+The first command will remove the `-SNAPSHOT` from the version, creates a commit with a git tag ([profile-name]-[version]).
+Then it will create a new commit with the next version and pushs the commits.
+If you want to skip the push you can add `-DpushChanges=flase` to the command:
+
+```bash
+mvn release:prepare 
+```
+
+Now we can perform the actually release. It will checkout the previous commit, sign the artifact and upload to maven central.
+In case you skipped the git push, you have to add `-DlocalCheckout=true`:
+
+```bash
+mvn release:perform
+```
+
 ## How profiles are organized
 
 There are basically three options to create a profile:
