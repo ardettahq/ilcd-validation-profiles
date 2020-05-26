@@ -56,7 +56,7 @@
                         <configuration>
                             <artifactItems>
                                 <artifactItem>
-                                    <groupId>${parentProfileArtifactId}</groupId>
+                                    <groupId>${parentProfileGroupId}</groupId>
                                     <artifactId>${parentProfileArtifactId}</artifactId>
                                     <version>${parentProfileVersion}</version>
                                     <type>jar</type>

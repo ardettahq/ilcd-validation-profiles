@@ -29,7 +29,7 @@ the only thing that needs be added is:
 mvn archetype:generate \
     -DarchetypeGroupId=com.okworx.ilcd.validation.profiles \
     -DarchetypeArtifactId=generate-profile \
-    -DgroupdId=<group-id> \
+    -DgroupdId=com.okworx.ilcd.validation.profiles \
     -DartifactId=<artifact-id> \
     -Dversion=<profile-version>
 ```
@@ -45,11 +45,11 @@ You can create a new profile of this type with following command:
 mvn archetype:generate \
     -DarchetypeGroupId=com.okworx.ilcd.validation.profiles \
     -DarchetypeArtifactId=generate-profile \
-    -DgroupdId=<group-id> \
+    -DgroupId=com.okworx.ilcd.validation.profiles \
     -DartifactId=<artifact-id> \
-    -Dversion=<profile-version>
+    -Dversion=<profile-version> \
     -DextendProfile=yes \
-    -DparentProfileGroupdId=<parent-profile-groupId> \
+    -DparentProfileGroupdId=com.okworx.ilcd.validation.profiles \
     -DparentProfileArtifactId=<parent-profile-artifactId> \
     -DparentProfileVersion=<parent-profile-version>
 ```
@@ -74,12 +74,12 @@ or they will overwrite (the last selected will be used). The following table lis
 mvn archetype:generate \
     -DarchetypeGroupId=com.okworx.ilcd.validation.profiles \
     -DarchetypeArtifactId=generate-profile \
-    -DgroupdId=<group-id> \
+    -DgroupId=com.okworx.ilcd.validation.profiles \
     -DartifactId=<artifact-id> \
-    -Dversion=<profile-version>
+    -Dversion=<profile-version> \
     -DincludeProfile=yes \
-    -DincludedProfileGroupdId=
-    -DincludedProfileArtifactId=
+    -DincludedProfileGroupdId=com.okworx.ilcd.validation.profiles \
+    -DincludedProfileArtifactId= \
     -DincludedProfileVersion= 
  ```
 
