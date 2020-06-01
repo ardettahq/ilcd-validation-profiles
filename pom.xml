@@ -6,7 +6,7 @@
     <packaging>pom</packaging>
 
     <name>ILCD validation profiles</name>
-    <description>A Java library for performing technical validation of data in ILCD data format.</description>
+    <description>validation profiles to be used together with com.okworx.ilcd.validation.ilcd-validation</description>
     <url>https://bitbucket.org/okusche/ilcdvalidation-profiles</url>
 
     <licenses>
@@ -26,8 +26,8 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://ehrldo@bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
-        <developerConnection>scm:git:https://ehrldo@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
+        <connection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
+        <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
         <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
     </scm>
 
@@ -61,10 +61,8 @@
                 <artifactId>maven-release-plugin</artifactId>
                 <version>2.5.3</version>
                 <configuration>
-                    <autoVersionSubmodules>true</autoVersionSubmodules>
-                    <useReleaseProfile>false</useReleaseProfile>
                     <releaseProfiles>release</releaseProfiles>
-                    <goals>deploy</goals>
+                    <pushChanges>false</pushChanges>
                 </configuration>
             </plugin>
         </plugins>
@@ -100,7 +98,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
-                        <version>2.2.1</version>
+                        <version>3.2.1</version>
                         <executions>
                             <execution>
                                 <id>attach-sources</id>
@@ -113,7 +111,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-javadoc-plugin</artifactId>
-                        <version>2.9.1</version>
+                        <version>3.2.0</version>
                         <executions>
                             <execution>
                                 <id>attach-javadocs</id>
@@ -126,7 +124,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
-                        <version>1.5</version>
+                        <version>1.6</version>
                         <executions>
                             <execution>
                                 <id>sign-artifacts</id>
