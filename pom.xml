@@ -34,7 +34,7 @@
     <properties>
 	    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <mavenJarPluginVersion>3.2.0</mavenJarPluginVersion>
-    	<project.scm.id>bitbucket</project.scm.id>
+<!--     	<project.scm.id>bitbucket</project.scm.id> -->
     </properties>
 
     <modules>
@@ -65,7 +65,6 @@
                     <autoVersionSubmodules>true</autoVersionSubmodules>
                     <useReleaseProfile>false</useReleaseProfile>
                     <releaseProfiles>release</releaseProfiles>
-                    <pushChanges>false</pushChanges>
                     <goals>deploy</goals>
                 </configuration>
             </plugin>
