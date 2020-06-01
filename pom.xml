@@ -26,8 +26,8 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://ehrldo@bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
-        <developerConnection>scm:git:https://ehrldo@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
+        <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
+        <developerConnection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
         <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
     </scm>
 
