@@ -26,15 +26,14 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
-        <developerConnection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
+        <connection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
+        <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
         <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
     </scm>
 
     <properties>
 	    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <mavenJarPluginVersion>3.2.0</mavenJarPluginVersion>
-    	<project.scm.id>bitbucket</project.scm.id>
     </properties>
 
     <modules>
