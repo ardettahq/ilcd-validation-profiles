@@ -62,7 +62,7 @@
                 <version>2.5.3</version>
                 <configuration>
                     <releaseProfiles>release</releaseProfiles>
-                    <pushChanges>false</pushChanges>
+                    <pushChanges>true</pushChanges>
                 </configuration>
             </plugin>
         </plugins>
