@@ -1,8 +1,7 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <artifactId>test-base</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.3-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <parent>
@@ -34,38 +33,27 @@
                     </execution>
                 </executions>
             </plugin>
-            <plugin><!-- overwrite content of parent with local files -->
+            <plugin>
                 <artifactId>maven-resources-plugin</artifactId>
                 <version>3.1.0</version>
-                <executions>
-                    <execution>
-                        <id>copy-resource-one</id>
-                        <phase>prepare-package</phase>
-                        <goals>
-                            <goal>copy-resources</goal>
-                        </goals>
-                        <configuration>
-                            <overwrite>true</overwrite>
-                            <outputDirectory>${project.basedir}/target/jar-content/</outputDirectory>
-                            <resources>
-                                <resource>
-                                    <directory>${project.basedir}/src/main/resources</directory>
-                                    <filtering>true</filtering>
-                                </resource>
-                            </resources>
-                        </configuration>
-                    </execution>
-                </executions>
             </plugin>
-            <plugin><!-- set target/jar-content as source directory for jar -->
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>${mavenJarPluginVersion}</version>
-                <configuration>
-                    <classesDirectory>target/jar-content/</classesDirectory>
-                    <includes>**/*</includes>
-                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>truezip-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
+
+    <scm>
+        <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
+        <developerConnection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
+        <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
+        <tag>HEAD</tag>
+    </scm>
+
 </project>

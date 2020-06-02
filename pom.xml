@@ -26,8 +26,8 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
-        <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
+        <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
+        <developerConnection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
         <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
     </scm>
 
@@ -59,32 +59,70 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-release-plugin</artifactId>
-                <version>2.5.3</version>
+                <version>3.0.0-M1</version>
                 <configuration>
                     <releaseProfiles>release</releaseProfiles>
-                    <pushChanges>false</pushChanges>
                 </configuration>
             </plugin>
         </plugins>
 
         <pluginManagement>
             <plugins>
-                <plugin>
+                <plugin><!-- copy resources to target/jar-content -->
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.1.0</version>
+                    <executions>
+                        <execution>
+                            <id>copy-resource-one</id>
+                            <phase>prepare-package</phase>
+                            <goals>
+                                <goal>copy-resources</goal>
+                            </goals>
+                            <configuration>
+                                <outputDirectory>${project.basedir}/target/jar-content/</outputDirectory>
+                                <resources>
+                                    <resource>
+                                        <directory>${project.basedir}/src/main/resources</directory>
+                                        <filtering>true</filtering>
+                                    </resource>
+                                </resources>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin><!-- set target/jar-content as source directory for jar -->
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-jar-plugin</artifactId>
+                    <version>${mavenJarPluginVersion}</version>
                     <configuration>
-                        <archive>
-                            <manifestFile>${project.basedir}/src/main/resources/META-INF/MANIFEST.MF</manifestFile>
-                            <manifestSections>
-                                <manifestSection>
-                                    <name>ILCD-Validator-Profile</name>
-                                    <manifestEntries>
-                                        <Profile-Version>${project.version}</Profile-Version>
-                                    </manifestEntries>
-                                </manifestSection>
-                            </manifestSections>
-                        </archive>
+                        <classesDirectory>${project.basedir}/target/jar-content/</classesDirectory>
+                        <includes>**/*</includes>
                     </configuration>
+                </plugin>
+                <plugin><!-- replace auto generated manifest in jar -->
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>truezip-maven-plugin</artifactId>
+                    <version>1.2</version>
+                    <executions>
+                        <execution>
+                            <id>replace-broken-manifest</id>
+                            <goals>
+                                <goal>copy</goal>
+                            </goals>
+                            <phase>package</phase>
+                            <configuration>
+                                <files>
+                                    <file>
+                                        <source>${project.build.directory}/jar-content/META-INF/MANIFEST.MF</source>
+                                        <outputDirectory>
+                                            ${project.build.directory}/${project.build.finalName}.${project.packaging}/META-INF
+                                        </outputDirectory>
+                                        <filtered>true</filtered>
+                                    </file>
+                                </files>
+                            </configuration>
+                        </execution>
+                    </executions>
                 </plugin>
             </plugins>
         </pluginManagement>

@@ -3,6 +3,7 @@ Created-By:
 
 Name: ILCD-Validator-Profile
 Profile-Name: Test
+Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.5
 Profile-Description: Test profile with base ILCD schemas and an XSLT stylesheet
 Profile-ActiveAspects: Links,XML Schema Validity,Custom Validity

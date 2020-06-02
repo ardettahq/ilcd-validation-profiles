@@ -3,6 +3,7 @@ Created-By:
 
 Name: ILCD-Validator-Profile
 Profile-Name: test-composite
+Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.5
 Profile-Description: Test composite profile with extra profile specific rules (stylesheet) 
 Profile-StylesheetsPath: com/okworx/test/stylesheets
