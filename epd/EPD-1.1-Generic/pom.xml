@@ -9,7 +9,7 @@
         <groupId>com.okworx.ilcd.validation.profiles</groupId>
         <artifactId>validation-profiles</artifactId>
         <version>1.0.0</version>
-        <relativePath>..</relativePath>
+        <relativePath>../..</relativePath>
     </parent>
 
     <build>
