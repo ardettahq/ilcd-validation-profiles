@@ -15,10 +15,24 @@
     <build>
         <plugins>
             <plugin>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.1.0</version>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>${mavenJarPluginVersion}</version>
             </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>truezip-maven-plugin</artifactId>
+            </plugin>
         </plugins>
     </build>
+
+    <scm>
+        <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
+        <developerConnection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
+        <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
+    </scm>
 </project>
