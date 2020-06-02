@@ -4,6 +4,7 @@ Created-By:
 
 Name: ILCD-Validator-Profile
 Profile-Name: ILCD 1.1
+Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.5
 Profile-Description: Default ILCD Format 1.1 profile
 Profile-ActiveAspects: Links,Reference Flows,XML Schema Validity,Custom Validity
