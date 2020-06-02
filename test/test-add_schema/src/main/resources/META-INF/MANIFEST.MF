@@ -3,6 +3,7 @@ Created-By:
 
 Name: ILCD-Validator-Profile
 Profile-Name: Test-add-schema
+Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.5
 Profile-Description: Test profile with extension of ILCD schemas (DQI ext.) 
 Profile-ActiveAspects: XML Schema Validity
