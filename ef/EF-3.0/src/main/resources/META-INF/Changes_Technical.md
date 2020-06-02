@@ -1,3 +1,8 @@
+## 3.0.5
+
+- otherwise unchanged profile (identical to 3.0.4) after restructuring profiles source code
+
+
 ## 3.0.4
 
 - fix syntax issue in profile specific rules stylesheet
