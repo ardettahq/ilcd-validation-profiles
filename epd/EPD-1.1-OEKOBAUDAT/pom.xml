@@ -28,8 +28,8 @@
                             <artifactItems>
                                 <artifactItem>
                                     <groupId>com.okworx.ilcd.validation.profiles</groupId>
-                                    <artifactId>EPD-1.1</artifactId>
-                                    <version>1.0.31</version>
+                                    <artifactId>EPD-1.1-Generic</artifactId>
+                                    <version>1.0.0-SNAPSHOT</version>
                                     <type>jar</type>
                                     <outputDirectory>${project.basedir}/target/jar-content/</outputDirectory>
                                 </artifactItem>
@@ -53,6 +53,14 @@
             </plugin>
         </plugins>
     </build>
+	
+	<dependencies>
+		<dependency>
+			<groupId>com.okworx.ilcd.validation.profiles</groupId>
+			<artifactId>EPD-1.1-Generic</artifactId>
+			<version>1.0.0-SNAPSHOT</version>
+		</dependency>
+	</dependencies>
 
     <scm>
         <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
