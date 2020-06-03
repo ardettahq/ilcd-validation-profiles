@@ -14,34 +14,35 @@
 
     <build>
         <plugins>
-            <plugin><!-- extract parent jar -->
+            <!-- Copy included profiles to target/jar-content/includes -->
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
+                <version>2.10</version>
                 <executions>
                     <execution>
-                        <id>unpack</id>
-                        <phase>prepare-package</phase>
+                        <id>copy-dependencies</id>
+                        <phase>initialize</phase>
                         <goals>
-                            <goal>unpack</goal>
+                            <goal>copy-dependencies</goal>
                         </goals>
                         <configuration>
-                            <artifactItems>
-                                <artifactItem>
-                                    <groupId>com.okworx.ilcd.validation.profiles</groupId>
-                                    <artifactId>EPD-1.1-Generic</artifactId>
-                                    <version>1.0.0-SNAPSHOT</version>
-                                    <type>jar</type>
-                                    <outputDirectory>${project.basedir}/target/jar-content/</outputDirectory>
-                                </artifactItem>
-                            </artifactItems>
+                            <includeScope>runtime</includeScope>
+                            <stripVersion>true</stripVersion>
+                            <outputDirectory>${project.basedir}/target/jar-content/includes/</outputDirectory>
+                            <stripVersion>true</stripVersion>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
-            <plugin><!-- overwrite content of parent with local files -->
+
+
+            <!-- copy project resources to target/jar-content-->
+            <plugin>
                 <artifactId>maven-resources-plugin</artifactId>
                 <version>3.1.0</version>
             </plugin>
+
             <plugin><!-- set target/jar-content as source directory for jar -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>

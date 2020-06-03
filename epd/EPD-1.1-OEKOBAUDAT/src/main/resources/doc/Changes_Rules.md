@@ -1,4 +1,4 @@
-1.0.0-1.0.4
+## 1.0.0-1.0.4
 
 - the following fields must be present:
 	UUID
@@ -32,58 +32,58 @@
 - warning if for a product flow the "raw density" material property has not been declared
 
 
-1.0.5
+## 1.0.5
 
 - warning if any indicator value for modules A1,A2,A3,A1-A3 is negative except for GWP/POPC/CRU/MFR/MER/EEx
 
 
-1.0.6
+## 1.0.6
 
 - error if classId attribute for category (e.g. "2.13.01") is not present
 
 
-1.0.7
+## 1.0.7
 
 - the name of the required material property has been corrected to be "gross density"
 
 
-1.0.8
+## 1.0.8
 
 - error if module D is declared, but no module C
 
 
-1.0.15
+## 1.0.15
 
 - error if module D is declared, but no module C now only on dataset level and not per indicator
 
 
-1.0.17
+## 1.0.17
 
 - check whether a valid reference flow property is present in the reference flow dataset
 
 
-1.0.20
+## 1.0.20
 
 - error if not at least 3 category levels are present
 
 
-1.0.22
+## 1.0.22
 
 - error when no background database has been declared (currently either generic GaBi or ecoinvent)
 
 
-1.0.28
+## 1.0.28
 
 - error when gross density <> conversion factor to 1 kg
 
 
-1.0.29
+## 1.0.29
 
 - if reference flow property is "Area": require material properties "grammage" and "layer thickness" (error)
 - if reference flow property is "Volume": require material property "gross density" (error)
 - if reference flow property is something else: require material property "gross density" (warning)
 
 
-1.0.30
+## 1.0.30
 
 - if reference flow property is "Length": require material property "linear density" (error)

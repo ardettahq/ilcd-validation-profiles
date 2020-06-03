@@ -13,6 +13,8 @@ Profile-ValidationStylesheet: epd-validation.xsl
 Profile-Reference: edu/kit/iai/lca/epd/reference
 Profile-ReferenceElementaryFlows: EPD_elementary_flows_03a_2019.ser.z
 Profile-ReferenceObjectsOther: EPD_reference_objects_03a_2019.ser.z
+Profile-Changelog-Semantic: doc/Changes_Rules.md
+Profile-Changelog-Technical: doc/Changes_Technical.md
 Profile-Include-1-Jar: EPD-1.1-Generic-1.0.0-SNAPSHOT.jar
 Profile-Include-1-Select: XML Schema Validity,Profile Specific Rules
 
