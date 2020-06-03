@@ -6,6 +6,8 @@ Profile-Name: EPD 1.1 IBU.data
 Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.5
 Profile-Description: ILCD+EPD with additional rules and categories for OEKOBAU.DAT, IBU edition
+Profile-Changelog-Semantic: doc/Changes_Rules.md
+Profile-Changelog-Technical: doc/Changes_Technical.md
 Profile-ActiveAspects: Links,XML Schema Validity,Custom Validity,Categories
 Profile-SchemasPath: edu/kit/iai/lca/epd/schemas
 Profile-Schemas: EPD_DataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDataSet.xsd,ILCD_FlowPropertyDataSet.xsd,ILCD_UnitGroupDataSet.xsd,ILCD_SourceDataSet.xsd,ILCD_ContactDataSet.xsd
@@ -15,6 +17,8 @@ Profile-ValidationStylesheet: epd-validation.xsl
 Profile-Reference: edu/kit/iai/lca/epd/reference
 Profile-ReferenceElementaryFlows: EPD_elementary_flows_03a_2019.ser.z
 Profile-ReferenceObjectsOther: EPD_reference_objects_03a_2019.ser.z
+Profile-Include-1-Jar: EPD-1.1-Generic-1.0.0-SNAPSHOT.jar
+Profile-Include-1-Select: XML Schema Validity,Profile Specific Rules
 
 
 
