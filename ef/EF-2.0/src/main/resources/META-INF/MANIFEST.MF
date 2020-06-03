@@ -7,8 +7,8 @@ Profile-Name: Environmental Footprint (EF) 2.0
 Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.6
 Profile-Description: for Environmental Footprint (EF) 2.0 flow list with eILCD 1.0
-Profile-Changelog-Semantic: Changes_Rules.md
-Profile-Changelog-Technical: Changes_Technical.md
+Profile-Changelog-Semantic: doc/Changes_Rules.md
+Profile-Changelog-Technical: doc/Changes_Technical.md
 Profile-ActiveAspects: Links,Reference Flows,XML Schema Validity,Custom Validity
 Profile-SchemasPath: eu/europa/ec/jrc/lca/ilcd/schemas
 Profile-Schemas: ILCD_ProcessDataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDataSet.xsd,ILCD_FlowPropertyDataSet.xsd,ILCD_UnitGroupDataSet.xsd,ILCD_SourceDataSet.xsd,ILCD_ContactDataSet.xsd,ILCD_LifeCycleModelDataSet.xsd

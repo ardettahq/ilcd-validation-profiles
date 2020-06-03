@@ -6,6 +6,8 @@ Name: ILCD-Validator-Profile
 Profile-Name: Environmental Footprint (EF)
 Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.3
+Profile-Changelog-Semantic: doc/Changes_Rules.md
+Profile-Changelog-Technical: doc/Changes_Technical.md
 Profile-SchemasPath: eu/europa/ec/jrc/lca/ilcd/schemas
 Profile-Schemas: ILCD_ProcessDataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDataSet.xsd,ILCD_FlowPropertyDataSet.xsd,ILCD_UnitGroupDataSet.xsd,ILCD_SourceDataSet.xsd,ILCD_ContactDataSet.xsd
 Profile-Categories: eu/europa/ec/jrc/lca/ilcd/categories/ILCDClassification.xml
