@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- ILCD Format Version 1.1_SNAPSHOT Tools Build 1016 -->
-<!-- extended for EPD Extensions 1.2 -->
+<!-- reference types v1.0 -->
+<!-- including EPD Extensions 1.2 -->
 <!-- 
         Here is the code for checking the type of all references:
         

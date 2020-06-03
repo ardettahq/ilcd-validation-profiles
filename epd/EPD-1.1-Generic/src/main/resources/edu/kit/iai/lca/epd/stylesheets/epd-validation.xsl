@@ -6,7 +6,8 @@
     xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
     xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:matml="http://www.matml.org/">
 
-    <xsl:import href="validate.xsl"/>
+    <xsl:import href="validate-common-1.0.xsl"/>
+    <xsl:import href="validate-references-1.0.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
