@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- @version-tag-tools@ -->
+<!-- common templates for validation v1.0 -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:ilcd="http://lca.jrc.it/ILCD" xmlns:process="http://lca.jrc.it/ILCD/Process"
     xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:categories="http://lca.jrc.it/ILCD/Categories" xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
@@ -26,7 +26,7 @@
 
     <xsl:variable name="defaultFlowCategoriesFile" select="'ILCDFlowCategorization.xml'"/>
     <xsl:variable name="referenceFlowCategoriesFile" select="'ILCDFlowCategorization_Reference.xml'"/>
-
+       
 
     <!-- Checks if an element matching the expression in $dependsOn is present, and outputs an appropriate message otherwise.  -->
     <xsl:template name="checkDependency">
@@ -57,12 +57,13 @@
         </xsl:if>
     </xsl:template>
     
+    
     <xsl:template name="checkFileExistence">
         <xsl:param name="uri"/>
         <xsl:param name="quiet" select="false()"/>
         <xsl:param name="relativeToStylesheet" select="false()"/>
         <xsl:choose>
-            <xsl:when test="relativeToStylesheet='true'">
+            <xsl:when test="$relativeToStylesheet='true'">
                 <xsl:value-of select="boolean(document($uri))"/>
             </xsl:when>
             <xsl:otherwise>
@@ -135,6 +136,7 @@
             </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
+
 
     <!-- Template that does the real job checking the categories-->
     <!-- andreas schmidt, 28.12.2005)  -->
@@ -397,6 +399,7 @@
             </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
+
 
     <!-- replaces a string inside a string -->
     <xsl:template name="replaceString">
