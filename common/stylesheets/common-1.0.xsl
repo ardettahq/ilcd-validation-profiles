@@ -15,18 +15,22 @@
     <xsl:variable name="SOURCE" select="'sourceDataSet'"/>
     <xsl:variable name="CONTACT" select="'contactDataSet'"/>
     <xsl:variable name="LCIAMETHOD" select="'LCIAMethodDataSet'"/>
+    <xsl:variable name="LIFECYCLEMODEL" select="'lifeCycleModelDataSet'"/>
     <xsl:variable name="WRAPPER" select="'ILCD'"/>
 
 
     <xsl:variable name="defaultLocationsFile" select="'ILCDLocations.xml'"/>
-    <xsl:variable name="referenceLocationsFile" select="'ILCDLocations_Reference.xml'"/>
+    <xsl:param name="referenceLocationsFile" select="'ILCDLocations_Reference.xml'"/>
 
     <xsl:variable name="defaultCategoriesFile" select="'ILCDClassification.xml'"/>
     <xsl:variable name="referenceCategoriesFile" select="'ILCDClassification_Reference.xml'"/>
 
     <xsl:variable name="defaultFlowCategoriesFile" select="'ILCDFlowCategorization.xml'"/>
     <xsl:variable name="referenceFlowCategoriesFile" select="'ILCDFlowCategorization_Reference.xml'"/>
-       
+
+    <xsl:variable name="defaultLCIAMethodologiesFile" select="'ILCDLCIAMethodologies.xml'"/>
+    <xsl:variable name="referenceLCIAMethodologiesFile" select="'ILCDLCIAMethodologies_Reference.xml'"/>
+
 
     <!-- Checks if an element matching the expression in $dependsOn is present, and outputs an appropriate message otherwise.  -->
     <xsl:template name="checkDependency">
@@ -315,6 +319,9 @@
             <xsl:when test="string($rootElement)=string($SOURCE)">
                 <xsl:value-of select="'Source'"/>
             </xsl:when>
+            <xsl:when test="string($rootElement)=string($LIFECYCLEMODEL)">
+                <xsl:value-of select="'LifeCycleModel'"/>
+            </xsl:when>
             <xsl:when test="string($rootElement)=string($WRAPPER)">
                 <xsl:call-template name="determineDataSetShortName">
                     <xsl:with-param name="rootElement" select="local-name(ancestor::*[contains(local-name(),'DataSet')])"/>
@@ -426,8 +433,16 @@
         <xsl:param name="uuid2"/>
         <xsl:value-of select="translate($uuid1, 'abcdef', 'ABCDEF') = translate($uuid2, 'abcdef', 'ABCDEF')"/>
     </xsl:template>
-
-
+    
+    <xsl:template name="containsUUID">
+        <xsl:param name="uuidList"/>
+        <xsl:param name="uuid"/>
+        <xsl:variable name="uuidListLC" select="translate($uuidList, 'abcdef', 'ABCDEF')"/>
+        <xsl:variable name="uuidLC" select="translate($uuid, 'abcdef', 'ABCDEF')"/>
+        <xsl:value-of select="contains($uuidListLC, $uuidLC)"/>
+    </xsl:template>
+    
+    
     <xsl:template name="line">
         <xsl:message>-----------------------------------------------------------------------------------------------------------------------------------------</xsl:message>
     </xsl:template>

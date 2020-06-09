@@ -39,7 +39,6 @@
         or local-name()='referenceToPrecedingDataSetVersion' 
         or local-name()='referenceToProcess' 
         or local-name()='referenceToPublisher' 
-        or local-name()='referenceToReferenceProcess' 
         or local-name()='referenceToReferenceUnitGroup' 
         or local-name()='referenceToRegistrationAuthority' 
         or local-name()='referenceToResultingProcess' 
