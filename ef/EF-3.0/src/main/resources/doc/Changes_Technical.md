@@ -1,3 +1,8 @@
+## 3.0.6
+
+- fix a technical issue that prevented reference objects to be read correctly
+
+
 ## 3.0.5
 
 - otherwise unchanged profile (identical to 3.0.4) after restructuring profiles source code
