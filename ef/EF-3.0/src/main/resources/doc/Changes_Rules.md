@@ -1,6 +1,12 @@
+## 3.0.7
+
+- update eILCD schema (lifeCycleModel dataset) to 2.0
+
+
 ## 3.0.4
 
 - add "EU+EFTA+UK" to locations
+
 
 ## 3.0.3
 
