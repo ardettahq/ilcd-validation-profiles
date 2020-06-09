@@ -6,30 +6,21 @@
     xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
     xmlns:common="http://lca.jrc.it/ILCD/Common">
 
-    <xsl:import href="common.xsl"/>
-
-    <xsl:output indent="no" method="text"/>
-
+    <xsl:include href="validate-common-1.0.xsl"/>
+    
+    <xsl:include href="validate-references-1.0.xsl"/>
+    
     <xsl:include href="el-validation.xsl"/>
     
     <xsl:include href="ef-validation.xsl"/>
+    
+    <xsl:output indent="no" method="text"/>
 
     <xsl:variable name="version" select="'1.1'"/>
 
     <xsl:param name="disableCheckForeignCategories" select="false()"/>
 
     <xsl:param name="noEmptyClassification" select="false()"/>
-
-    <xsl:param name="pathPrefix">
-        <xsl:choose>
-            <xsl:when test="local-name(/*)=$WRAPPER">
-                <xsl:value-of select="'./'"/>
-            </xsl:when>
-            <xsl:otherwise>
-                <xsl:value-of select="'../'"/>
-            </xsl:otherwise>
-        </xsl:choose>
-    </xsl:param>
 
     <xsl:param name="locationsFile">
         <xsl:choose>
@@ -81,8 +72,6 @@
             </xsl:otherwise>
         </xsl:choose>
     </xsl:param>
-
-    <xsl:variable name="referenceTypes" select="document('reference_types.xml')/referenceTypes"/>
 
     <xsl:template match="/">
         <xsl:apply-templates select="/*/@version"/>
@@ -153,90 +142,6 @@
       lciamethod:LCIAMethodDataSet/lciamethod:LCIAMethodInformation/lciamethod:geography/lciamethod:impactLocation |
       lciamethod:LCIAMethodDataSet/lciamethod:characterisationFactors/lciamethod:factor/lciamethod:location">
         <xsl:call-template name="checkLocation"/>
-    </xsl:template>
-
-
-    <!-- check references -->
-  <xsl:template
-    match="*[local-name()='referenceToCommissioner'          
-      or local-name()='referenceToComplementingProcess' 
-      or local-name()='referenceToCompleteReviewReport'             
-      or local-name()='referenceToComplianceSystem' 
-      or local-name()='referenceToContact'             
-      or local-name()='referenceToConvertedOriginalDataSetFrom' 
-      or local-name()='referenceToDataHandlingPrinciples' 
-      or local-name()='referenceToDataSetFormat' 
-      or local-name()='referenceToDataSetUseApproval' 
-      or local-name()='referenceToDataSource' 
-      or local-name()='referenceToEntitiesWithExclusiveAccess' 
-      or local-name()='referenceToExternalDocumentation'             
-      or local-name()='referenceToFlowDataSet' 
-      or local-name()='referenceToFlowPropertyDataSet' 
-      or local-name()='referenceToIncludedProcesses' 
-      or local-name()='referenceToIncludedSubMethods' 
-      or local-name()='referenceToLCAMethodDetails' 
-      or local-name()='referenceToLCIAMethodDataSet' 
-      or local-name()='referenceToLogo' 
-      or local-name()='referenceToNameOfReviewerAndInstitution' 
-      or local-name()='referenceToOwnershipOfDataSet' 
-      or local-name()='referenceToPersonOrEntityEnteringTheData' 
-      or local-name()='referenceToPersonOrEntityGeneratingTheDataSet' 
-      or local-name()='referenceToPrecedingDataSetVersion' 
-      or local-name()='referenceToRawDataDocumentation' 
-      or local-name()='referenceToReferenceUnitGroup' 
-      or local-name()='referenceToRegistrationAuthority' 
-      or local-name()='referenceToSource' 
-      or local-name()='referenceToSupportedImpactAssessmentMethods' 
-      or local-name()='referenceToTechnicalSpecification' 
-      or local-name()='referenceToTechnologyFlowDiagrammOrPicture' 
-      or local-name()='referenceToTechnologyPictogramme' 
-      or local-name()='referenceToUnchangedRepublication' ]">
-
-        <xsl:call-template name="checkReference"/>
-    </xsl:template>
-
-
-    <!-- check a reference -->
-    <xsl:template name="checkReference">
-
-        <xsl:variable name="elementName" select="name()"/>
-        <xsl:variable name="typeFound" select="@type"/>
-
-        <!-- check for correct type attribute  -->
-        <xsl:variable name="correctType">
-            <xsl:call-template name="determineReferenceType">
-                <xsl:with-param name="for" select="local-name()"/>
-                <xsl:with-param name="referenceTypes" select="$referenceTypes"/>
-            </xsl:call-template>
-        </xsl:variable>
-
-        <xsl:if test="@type!=$correctType">
-            <xsl:call-template name="validationEvent">
-                <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
-                <xsl:with-param name="message">Element <xsl:value-of select="name()"/>: reference type "<xsl:value-of select="$correctType"/>" expected, but "<xsl:value-of
-                        select="@type"/>" found.</xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
-
-        <!-- reference must have either refObjectId or uri, or both -->
-        <xsl:if test="not(@refObjectId or @uri)">
-            <xsl:call-template name="validationEvent">
-                <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
-                <xsl:with-param name="message">Element <xsl:value-of select="$elementName"/>: a reference must have either refObjectId or uri attribute, or both.</xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
-
-        <!-- check if subReference element is allowed -->
-        <xsl:if test="count(common:subReference)>0">
-            <xsl:if
-                test="$typeFound!='source data set' or local-name()='referenceToDataSetFormat' or local-name()='referenceToComplianceSystem' or local-name()='referenceToPrecedingDataSetVersion' or local-name()='referenceToTechnologyFlowDiagrammOrPicture' or local-name()='referenceToTechnologyPictogramme' or local-name()='logo'">
-                <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
-                    <xsl:with-param name="message">Element <xsl:value-of select="$elementName"/>: a subReference element is not allowed for this reference.</xsl:with-param>
-                </xsl:call-template>
-            </xsl:if>
-        </xsl:if>
-
     </xsl:template>
 
 
