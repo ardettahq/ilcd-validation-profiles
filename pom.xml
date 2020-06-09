@@ -83,7 +83,17 @@
                                 <resources>
                                     <resource>
                                         <directory>${project.basedir}/src/main/resources</directory>
+                                        <excludes>
+                                            <exclude>**/*.ser.z</exclude>
+                                        </excludes>
                                         <filtering>true</filtering>
+                                    </resource>
+                                    <resource>
+                                        <directory>${project.basedir}/src/main/resources</directory>
+                                        <includes>
+                                            <include>**/*.ser.z</include>
+                                        </includes>
+                                        <filtering>false</filtering>
                                     </resource>
                                 </resources>
                             </configuration>
