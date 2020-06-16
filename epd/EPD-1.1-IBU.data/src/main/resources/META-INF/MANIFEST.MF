@@ -15,10 +15,9 @@ Profile-Categories: edu/kit/iai/lca/epd/categories/OEKOBAU.DAT_Categories.xml
 Profile-StylesheetsPath: edu/kit/iai/lca/epd/stylesheets
 Profile-ValidationStylesheet: epd-validation.xsl
 Profile-Reference: edu/kit/iai/lca/epd/reference
-Profile-ReferenceElementaryFlows: EPD_elementary_flows_03a_2019.ser.z
-Profile-ReferenceObjectsOther: EPD_reference_objects_03a_2019.ser.z
-Profile-Include-1-Jar: EPD-1.1-Generic-1.0.0-SNAPSHOT.jar
-Profile-Include-1-Select: XML Schema Validity,Profile Specific Rules
+Profile-ReferenceObjectsOther: IBU_EPD_reference_objects_06_2020.ser.z
+Profile-Include-1-Jar: EPD-1.1-Generic.jar
+Profile-Include-1-Select: XML Schema Validity,Profile Specific Rules,Reference Objects
 
 
 
