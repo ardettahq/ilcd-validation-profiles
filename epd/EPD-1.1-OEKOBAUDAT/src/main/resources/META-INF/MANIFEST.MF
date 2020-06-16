@@ -9,13 +9,8 @@ Profile-Description: ILCD+EPD with additional rules and categories for OEKOBAU.D
 Profile-ActiveAspects: Links,XML Schema Validity,Profile Specific Rules,Categories
 Profile-Categories: edu/kit/iai/lca/epd/categories/OEKOBAU.DAT_Categories.xml
 Profile-StylesheetsPath: edu/kit/iai/lca/epd/stylesheets
-Profile-ValidationStylesheet: epd-validation.xsl
-Profile-Reference: edu/kit/iai/lca/epd/reference
-Profile-ReferenceElementaryFlows: EPD_elementary_flows_03a_2019.ser.z
-Profile-ReferenceObjectsOther: EPD_reference_objects_03a_2019.ser.z
+Profile-ValidationStylesheet: oekobaudat-validation.xsl
 Profile-Changelog-Semantic: doc/Changes_Rules.md
 Profile-Changelog-Technical: doc/Changes_Technical.md
-Profile-Include-1-Jar: EPD-1.1-Generic-1.0.0-SNAPSHOT.jar
-Profile-Include-1-Select: XML Schema Validity,Profile Specific Rules
-
-
+Profile-Include-1-Jar: EPD-1.1-Generic.jar
+Profile-Include-1-Select: XML Schema Validity,Profile Specific Rules,Reference Objects

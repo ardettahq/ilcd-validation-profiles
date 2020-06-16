@@ -6,7 +6,7 @@
     xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
     xmlns:common="http://lca.jrc.it/ILCD/Common">
 
-    <xsl:import href="common.xsl"/>
+    <xsl:import href="common-1.0.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
