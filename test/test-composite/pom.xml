@@ -16,7 +16,7 @@
         <dependency>
             <groupId>com.okworx.ilcd.validation.profiles</groupId>
             <artifactId>test-base</artifactId>
-            <version>1.0.0</version>
+            <version>1.0.3</version>
         </dependency>
         <dependency>
             <groupId>com.okworx.ilcd.validation.profiles</groupId>
