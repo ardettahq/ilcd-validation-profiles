@@ -87,3 +87,8 @@
 ## 1.0.30
 
 - if reference flow property is "Length": require material property "linear density" (error)
+
+
+## 1.0.35
+
+- remove rule where an error would be issued when gross density <> conversion factor to 1 kg

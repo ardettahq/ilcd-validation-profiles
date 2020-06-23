@@ -3,6 +3,11 @@
 - updated list of background databases
 
 
+## 1.0.33
+
+- release otherwise unchanged profile after code refactoring / profiles separation
+
+
 ## 1.0.32
 
 - rename to EPD 1.1 ÖKOBAUDAT
