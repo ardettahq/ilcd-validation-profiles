@@ -32,7 +32,6 @@
         or local-name()='referenceToPersonOrEntityEnteringTheData' 
         or local-name()='referenceToPersonOrEntityGeneratingTheDataSet' 
         or local-name()='referenceToPrecedingDataSetVersion' 
-        or local-name()='referenceToPrecedingDataSetVersion' 
         or local-name()='referenceToProcess' 
         or local-name()='referenceToPublisher' 
         or local-name()='referenceToReferenceUnitGroup' 
