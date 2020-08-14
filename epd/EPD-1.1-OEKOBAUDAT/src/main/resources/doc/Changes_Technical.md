@@ -1,3 +1,8 @@
+## 1.0.37
+
+- fix technical issue with dependencies resolution
+
+
 ## 1.0.36
 
 - adjust profile description
