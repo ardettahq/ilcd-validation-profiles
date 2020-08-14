@@ -1,4 +1,4 @@
-## 1.0.37
+## 1.0.37, 1.0.38
 
 - fix technical issue with dependencies resolution
 
