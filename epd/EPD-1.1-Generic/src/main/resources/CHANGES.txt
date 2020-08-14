@@ -1,3 +1,8 @@
+1.0.2
+
+- adjust profile description
+
+
 1.0.1
 
 - update reference objects with latest databases
