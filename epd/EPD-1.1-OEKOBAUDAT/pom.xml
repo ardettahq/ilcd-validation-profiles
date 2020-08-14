@@ -58,7 +58,7 @@
 		<dependency>
 			<groupId>com.okworx.ilcd.validation.profiles</groupId>
 			<artifactId>EPD-1.1-Generic</artifactId>
-			<version>1.0.1</version>
+			<version>1.0.2</version>
 		</dependency>
 	</dependencies>
 

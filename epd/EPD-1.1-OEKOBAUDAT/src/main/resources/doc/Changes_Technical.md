@@ -1,3 +1,8 @@
+## 1.0.36
+
+- adjust profile description
+
+
 ## 1.0.34
 
 - updated list of background databases

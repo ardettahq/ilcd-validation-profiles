@@ -5,7 +5,7 @@ Name: ILCD-Validator-Profile
 Profile-Name: EPD 1.1 ÖKOBAUDAT
 Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.5
-Profile-Description: ILCD+EPD with additional rules and categories for OEKOBAU.DAT 
+Profile-Description: ILCD+EPD with rules and categories for OEKOBAU.DAT
 Profile-ActiveAspects: Links,XML Schema Validity,Profile Specific Rules,Categories
 Profile-Categories: edu/kit/iai/lca/epd/categories/OEKOBAU.DAT_Categories.xml
 Profile-StylesheetsPath: edu/kit/iai/lca/epd/stylesheets
