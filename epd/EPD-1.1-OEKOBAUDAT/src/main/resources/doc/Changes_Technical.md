@@ -1,3 +1,8 @@
+## 1.0.39
+
+- update ÖKOBAUDAT categories (12.10.2020)
+
+
 ## 1.0.37, 1.0.38
 
 - fix technical issue with dependencies resolution
