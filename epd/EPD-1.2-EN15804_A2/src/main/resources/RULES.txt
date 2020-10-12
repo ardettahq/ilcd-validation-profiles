@@ -1,0 +1,5 @@
+1.0.0
+
+- compliance to 15804+A2 compliance system must be declared
+
+- all indicators according to EN15804+A2 must be present
