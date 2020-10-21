@@ -1,0 +1,6 @@
+1.0.0
+
+- compliance to 15804 (A1) compliance system must be declared
+
+- all indicators according to EN15804 (A1) must be present
+
