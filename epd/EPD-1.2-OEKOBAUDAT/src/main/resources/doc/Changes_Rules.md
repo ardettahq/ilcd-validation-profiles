@@ -1,0 +1,55 @@
+## 1.0.0
+
+- the following fields must be present:
+	UUID
+	name
+	reference to reference flow (section quantitative reference)
+	reference year
+	data set valid until
+	location
+	technology description
+	technical purpose
+	reviewer name and institution
+	dataset version
+	date of last revision
+	owner of dataset
+
+- classification must comply with ÖKOBAUDAT categories
+
+- type of dataset must be "EPD"
+ 
+- subtype must be one of 'generic dataset','representative dataset','average dataset','specific dataset','template dataset'
+
+- compliance to 15804 compliance system must be declared
+
+- reference to dataset format: both 'ILCD format 1.1' and 'EPD Data Format Extensions 1.2' must be declared
+
+- all mandatory EN15804+A2 indicators must be present
+
+- module name must be one of A1|A2|A3|A4|A5|A1-A3|B1|B2|B3|B4|B5|B6|B7|C1|C2|C3|C4|D
+
+- error if for a product flow no material properties have been declared
+- warning if for a product flow the "gross density" material property has not been declared
+
+- warning if any indicator value for modules A1,A2,A3,A1-A3 is negative except for GWP/POPC/CRU/MFR/MER/EEx
+
+- error if classId attribute for category (e.g. "2.13.01") is not present
+
+- check whether a valid reference flow property is present in the reference flow dataset
+
+- error if not at least 3 category levels are present
+
+- error when no background database has been declared (currently either generic GaBi or ecoinvent)
+
+- if reference flow property is "Area": require material properties "grammage" and "layer thickness" (error)
+- if reference flow property is "Volume": require material property "gross density" (error)
+- if reference flow property is "Length": require material property "linear density" (error)
+- if reference flow property is something else: require material property "gross density" (warning)
+
+
+TODO
+
+- modules A1-A3, C and D must be declared
+
+
+- warning if referenceToPrecedingDataset is missing
