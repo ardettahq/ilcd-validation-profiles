@@ -18,5 +18,10 @@
         <module>EPD-1.1-EPDItaly</module>
         <module>EPD-1.1-EPDNorway</module>
         <module>EPD-1.1-OEKOBAUDAT</module>
+        <module>EPD-1.1-InData_2018</module>
+        <module>EPD-1.2-Generic</module>
+        <module>EPD-1.2-EN15804_A1</module>
+        <module>EPD-1.2-EN15804_A2</module>
+        <module>EPD-1.2-OEKOBAUDAT</module>
     </modules>
 </project>
