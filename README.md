@@ -39,6 +39,8 @@ There are basically three options to create a profile:
 - Extend: The profile uses another profile and overwrites or/and extends files
 - Inclusion: The profile may has own properties / files but it also includes aspects of one or more other profiles
 
+> __Attention__: Before you can use the described arechtype, you have to install it: cd in the `archetype` directory and run `mvn install`.
+
 ### Independent
 
 An independent profile has all its configuration and files inside. The project structure is as follows:
@@ -64,7 +66,7 @@ mvn archetype:generate \
     -DarchetypeArtifactId=generate-profile \
     -DgroupdId=com.okworx.ilcd.validation.profiles \
     -DartifactId=<artifact-id> \
-    -Dversion=<profile-version>
+    -Dversion=1.0.0
 ```
 
 ### Extend
@@ -80,7 +82,7 @@ mvn archetype:generate \
     -DarchetypeArtifactId=generate-profile \
     -DgroupId=com.okworx.ilcd.validation.profiles \
     -DartifactId=<artifact-id> \
-    -Dversion=<profile-version> \
+    -Dversion=1.0.0 \
     -DextendProfile=yes \
     -DparentProfileGroupdId=com.okworx.ilcd.validation.profiles \
     -DparentProfileArtifactId=<parent-profile-artifactId> \
@@ -109,7 +111,7 @@ mvn archetype:generate \
     -DarchetypeArtifactId=generate-profile \
     -DgroupId=com.okworx.ilcd.validation.profiles \
     -DartifactId=<artifact-id> \
-    -Dversion=<profile-version> \
+    -Dversion=1.0.0 \
     -DincludeProfile=yes \
     -DincludedProfileGroupdId=com.okworx.ilcd.validation.profiles \
     -DincludedProfileArtifactId= \
