@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Created-By: 
+
+Name: ILCD-Validator-Profile
+Profile-Name: Lifecyclemodels Checks
+Profile-ILCD-Validation-Version: 1.0.0
+Profile-Description: performs various structural checks on the life cycle model datasets
+Profile-ActiveAspects: Profile Specific Rules
+Profile-StylesheetsPath: eu/europa/ec/jrc/lca/ilcd/stylesheets
+Profile-ValidationStylesheet: validate-lcms.xsl
+
