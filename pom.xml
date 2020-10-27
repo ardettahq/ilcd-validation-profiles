@@ -37,13 +37,6 @@
         <mavenJarPluginVersion>3.2.0</mavenJarPluginVersion>
     </properties>
 
-    <modules>
-        <module>ef</module>
-        <module>epd</module>
-        <module>ilcd</module>
-        <module>test</module>
-    </modules>
-
     <build>
         <plugins>
             <plugin>
