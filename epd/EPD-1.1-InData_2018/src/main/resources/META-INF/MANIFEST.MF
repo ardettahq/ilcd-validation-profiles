@@ -6,7 +6,7 @@ Profile-Name: EPD 1.1 InData Compliance 2018
 Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.5
 Profile-Description: ILCD+EPD with InData 2018 compliance rules 
-Profile-ActiveAspects: Links,XML Schema Validity,Profile Specific Rules,Categories
+Profile-ActiveAspects: Links,XML Schema Validity,Profile Specific Rules
 Profile-StylesheetsPath: edu/kit/iai/lca/epd/stylesheets
 Profile-ValidationStylesheet: indata-validation.xsl
 Profile-Changelog-Semantic: doc/Changes_Rules.md
