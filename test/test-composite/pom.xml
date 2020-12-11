@@ -17,11 +17,13 @@
             <groupId>com.okworx.ilcd.validation.profiles</groupId>
             <artifactId>test-base</artifactId>
             <version>1.0.3</version>
+			<scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.okworx.ilcd.validation.profiles</groupId>
             <artifactId>test-add-stylesheet</artifactId>
             <version>1.0.0</version>
+			<scope>provided</scope>
         </dependency>
     </dependencies>
 
