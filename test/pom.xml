@@ -20,4 +20,10 @@
         <module>test-add_schema</module>
         <module>test-composite</module>
     </modules>
+    
+    <scm>
+        <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
+        <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
+        <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
+    </scm>
 </project>
