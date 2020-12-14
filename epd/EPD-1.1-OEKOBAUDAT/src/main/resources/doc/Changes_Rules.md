@@ -92,3 +92,12 @@
 ## 1.0.35
 
 - remove rule where an error would be issued when gross density <> conversion factor to 1 kg
+
+
+## 1.0.40
+
+- add rules for checking material properties:
+  - if reference flow property is "Volume": value of material property "gross density" must match value of "conversion factor to 1 kg" (error)
+  - if reference flow property is "Area": value of material property "grammage" must match value of "conversion factor to 1 kg" (error)
+  - if reference flow property is "Length": value of material property "linear density" must match value of "conversion factor to 1 kg" (error)
+  

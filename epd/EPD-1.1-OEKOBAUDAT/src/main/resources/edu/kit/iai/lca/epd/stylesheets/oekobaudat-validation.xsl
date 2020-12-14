@@ -32,81 +32,100 @@
             </xsl:when>
         </xsl:choose>
 
+      <xsl:variable name="convfactor" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='conversion factor to 1 kg']]/@id]/matml:Data/text()"/>
+       
 		<!-- evaluate reference flow property: -->
 		<xsl:choose>
 			<!-- Volume -->
 			<xsl:when test="$refFP='93a60a56-a3c8-22da-a746-0800200c9a66'">
 				<!-- require gross density -->
-                <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="type" select="'warning'"/>
-                        <xsl:with-param name="message">Reference flow property is 'Volume', but required material property 'gross density' is not declared.</xsl:with-param>
-                    </xsl:call-template>                                                  
-                </xsl:if>
+             <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
+                 <xsl:call-template name="validationEvent">
+                     <xsl:with-param name="type" select="'warning'"/>
+                     <xsl:with-param name="message">Reference flow property is 'Volume', but required material property 'gross density' is not declared.</xsl:with-param>
+                 </xsl:call-template>                                                  
+             </xsl:if>
+			   
+			   <!-- gross density must be equal to conv.factor to 1 kg -->       
+			   <xsl:variable name="grossdensity" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density']]/@id]/matml:Data/text()"/>        
+			   
+			   <xsl:if test="$grossdensity!='' and $convfactor!='' and $grossdensity!=$convfactor">
+			      <xsl:call-template name="validationEvent">
+			         <xsl:with-param name="message">Reference flow property is 'Volume', so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must match the value of the material property 'gross density' (<xsl:value-of select="$grossdensity"/>).</xsl:with-param>
+			      </xsl:call-template>                                                  
+			   </xsl:if>
+
 			</xsl:when>
-			<!-- Area -->
+			
+		   <!-- Area -->
 			<xsl:when test="$refFP='93a60a56-a3c8-19da-a746-0800200c9a66'">
 				<!-- require grammage and thickness -->
-                <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='grammage'])=0">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Reference flow property is 'Area', but required material property 'grammage' is not declared.</xsl:with-param>
-                    </xsl:call-template>                                                  
-                </xsl:if>
-                <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='layer thickness'])=0">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Reference flow property is 'Area', but required material property 'layer thickness' is not declared.</xsl:with-param>
-                    </xsl:call-template>                                                  
-                </xsl:if>
+             <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='grammage'])=0">
+                 <xsl:call-template name="validationEvent">
+                     <xsl:with-param name="message">Reference flow property is 'Area', but required material property 'grammage' is not declared.</xsl:with-param>
+                 </xsl:call-template>                                                  
+             </xsl:if>
+             <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='layer thickness'])=0">
+                 <xsl:call-template name="validationEvent">
+                     <xsl:with-param name="message">Reference flow property is 'Area', but required material property 'layer thickness' is not declared.</xsl:with-param>
+                 </xsl:call-template>                                                  
+             </xsl:if>
+			
+			   <!-- grammage must be equal to conv.factor to 1 kg -->       
+			   <xsl:variable name="grammage" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='grammage']]/@id]/matml:Data/text()"/>        
+			   
+			   <xsl:if test="$grammage!='' and $convfactor!='' and $grammage!=$convfactor">
+			      <xsl:call-template name="validationEvent">
+			         <xsl:with-param name="message">Reference flow property is 'Area', so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must match the value of the material property 'grammage' (<xsl:value-of select="$grammage"/>).</xsl:with-param>
+			      </xsl:call-template>                                                  
+			   </xsl:if>
+			
 			</xsl:when>
-			<!-- Length -->
+
+		   <!-- Length -->
 			<xsl:when test="$refFP='838aaa23-0117-11db-92e3-0800200c9a66'">
 				<!-- require linear density -->
-                <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='linear density'])=0">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Reference flow property is 'Length', but required material property 'linear density' is not declared.</xsl:with-param>
-                    </xsl:call-template>                                                  
-                </xsl:if>
+             <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='linear density'])=0">
+                 <xsl:call-template name="validationEvent">
+                     <xsl:with-param name="message">Reference flow property is 'Length', but required material property 'linear density' is not declared.</xsl:with-param>
+                 </xsl:call-template>                                                  
+             </xsl:if>
+			   
+			   <!-- linear density must be equal to conv.factor to 1 kg -->       
+			   <xsl:variable name="lineardensity" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='lineardensity']]/@id]/matml:Data/text()"/>        
+			   
+			   <xsl:if test="$lineardensity!='' and $convfactor!='' and $lineardensity!=$convfactor">
+			      <xsl:call-template name="validationEvent">
+			         <xsl:with-param name="message">Reference flow property is 'Length', so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must match the value of the material property 'linear density' (<xsl:value-of select="$lineardensity"/>).</xsl:with-param>
+			      </xsl:call-template>                                                  
+			   </xsl:if>
 			</xsl:when>
-			<!-- Mass -->
-			<xsl:when test="$refFP='93a60a56-a3c8-11da-a746-0800200b9a66'">
-				<!-- require gross density -->
-                <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="type" select="'warning'"/>
-                        <xsl:with-param name="message">Reference flow property is 'Mass', but required material property 'gross density' is not declared.</xsl:with-param>
-                    </xsl:call-template>                                                  
-                </xsl:if>
-			</xsl:when>
-			<!-- other -->
+		   
+		   <!-- Mass -->
+		   <xsl:when test="$refFP='93a60a56-a3c8-11da-a746-0800200b9a66'">
+		      <!-- require gross density -->
+		      <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
+		         <xsl:call-template name="validationEvent">
+		            <xsl:with-param name="type" select="'warning'"/>
+		            <xsl:with-param name="message">Reference flow property is 'Mass', but required material property 'gross density' is not declared.</xsl:with-param>
+		         </xsl:call-template>                                                  
+		      </xsl:if>
+		   </xsl:when>
+		   
+		   <!-- other -->
 			<xsl:otherwise>
 				<!-- require gross density -->
-                <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="type" select="'warning'"/>
-                        <xsl:with-param name="message">Required material property 'gross density' is not declared.</xsl:with-param>
-                    </xsl:call-template>                                                  
-                </xsl:if>
-			
+             <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
+                 <xsl:call-template name="validationEvent">
+                     <xsl:with-param name="type" select="'warning'"/>
+                     <xsl:with-param name="message">Required material property 'gross density' is not declared.</xsl:with-param>
+                 </xsl:call-template>                                                  
+             </xsl:if>
 			</xsl:otherwise>
 		</xsl:choose>		
 
-		<!-- ref. flow's ref FP is Area -> require grammage, thickness -->       
-
-
-        <!-- gross density must be equal to conv.factor to 1 kg -->       
-<!--        <xsl:variable name="grossdensity" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density']]/@id]/matml:Data/text()"/>        
-        <xsl:variable name="convfactor" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='conversion factor to 1 kg']]/@id]/matml:Data/text()"/>
-
-        <xsl:if test="$grossdensity!='' and $convfactor!='' and $grossdensity!=$convfactor">
-            <xsl:call-template name="validationEvent">
-                <xsl:with-param name="message">The value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must match the value of the material property 'gross density' (<xsl:value-of select="$grossdensity"/>).</xsl:with-param>
-            </xsl:call-template>                                                  
-        </xsl:if>
--->
     </xsl:template>
     
-
-
 
     <xsl:template name="checkFieldsPresence">
 
