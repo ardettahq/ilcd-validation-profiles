@@ -24,8 +24,8 @@
     </xs:redefine>
     <xs:complexType name="AdministrativeInformationType" mixed="false">
         <xs:sequence>
-            <!--<xs:element ref="common:commissionerAndGoal" minOccurs="0" edoc:id="1-5-24"/>-->
-            <!--<xs:element name="dataGenerator" type="DataGeneratorType" minOccurs="0" edoc:id="1-5-26"/>-->
+            <xs:element ref="common:commissionerAndGoal" minOccurs="0" edoc:id="1-5-24"/>
+            <xs:element name="dataGenerator" type="DataGeneratorType" minOccurs="0" edoc:id="1-5-26"/>
             <xs:element name="dataEntryBy" type="DataEntryByType" minOccurs="0">
                 <xs:annotation>
                     <xs:appinfo>
@@ -362,13 +362,13 @@
       <xs:element name="dataSelectionAndCombinationPrinciples" type="common:FTMultiLang" minOccurs="0" maxOccurs="100" edoc:id="1-3-16-50"/>
       <xs:element name="deviationsFromSelectionAndCombinationPrinciples" type="common:FTMultiLang" minOccurs="0" maxOccurs="100" edoc:id="1-3-16-51"/>
       <xs:element name="dataTreatmentAndExtrapolationsPrinciples" type="common:FTMultiLang" minOccurs="0" maxOccurs="100" edoc:id="1-3-16-52"/>
-      <xs:element name="deviationsFromTreatmentAndExtrapolationPrinciples" type="common:FTMultiLang" minOccurs="0" maxOccurs="100" edoc:id="1-3-16-53"/>
+      <xs:element name="deviationsFromTreatmentAndExtrapolationPrinciples" type="common:FTMultiLang" minOccurs="0" maxOccurs="100" edoc:id="1-3-16-53"/>-->
       <xs:element name="referenceToDataHandlingPrinciples" type="common:GlobalReferenceType" minOccurs="0" maxOccurs="unbounded" edoc:id="1-3-16-54">
         <xs:unique name="referenceToDataHandlingPrinciplesShortDescriptionLangUniqueConstraint">
           <xs:selector xpath="common:shortDescription"/>
           <xs:field xpath="@xml:lang"/>
         </xs:unique>
-      </xs:element>-->
+      </xs:element>
             <xs:element name="referenceToDataSource" type="common:GlobalReferenceType" minOccurs="0" maxOccurs="unbounded">
                 <xs:annotation>
                     <xs:appinfo>
@@ -970,7 +970,7 @@
                 <xs:documentation>Indicates, which version of the ILCD format is used</xs:documentation>
             </xs:annotation>
         </xs:attribute>
-        <xs:attribute name="locations" type="common:String">
+       <xs:attribute name="locations" type="common:String">
             <xs:annotation>
                 <xs:appinfo>
                     <ilcd:element id="1-b" name="location"/>
@@ -991,6 +991,8 @@
             </xs:annotation>
         </xs:attribute>
         <xs:anyAttribute namespace="##other" processContents="lax"/>
+       
+       
     </xs:complexType>
     <xs:complexType name="ProcessInformationType" mixed="false">
         <xs:sequence>
@@ -1197,7 +1199,7 @@
     <xs:complexType name="ReviewType">
         <xs:sequence>
             <!--<xs:group ref="common:ValidationGroup1"/>-->
-            <xs:element ref="common:reviewDetails" minOccurs="0" maxOccurs="100"/>
+            <xs:element ref="common:reviewDetails" minOccurs="0" maxOccurs="1"/>
             <xs:group ref="common:ValidationGroup3"/>
             <xs:element ref="common:other" minOccurs="0" maxOccurs="1"/>
         </xs:sequence>
