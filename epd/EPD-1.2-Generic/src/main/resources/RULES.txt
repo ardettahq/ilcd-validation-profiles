@@ -22,13 +22,7 @@
 
 - reference to dataset format: both 'ILCD format 1.1' and 'EPD Data Format Extensions 1.2' must be declared
 
-- all indicators must be present
-
 - module name must be one of A1|A2|A3|A4|A5|A1-A3|B1|B2|B3|B4|B5|B6|B7|C1|C2|C3|C4|D
-
-- warning if any indicator value for modules A1,A2,A3,A1-A3 is negative except for GWP/POPC/CRU/MFR/MER/EEx
-
-- error if module C and/or D is not declared
 
 - check whether a valid reference flow property is present in the reference flow dataset
 

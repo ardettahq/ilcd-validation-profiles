@@ -146,18 +146,6 @@
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
-        <xsl:call-template name="checkPresence">
-            <xsl:with-param name="element" select="process:processInformation/process:technology/process:technologyDescriptionAndIncludedProcesses"/>
-            <xsl:with-param name="elementDesc" select="'technology description'"/>
-            <xsl:with-param name="messagePrefix"/>
-        </xsl:call-template>
-
-        <xsl:call-template name="checkPresence">
-            <xsl:with-param name="element" select="process:processInformation/process:technology/process:technologicalApplicability"/>
-            <xsl:with-param name="elementDesc" select="'technical purpose'"/>
-            <xsl:with-param name="messagePrefix"/>
-        </xsl:call-template>
-
         <xsl:call-template name="checkValue">
             <xsl:with-param name="element" select="process:modellingAndValidation/process:LCIMethodAndAllocation/process:typeOfDataSet"/>
             <xsl:with-param name="value1" select="'EPD'"/>
@@ -220,12 +208,6 @@
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
- <!--       <xsl:call-template name="checkPresence">
-            <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:dateOfLastRevision"/>
-            <xsl:with-param name="elementDesc" select="'date of last revision'"/>
-            <xsl:with-param name="messagePrefix"/>
-        </xsl:call-template>
--->
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:referenceToOwnershipOfDataSet"/>
             <xsl:with-param name="elementDesc" select="'owner of dataset'"/>
