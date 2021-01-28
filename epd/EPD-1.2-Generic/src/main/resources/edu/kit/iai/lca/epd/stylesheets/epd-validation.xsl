@@ -4,7 +4,7 @@
     xmlns:locations="http://lca.jrc.it/ILCD/Locations" xmlns:lciamethodologies="http://lca.jrc.it/ILCD/LCIAMethodologies" xmlns:process="http://lca.jrc.it/ILCD/Process"
     xmlns:lciamethod="http://lca.jrc.it/ILCD/LCIAMethod" xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:flowproperty="http://lca.jrc.it/ILCD/FlowProperty"
     xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
-    xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:matml="http://www.matml.org/">
+    xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
 
     <xsl:import href="validate-common-1.0.xsl"/>
     <xsl:import href="validate-references-1.0.xsl"/>
@@ -23,9 +23,18 @@
 
 
     <xsl:template match="process:processDataSet">
+        <xsl:call-template name="checkEPD12Version"/>
         <xsl:call-template name="checkFieldsPresence"/>
         <xsl:call-template name="checkModules"/>
         <xsl:call-template name="checkBackgroundData"/>
+    </xsl:template>
+
+    <xsl:template name="checkEPD12Version">
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="/process:processDataSet[@epd2:epd-version='1.2']"/>
+            <xsl:with-param name="elementDesc">On root element, attribute @epd-version with value "1.2"</xsl:with-param>
+            <xsl:with-param name="suppressDefaultPrefix" select="'true'"/>
+        </xsl:call-template>
     </xsl:template>
 
     <xsl:template match="flow:flowDataSet">
