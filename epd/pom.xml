@@ -1,5 +1,5 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <artifactId>EPD-parent</artifactId>
     <version>1.0.0</version>
@@ -22,6 +22,9 @@
         <module>EPD-1.2-Generic</module>
         <module>EPD-1.2-EN15804_A1</module>
         <module>EPD-1.2-EN15804_A2</module>
+        <module>EPD-1.2-Generic-15804_A1</module>
+        <module>EPD-1.2-Generic-15804_A2</module>
         <module>EPD-1.2-OEKOBAUDAT</module>
-    </modules>
+        <module>EPD-1.2-EPDNorway_A1</module>
+  </modules>
 </project>
