@@ -34,7 +34,8 @@
 
     <properties>
 	    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <mavenJarPluginVersion>3.2.0</mavenJarPluginVersion>
+        <maven.jar.plugin.version>3.2.0</maven.jar.plugin.version>
+        <staging.timeout.minutes>8</staging.timeout.minutes>
     </properties>
 
     <build>
@@ -48,6 +49,7 @@
                     <serverId>ossrh</serverId>
                     <nexusUrl>https://oss.sonatype.org/</nexusUrl>
                     <autoReleaseAfterClose>true</autoReleaseAfterClose>
+                    <stagingProgressTimeoutMinutes>${staging.timeout.minutes}</stagingProgressTimeoutMinutes>
                 </configuration>
             </plugin>
             <plugin>
@@ -97,7 +99,7 @@
                 <plugin><!-- set target/jar-content as source directory for jar -->
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-jar-plugin</artifactId>
-                    <version>${mavenJarPluginVersion}</version>
+                    <version>${maven.jar.plugin.version}</version>
                     <configuration>
                         <classesDirectory>${project.basedir}/target/jar-content/</classesDirectory>
                         <includes>**/*</includes>
