@@ -12,6 +12,11 @@
         <xsl:apply-templates/>
     </xsl:template>
 
+    <xsl:template match="process:processDataSet">
+        <xsl:call-template name="checkFieldsPresence"/>
+        <xsl:call-template name="checkMandatoryModules"/>
+    </xsl:template>
+
     <xsl:template match="flow:flowDataSet">
         <xsl:call-template name="checkFlowMaterialProperties"/>
     </xsl:template>
@@ -111,17 +116,7 @@
 		         </xsl:call-template>                                                  
 		      </xsl:if>
 		   </xsl:when>
-		   
-		   <!-- other -->
-			<xsl:otherwise>
-				<!-- require gross density -->
-             <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
-                 <xsl:call-template name="validationEvent">
-                     <xsl:with-param name="type" select="'warning'"/>
-                     <xsl:with-param name="message">Required material property 'gross density' is not declared.</xsl:with-param>
-                 </xsl:call-template>                                                  
-             </xsl:if>
-			</xsl:otherwise>
+
 		</xsl:choose>		
 
     </xsl:template>
@@ -131,7 +126,7 @@
 
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element"
-                select="process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyzàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿžšœ', 'ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞŸŽŠŒ') = 'OEKOBAU.DAT']"/>
+                select="process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']"/>
             <xsl:with-param name="elementDesc" select="'OEKOBAU.DAT categories'"/>
             <xsl:with-param name="suppressDefaultPrefix" select="'true'"/>
             <xsl:with-param name="messagePrefix"/>
@@ -256,6 +251,87 @@
         </xsl:call-template>
 
         <xsl:apply-templates/>
+
+    </xsl:template>
+
+    <xsl:variable name="LCIIndicators">
+        <LCIIndicator name="PERE">20f32be5-0398-4288-9b6d-accddd195317</LCIIndicator>
+        <LCIIndicator name="PERM">fb3ec0de-548d-4508-aea5-00b73bf6f702</LCIIndicator>
+        <LCIIndicator name="PERT">53f97275-fa8a-4cdd-9024-65936002acd0</LCIIndicator>
+        <LCIIndicator name="PENRE">ac857178-2b45-46ec-892a-a9a4332f0372</LCIIndicator>
+        <LCIIndicator name="PENRM">1421caa0-679d-4bf4-b282-0eb850ccae27</LCIIndicator>
+        <LCIIndicator name="PENRT">06159210-646b-4c8d-8583-da9b3b95a6c1</LCIIndicator>
+        <LCIIndicator name="SM">c6a1f35f-2d09-4f54-8dfb-97e502e1ce92</LCIIndicator>
+        <LCIIndicator name="RSF">64333088-a55f-4aa2-9a31-c10b07816787</LCIIndicator>
+        <LCIIndicator name="NRSF">89def144-d39a-4287-b86f-efde453ddcb2</LCIIndicator>
+        <LCIIndicator name="FW">3cf952c8-f3a4-461d-8c96-96456ca62246</LCIIndicator>
+        <LCIIndicator name="HWD">430f9e0f-59b2-46a0-8e0d-55e0e84948fc</LCIIndicator>
+        <LCIIndicator name="NHWD">b29ef66b-e286-4afa-949f-62f1a7b4d7fa</LCIIndicator>
+        <LCIIndicator name="RWD">3449546e-52ad-4b39-b809-9fb77cea8ff6</LCIIndicator>
+        <LCIIndicator name="CRU">a2b32f97-3fc7-4af2-b209-525bc6426f33</LCIIndicator>
+        <LCIIndicator name="MFR">d7fe48a5-4103-49c8-9aae-b0b5dfdbd6ae</LCIIndicator>
+        <LCIIndicator name="MER">59a9181c-3aaf-46ee-8b13-2b3723b6e447</LCIIndicator>
+        <LCIIndicator name="EEE">4da0c987-2b76-40d6-9e9e-82a017aaaf29</LCIIndicator>
+        <LCIIndicator name="EET">98daf38a-7a79-46d3-9a37-2b7bd0955810</LCIIndicator>
+   </xsl:variable>
+
+    <xsl:variable name="LCIAIndicatorsLiteral">
+        <LCIAIndicator name="GWP">77e416eb-a363-4258-a04e-171d843a6460</LCIAIndicator>
+        <LCIAIndicator name="ODP">06dcd26f-025f-401a-a7c1-5e457eb54637</LCIAIndicator>
+        <LCIAIndicator name="AP">b4274add-93b7-4905-a5e4-2e878c4e4216</LCIAIndicator>
+        <LCIAIndicator name="EP">f58827d0-b407-4ec6-be75-8b69efb98a0f</LCIAIndicator>
+        <LCIAIndicator name="POCP">1e84a202-dae6-42aa-9e9d-71ea48b8be00</LCIAIndicator>
+        <LCIAIndicator name="ADPE">f7c73bb9-ab1a-4249-9c6d-379a0de6f67e</LCIAIndicator>
+        <LCIAIndicator name="ADPF">804ebcdf-309d-4098-8ed8-fdaf2f389981</LCIAIndicator>
+    </xsl:variable>
+
+    <xsl:variable name="LCIAIndicators"
+                  select="document('')//xsl:variable[@name='LCIAIndicatorsLiteral']/*" />
+
+    <xsl:template name="checkMandatoryModules">
+        <xsl:variable name="originalDocument" select="/" />
+
+        <xsl:for-each select="$LCIAIndicators">
+            <xsl:variable name="currentIndicatorUUID" select="./text()"/>
+            <xsl:variable name="countA1toA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1-A3' and string-length(text())!=0])"/>
+            <xsl:variable name="countA1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1' and string-length(text())!=0])"/>
+            <xsl:variable name="countA2" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A2' and string-length(text())!=0])"/>
+            <xsl:variable name="countA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A3' and string-length(text())!=0])"/>
+
+            <!-- make an exception for generic datasets in specific OEKOBAUDAT categories that only model usage, EoL, energy&transport services -->
+            <xsl:variable name="makeException">
+                <xsl:choose>
+                    <xsl:when test="$originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']">
+                        <xsl:choose>
+                            <xsl:when test="$originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']/common:class[@level='0' and @classId='9']">
+                                <xsl:value-of select="true()"/>
+                            </xsl:when>
+                            <xsl:when test="$originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']/common:class[@level='0' and @classId='100']">
+                                <xsl:value-of select="true()"/>
+                            </xsl:when>
+                            <xsl:when test="$originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']/common:class[@level='1' and @classId='8.6']">
+                                <xsl:value-of select="true()"/>
+                            </xsl:when>
+                            <xsl:when test="starts-with($originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:name/process:baseName[@xml:lang='de'], 'Strom') and $originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']/common:class[@level='2' and @classId='9.2.05']">
+                                <xsl:value-of select="true()"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:value-of select="false()"/>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:value-of select="false()"/>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:variable>
+
+            <xsl:if test="$makeException='false' and ($countA1toA3=0 and ($countA1 + $countA2 + $countA3 != 3))">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">module A1-A3 has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:for-each>
 
     </xsl:template>
 

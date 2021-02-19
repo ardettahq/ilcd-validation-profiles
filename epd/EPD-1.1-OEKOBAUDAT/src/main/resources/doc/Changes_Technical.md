@@ -1,3 +1,9 @@
+## 1.0.41
+
+- restore enforcement of profile-specific checks
+- reverse order of entries in rules changelog
+
+
 ## 1.0.39
 
 - update ÖKOBAUDAT categories (12.10.2020)
