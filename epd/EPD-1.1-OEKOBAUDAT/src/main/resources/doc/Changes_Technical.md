@@ -2,6 +2,7 @@
 
 - restore enforcement of profile-specific checks
 - reverse order of entries in rules changelog
+- update reference data
 
 
 ## 1.0.39
