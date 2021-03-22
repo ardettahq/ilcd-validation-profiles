@@ -254,7 +254,7 @@
 
     </xsl:template>
 
-    <xsl:variable name="LCIIndicators">
+    <xsl:variable name="LCIIndicatorsLiteral">
         <LCIIndicator name="PERE">20f32be5-0398-4288-9b6d-accddd195317</LCIIndicator>
         <LCIIndicator name="PERM">fb3ec0de-548d-4508-aea5-00b73bf6f702</LCIIndicator>
         <LCIIndicator name="PERT">53f97275-fa8a-4cdd-9024-65936002acd0</LCIIndicator>
