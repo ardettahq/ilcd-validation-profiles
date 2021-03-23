@@ -12,6 +12,10 @@
         <xsl:apply-templates/>
     </xsl:template>
 
+    <xsl:template match="process:processDataSet">
+        <xsl:call-template name="checkFieldsPresence"/>
+    </xsl:template>
+
     <xsl:template match="flow:flowDataSet">
         <xsl:call-template name="checkFlowMaterialProperties"/>
     </xsl:template>
@@ -212,7 +216,11 @@
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
-<!-- TODO referenceToPrecedingDatasetVersion -->
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:administrativeInformation/common:referenceToPrecedingDataSetVersion"/>
+            <xsl:with-param name="elementDesc" select="'reference to preceding version of dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
 
         <xsl:apply-templates/>
 

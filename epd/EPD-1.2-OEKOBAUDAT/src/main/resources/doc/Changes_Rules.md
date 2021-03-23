@@ -1,4 +1,5 @@
-## 1.0.0
+
+## 1.2.0
 
 - the following fields must be present:
 	UUID
@@ -45,11 +46,5 @@
 - if reference flow property is "Volume": require material property "gross density" (error)
 - if reference flow property is "Length": require material property "linear density" (error)
 - if reference flow property is something else: require material property "gross density" (warning)
-
-
-TODO
-
-- modules A1-A3, C and D must be declared
-
 
 - warning if referenceToPrecedingDataset is missing
