@@ -20,7 +20,7 @@
     <xsl:template match="process:processDataSet">
        <xsl:call-template name="checkIndicatorPresence"/>
 
-       <xsl:call-template name="checkModules"/>
+       <xsl:call-template name="checkMandatoryModules"/>
        
        <xsl:call-template name="checkPresence">
           <xsl:with-param name="element"
@@ -33,34 +33,63 @@
     </xsl:template>
    
    
-   <xsl:template name="checkModules">
-      <!-- check for presence of C and D -->
-      <xsl:for-each select="//common:other/epd:amount">
-         <xsl:variable name="module" select="concat('|', @epd:module, '|')"/>
-         <!-- check module name -->
-         <xsl:choose>
-            <xsl:when test="$module='||'">
-               <xsl:call-template name="validationEvent">
-                  <xsl:with-param name="message">No module declared for value <xsl:value-of select="./text()"/></xsl:with-param>
-               </xsl:call-template>
-            </xsl:when>
-            <xsl:otherwise>
-               <xsl:if test="not(contains($allowedModules, $module))">
-                  <xsl:call-template name="validationEvent">
-                     <xsl:with-param name="message">Module name '<xsl:value-of select="@epd:module"/>' is invalid. Only one of <xsl:value-of select="$allowedModules"/> is allowed.</xsl:with-param>                            
-                  </xsl:call-template>
-               </xsl:if>
-            </xsl:otherwise>
-         </xsl:choose>            
-      </xsl:for-each>
-      
-      <!-- if D is declared, also C must be declared -->
-      <xsl:if test="count(//common:other//epd:amount[@epd:module='D' and count(preceding-sibling::epd:amount[starts-with(@epd:module,'C')])=0 and count(following-sibling::epd:amount[starts-with(@epd:module,'C')])=0])!=0">
-         <xsl:call-template name="validationEvent">
-            <xsl:with-param name="message">A value for module D has been declared for at least one indicator without declaring a value for module C, which is required in this case.</xsl:with-param>                            
-         </xsl:call-template>
-      </xsl:if>
-   </xsl:template>
+   <!-- check for mandatory modules -->	
+	<xsl:variable name="LCIAIndicatorsLiteral">
+	    <LCIAIndicator name="AP">b5c611c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="GWP-total">6a37f984-a4b3-458a-a20a-64418c145fa2</LCIAIndicator>
+	    <LCIAIndicator name="GWP-biogenic">2356e1ab-0185-4db5-86e5-16de51c7485c</LCIAIndicator>
+	    <LCIAIndicator name="GWP-fossil">5f635281-343e-44fb-83df-1971b155e6b6</LCIAIndicator>
+	    <LCIAIndicator name="GWP-luluc">4331bbdb-978a-490d-8707-eeb047f01a55</LCIAIndicator>
+	    <LCIAIndicator name="ETP-fw">ee1082d1-b0f7-43ca-a1f0-21e2a4a74511</LCIAIndicator>
+	    <LCIAIndicator name="PM">b5c602c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="EP-marine">b5c619fa-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="EP-freshwater">b53ec18f-7377-4ad3-86eb-cc3f4f276b2b</LCIAIndicator>
+	    <LCIAIndicator name="EP-terrestrial">b5c614d2-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="HTP-c">2299222a-bbd8-474f-9d4f-4dd1f18aea7c</LCIAIndicator>
+	    <LCIAIndicator name="HTP-nc">3af763a5-b7a1-48c9-9cee-1f223481fcef</LCIAIndicator>
+	    <LCIAIndicator name="IRP">b5c632be-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="SQP">b2ad6890-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="ODP">b5c629d6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="POCP">b5c610fe-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="ADPF">b2ad6110-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="ADPE">b2ad6494-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="WDP">b2ad66ce-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	</xsl:variable>
+
+    <xsl:variable name="LCIAIndicators"
+                  select="document('')//xsl:variable[@name='LCIAIndicatorsLiteral']/*" />
+
+	<!-- A1-A3 (or A1, A2 and A3), C and D are mandatory -->
+    <xsl:template name="checkMandatoryModules">
+        <xsl:variable name="originalDocument" select="/" />
+
+        <xsl:for-each select="$LCIAIndicators">
+            <xsl:variable name="currentIndicatorUUID" select="./text()"/>
+            <xsl:variable name="countA1toA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1-A3' and string-length(text())!=0])"/>
+            <xsl:variable name="countA1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1' and string-length(text())!=0])"/>
+            <xsl:variable name="countA2" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A2' and string-length(text())!=0])"/>
+            <xsl:variable name="countA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A3' and string-length(text())!=0])"/>
+            <xsl:variable name="countC" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C' and string-length(text())!=0])"/>
+            <xsl:variable name="countD" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='D' and string-length(text())!=0])"/>
+
+            <xsl:if test="$countA1toA3=0 and ($countA1 + $countA2 + $countA3 != 3)">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">mandatory module A1-A3 has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+            <xsl:if test="$countC=0">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">mandatory module C has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+            <xsl:if test="$countD=0">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">mandatory module D has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:for-each>
+
+    </xsl:template>
    
 
    <xsl:template name="checkIndicatorPresence">
@@ -236,7 +265,7 @@
         <xsl:for-each select="process:exchanges/process:exchange[process:referenceToFlowDataSet/@refObjectId = $uuid]/common:other/epd:amount[@epd:module='A1' or @epd:module='A2' or @epd:module='A3' or @epd:module='A1-A3']">
             <xsl:if test="$negativeAllowed!='true' and starts-with(., '-')">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="type" select="'warning'"></xsl:with-param>
+                    <xsl:with-param name="type" select="'warning'"/>
                     <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCI indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>).</xsl:with-param>
                 </xsl:call-template>               
             </xsl:if>
@@ -255,7 +284,7 @@
         <xsl:for-each select="process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId = $uuid]/common:other/epd:amount[@epd:module='A1' or @epd:module='A2' or @epd:module='A3' or @epd:module='A1-A3']">
             <xsl:if test="$negativeAllowed!='true' and starts-with(., '-')">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="type" select="'warning'"></xsl:with-param>
+                    <xsl:with-param name="type" select="'warning'"/>
                     <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCIA indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>).</xsl:with-param>
                 </xsl:call-template>               
             </xsl:if>
