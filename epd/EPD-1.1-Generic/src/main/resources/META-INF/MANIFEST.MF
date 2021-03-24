@@ -12,8 +12,8 @@ Profile-Schemas: EPD_DataSet.xsd,ILCD_LCIAMethodDataSet.xsd,ILCD_FlowDataSet.xsd
 Profile-StylesheetsPath: edu/kit/iai/lca/epd/stylesheets
 Profile-ValidationStylesheet: epd-validation.xsl
 Profile-Reference: edu/kit/iai/lca/epd/reference
-Profile-ReferenceElementaryFlows: EPD_elementary_flows_03a_2019.ser.z
-Profile-ReferenceObjectsOther: EPD_reference_objects_06_2020.ser.z
+Profile-ReferenceElementaryFlows: EPD_elementary_flows_empty.ser.z
+Profile-ReferenceObjectsOther: EPD_reference_objects_03_2021.ser.z
 
 
 

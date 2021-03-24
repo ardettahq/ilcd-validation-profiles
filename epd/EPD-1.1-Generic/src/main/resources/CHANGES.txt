@@ -1,3 +1,8 @@
+1.0.3
+
+- update reference data with new ecoinvent and GaBi databases
+
+
 1.0.2
 
 - adjust profile description
