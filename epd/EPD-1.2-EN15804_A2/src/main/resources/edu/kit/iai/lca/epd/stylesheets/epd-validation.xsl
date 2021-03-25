@@ -40,15 +40,15 @@
 	    <LCIAIndicator name="GWP-biogenic">2356e1ab-0185-4db5-86e5-16de51c7485c</LCIAIndicator>
 	    <LCIAIndicator name="GWP-fossil">5f635281-343e-44fb-83df-1971b155e6b6</LCIAIndicator>
 	    <LCIAIndicator name="GWP-luluc">4331bbdb-978a-490d-8707-eeb047f01a55</LCIAIndicator>
-	    <LCIAIndicator name="ETP-fw">ee1082d1-b0f7-43ca-a1f0-21e2a4a74511</LCIAIndicator>
-	    <LCIAIndicator name="PM">b5c602c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="ETP-fw" optional="true">ee1082d1-b0f7-43ca-a1f0-21e2a4a74511</LCIAIndicator>
+	    <LCIAIndicator name="PM" optional="true">b5c602c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
 	    <LCIAIndicator name="EP-marine">b5c619fa-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
 	    <LCIAIndicator name="EP-freshwater">b53ec18f-7377-4ad3-86eb-cc3f4f276b2b</LCIAIndicator>
 	    <LCIAIndicator name="EP-terrestrial">b5c614d2-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="HTP-c">2299222a-bbd8-474f-9d4f-4dd1f18aea7c</LCIAIndicator>
-	    <LCIAIndicator name="HTP-nc">3af763a5-b7a1-48c9-9cee-1f223481fcef</LCIAIndicator>
-	    <LCIAIndicator name="IRP">b5c632be-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="SQP">b2ad6890-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="HTP-c" optional="true">2299222a-bbd8-474f-9d4f-4dd1f18aea7c</LCIAIndicator>
+	    <LCIAIndicator name="HTP-nc" optional="true">3af763a5-b7a1-48c9-9cee-1f223481fcef</LCIAIndicator>
+	    <LCIAIndicator name="IRP" optional="true">b5c632be-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="SQP" optional="true">b2ad6890-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
 	    <LCIAIndicator name="ODP">b5c629d6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
 	    <LCIAIndicator name="POCP">b5c610fe-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
 	    <LCIAIndicator name="ADPF">b2ad6110-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
@@ -57,7 +57,7 @@
 	</xsl:variable>
 
     <xsl:variable name="LCIAIndicators"
-                  select="document('')//xsl:variable[@name='LCIAIndicatorsLiteral']/*" />
+                  select="document('')//xsl:variable[@name='LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
 
 	<!-- A1-A3 (or A1, A2 and A3), C and D are mandatory -->
     <xsl:template name="checkMandatoryModules">
