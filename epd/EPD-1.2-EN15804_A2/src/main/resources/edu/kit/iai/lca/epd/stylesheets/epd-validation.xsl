@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- ILCD Format Version 1.1_SNAPSHOT Tools Build 1016 -->
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exslt="http://exslt.org/common" xmlns:categories="http://lca.jrc.it/ILCD/Categories"
-    xmlns:locations="http://lca.jrc.it/ILCD/Locations" xmlns:lciamethodologies="http://lca.jrc.it/ILCD/LCIAMethodologies" xmlns:process="http://lca.jrc.it/ILCD/Process"
-    xmlns:lciamethod="http://lca.jrc.it/ILCD/LCIAMethod" xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:flowproperty="http://lca.jrc.it/ILCD/FlowProperty"
-    xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
-    xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:matml="http://www.matml.org/">
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:process="http://lca.jrc.it/ILCD/Process"
+                xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013">
 
     <xsl:import href="validate-common-1.0.xsl"/>
 
@@ -39,7 +35,7 @@
 	    <LCIAIndicator name="GWP-total">6a37f984-a4b3-458a-a20a-64418c145fa2</LCIAIndicator>
 	    <LCIAIndicator name="GWP-biogenic">2356e1ab-0185-4db5-86e5-16de51c7485c</LCIAIndicator>
 	    <LCIAIndicator name="GWP-fossil">5f635281-343e-44fb-83df-1971b155e6b6</LCIAIndicator>
-	    <LCIAIndicator name="GWP-luluc">4331bbdb-978a-490d-8707-eeb047f01a55</LCIAIndicator>
+	    <LCIAIndicator name="GWP-luluc" optional="true">4331bbdb-978a-490d-8707-eeb047f01a55</LCIAIndicator>
 	    <LCIAIndicator name="ETP-fw" optional="true">ee1082d1-b0f7-43ca-a1f0-21e2a4a74511</LCIAIndicator>
 	    <LCIAIndicator name="PM" optional="true">b5c602c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
 	    <LCIAIndicator name="EP-marine">b5c619fa-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
@@ -59,7 +55,7 @@
     <xsl:variable name="LCIAIndicators"
                   select="document('')//xsl:variable[@name='LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
 
-	<!-- A1-A3 (or A1, A2 and A3), C and D are mandatory -->
+	<!-- A1-A3 (or A1, A2 and A3), (C1, C2, C3 or C4) and D are mandatory -->
     <xsl:template name="checkMandatoryModules">
         <xsl:variable name="originalDocument" select="/" />
 
@@ -69,20 +65,51 @@
             <xsl:variable name="countA1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1' and string-length(text())!=0])"/>
             <xsl:variable name="countA2" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A2' and string-length(text())!=0])"/>
             <xsl:variable name="countA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A3' and string-length(text())!=0])"/>
-            <xsl:variable name="countC" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C' and string-length(text())!=0])"/>
+            <xsl:variable name="countC1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C1' and string-length(text())!=0])"/>
+            <xsl:variable name="countC2" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C2' and string-length(text())!=0])"/>
+            <xsl:variable name="countC3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C3' and string-length(text())!=0])"/>
+            <xsl:variable name="countC4" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C4' and string-length(text())!=0])"/>
             <xsl:variable name="countD" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='D' and string-length(text())!=0])"/>
 
-            <xsl:if test="$countA1toA3=0 and ($countA1 + $countA2 + $countA3 != 3)">
+            <!-- make an exception for generic datasets in specific OEKOBAUDAT categories that only model usage, EoL, energy&transport services -->
+            <xsl:variable name="makeException">
+                <xsl:choose>
+                    <xsl:when test="$originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']">
+                        <xsl:choose>
+                            <xsl:when test="$originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']/common:class[@level='0' and @classId='9']">
+                                <xsl:value-of select="'true'"/>
+                            </xsl:when>
+                            <xsl:when test="$originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']/common:class[@level='0' and @classId='100']">
+                                <xsl:value-of select="'true'"/>
+                            </xsl:when>
+                            <xsl:when test="$originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']/common:class[@level='1' and @classId='8.6']">
+                                <xsl:value-of select="'true'"/>
+                            </xsl:when>
+                            <xsl:when test="starts-with($originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:name/process:baseName[@xml:lang='de'], 'Strom') and $originalDocument/process:processDataSet/process:processInformation/process:dataSetInformation/process:classificationInformation/common:classification[translate(@name, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') = 'OEKOBAU.DAT']/common:class[@level='2' and @classId='9.2.05']">
+                                <xsl:value-of select="'true'"/>
+                            </xsl:when>
+                            <xsl:otherwise>
+                                <xsl:value-of select="'false'"/>
+                            </xsl:otherwise>
+                        </xsl:choose>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:value-of select="'false'"/>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:variable>
+
+            <xsl:if test="$makeException='false' and $countA1toA3=0 and ($countA1 + $countA2 + $countA3 != 3)">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">mandatory module A1-A3 has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
-            <xsl:if test="$countC=0">
+            <xsl:if test="$makeException='false' and ($countC1 + $countC2 + $countC3 + $countC4 = 0)">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">mandatory module C has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
-            <xsl:if test="$countD=0">
+            <xsl:if test="$makeException='false' and $countD=0">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">mandatory module D has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
                 </xsl:call-template>
@@ -193,16 +220,16 @@
          <xsl:with-param name="name" select="'GWP-luluc'"/>
       </xsl:call-template>-->
       <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'ee1082d1-b0f7-43ca-a1f0-21e2a4a74511'"/>
-         <xsl:with-param name="name" select="'ETP-fw'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'b5c619fa-def3-11e6-bf01-fe55135034f3'"/>
          <xsl:with-param name="name" select="'EP-m'"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'b5c614d2-def3-11e6-bf01-fe55135034f3'"/>
          <xsl:with-param name="name" select="'EP-T'"/>
+      </xsl:call-template>
+      <xsl:call-template name="checkLCIAIndicator">
+         <xsl:with-param name="uuid" select="'b53ec18f-7377-4ad3-86eb-cc3f4f276b2b'"/>
+         <xsl:with-param name="name" select="'EP-fw'"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'b5c629d6-def3-11e6-bf01-fe55135034f3'"/>
@@ -226,17 +253,17 @@
       </xsl:call-template>
 
       <!-- these are optional, will not be checked -->
-<!--      <xsl:call-template name="checkLCIAIndicator">
+<!--  <xsl:call-template name="checkLCIAIndicator">
+         <xsl:with-param name="uuid" select="'ee1082d1-b0f7-43ca-a1f0-21e2a4a74511'"/>
+         <xsl:with-param name="name" select="'ETP-fw'"/>
+      </xsl:call-template>
+      <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'b5c602c6-def3-11e6-bf01-fe55135034f3'"/>
          <xsl:with-param name="name" select="'PM'"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'b5c632be-def3-11e6-bf01-fe55135034f3'"/>
          <xsl:with-param name="name" select="'IR'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b53ec18f-7377-4ad3-86eb-cc3f4f276b2b'"/>
-         <xsl:with-param name="name" select="'EP-fw'"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'2299222a-bbd8-474f-9d4f-4dd1f18aea7c'"/>
@@ -256,7 +283,7 @@
     <xsl:template name="checkLCIIndicator">
         <xsl:param name="uuid"/>
         <xsl:param name="name"/>
-        <xsl:param name="negativeAllowed" select="false()"/>
+        <xsl:param name="negativeAllowed" select="'false'"/>
         <xsl:if test="count(process:exchanges/process:exchange/process:referenceToFlowDataSet[@refObjectId = $uuid]) = 0">
             <xsl:call-template name="validationEvent">
                 <xsl:with-param name="message">LCI indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>) is not declared.</xsl:with-param>
