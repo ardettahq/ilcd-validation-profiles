@@ -20,7 +20,7 @@
        
        <xsl:call-template name="checkPresence">
           <xsl:with-param name="element"
-            select="process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = 'c0016b33-8cf7-415c-ac6e-deba0d21440d']"/>
+            select="/process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = 'c0016b33-8cf7-415c-ac6e-deba0d21440d']"/>
           <xsl:with-param name="elementDesc" select="'compliance to 15804+A2 compliance system'"/>
           <xsl:with-param name="suppressDefaultPrefix" select="'true'"/>
           <xsl:with-param name="messagePrefix"/>
