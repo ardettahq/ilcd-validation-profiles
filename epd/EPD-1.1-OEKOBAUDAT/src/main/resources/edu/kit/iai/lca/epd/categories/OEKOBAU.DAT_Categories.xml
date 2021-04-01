@@ -193,6 +193,10 @@
                 <ns2:category id="3.4.05" name="EoL Laminat"/>
                 <ns2:category id="3.4.06" name="EoL Schichtplatten"/>
             </ns2:category>
+            <ns2:category id="3.5" name="Modifiziertes Holz">
+                <ns2:category id="3.5.01" name="Acetyliertes Holz"/>
+                <ns2:category id="3.5.02" name="Thermisch behandeltes Holz"/>
+            </ns2:category>
         </ns2:category>
         <ns2:category id="4" name="Metalle">
             <ns2:category id="4.1" name="Stahl und Eisen">
@@ -458,6 +462,8 @@
                 <ns2:category id="9.2.05" name="Strom"/>
                 <ns2:category id="9.2.06" name="Fernwärme"/>
                 <ns2:category id="9.2.07" name="Trinkwasser"/>
+                <ns2:category id="9.2.08" name="Biogas"/>
+                <ns2:category id="9.2.09" name="Pflanzenölkraftstoff"/>
             </ns2:category>
             <ns2:category id="9.3" name="Güter - Transporte[t km]">
                 <ns2:category id="9.3.01" name="LKW"/>
@@ -688,6 +694,10 @@
                 <ns2:category id="3.4.05" name="EoL Laminat"/>
                 <ns2:category id="3.4.06" name="EoL Schichtplatten"/>
             </ns2:category>
+            <ns2:category id="3.5" name="Modifiziertes Holz">
+                <ns2:category id="3.5.01" name="Acetyliertes Holz"/>
+                <ns2:category id="3.5.02" name="Thermisch behandeltes Holz"/>
+            </ns2:category>
         </ns2:category>
         <ns2:category id="4" name="Metalle">
             <ns2:category id="4.1" name="Stahl und Eisen">
@@ -953,6 +963,8 @@
                 <ns2:category id="9.2.05" name="Strom"/>
                 <ns2:category id="9.2.06" name="Fernwärme"/>
                 <ns2:category id="9.2.07" name="Trinkwasser"/>
+                <ns2:category id="9.2.08" name="Biogas"/>
+                <ns2:category id="9.2.09" name="Pflanzenölkraftstoff"/>
             </ns2:category>
             <ns2:category id="9.3" name="Güter - Transporte[t km]">
                 <ns2:category id="9.3.01" name="LKW"/>

@@ -1,3 +1,8 @@
+## 1.0.42
+
+- update ÖKOBAUDAT categories (01.04.2021)
+
+
 ## 1.0.41
 
 - add rule for checking presence of either A1-A3 or A1, A2 and A3 modules for the 7 LCIA indicators (error)
@@ -11,6 +16,11 @@
 	- if reference flow property is "Volume": value of material property "gross density" must match value of "conversion factor to 1 kg" (error)
 	- if reference flow property is "Area": value of material property "grammage" must match value of "conversion factor to 1 kg" (error)
 	- if reference flow property is "Length": value of material property "linear density" must match value of "conversion factor to 1 kg" (error)
+
+
+## 1.0.39
+
+- update ÖKOBAUDAT categories (12.10.2020)
 
 
 ## 1.0.35
