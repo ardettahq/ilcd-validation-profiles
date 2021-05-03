@@ -17,7 +17,9 @@
        <xsl:call-template name="checkIndicatorPresence"/>
 
        <xsl:call-template name="checkMandatoryModules"/>
-       
+
+       <xsl:call-template name="checkLCIAIndicatorUnits"/>
+
        <xsl:call-template name="checkPresence">
           <xsl:with-param name="element"
             select="/process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = 'c0016b33-8cf7-415c-ac6e-deba0d21440d']"/>
@@ -31,31 +33,35 @@
    
    <!-- check for mandatory modules -->	
 	<xsl:variable name="LCIAIndicatorsLiteral">
-	    <LCIAIndicator name="AP">b5c611c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="GWP-total">6a37f984-a4b3-458a-a20a-64418c145fa2</LCIAIndicator>
-	    <LCIAIndicator name="GWP-biogenic">2356e1ab-0185-4db5-86e5-16de51c7485c</LCIAIndicator>
-	    <LCIAIndicator name="GWP-fossil">5f635281-343e-44fb-83df-1971b155e6b6</LCIAIndicator>
-	    <LCIAIndicator name="GWP-luluc" optional="true">4331bbdb-978a-490d-8707-eeb047f01a55</LCIAIndicator>
-	    <LCIAIndicator name="ETP-fw" optional="true">ee1082d1-b0f7-43ca-a1f0-21e2a4a74511</LCIAIndicator>
-	    <LCIAIndicator name="PM" optional="true">b5c602c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="EP-marine">b5c619fa-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="EP-freshwater">b53ec18f-7377-4ad3-86eb-cc3f4f276b2b</LCIAIndicator>
-	    <LCIAIndicator name="EP-terrestrial">b5c614d2-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="HTP-c" optional="true">2299222a-bbd8-474f-9d4f-4dd1f18aea7c</LCIAIndicator>
-	    <LCIAIndicator name="HTP-nc" optional="true">3af763a5-b7a1-48c9-9cee-1f223481fcef</LCIAIndicator>
-	    <LCIAIndicator name="IRP" optional="true">b5c632be-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="SQP" optional="true">b2ad6890-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
-	    <LCIAIndicator name="ODP">b5c629d6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="POCP">b5c610fe-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="ADPF">b2ad6110-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
-	    <LCIAIndicator name="ADPE">b2ad6494-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
-	    <LCIAIndicator name="WDP">b2ad66ce-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="AP" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed">b5c611c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="GWP-total" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1">6a37f984-a4b3-458a-a20a-64418c145fa2</LCIAIndicator>
+	    <LCIAIndicator name="GWP-biogenic" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1">2356e1ab-0185-4db5-86e5-16de51c7485c</LCIAIndicator>
+	    <LCIAIndicator name="GWP-fossil" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1">5f635281-343e-44fb-83df-1971b155e6b6</LCIAIndicator>
+	    <LCIAIndicator name="GWP-luluc" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true">4331bbdb-978a-490d-8707-eeb047f01a55</LCIAIndicator>
+	    <LCIAIndicator name="ETP-fw" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true">ee1082d1-b0f7-43ca-a1f0-21e2a4a74511</LCIAIndicator>
+	    <LCIAIndicator name="PM" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true">b5c602c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="EP-marine" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f">b5c619fa-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="EP-freshwater" unit="0429039d-a61d-4590-ba67-aa4a20a810a1">b53ec18f-7377-4ad3-86eb-cc3f4f276b2b</LCIAIndicator>
+	    <LCIAIndicator name="EP-terrestrial" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401">b5c614d2-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="HTP-c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true">2299222a-bbd8-474f-9d4f-4dd1f18aea7c</LCIAIndicator>
+	    <LCIAIndicator name="HTP-nc" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true">3af763a5-b7a1-48c9-9cee-1f223481fcef</LCIAIndicator>
+	    <LCIAIndicator name="IRP" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true">b5c632be-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="SQP" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true">b2ad6890-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="ODP" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b">b5c629d6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="POCP" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6">b5c610fe-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
+	    <LCIAIndicator name="ADPF" unit="93a60a57-a3c8-11da-a746-0800200c9a66">b2ad6110-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="ADPE" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4">b2ad6494-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="WDP" unit="6ae2df01-888e-46c8-b17d-49fa3869b476">b2ad66ce-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
 	</xsl:variable>
 
     <xsl:variable name="LCIAIndicators"
                   select="document('')//xsl:variable[@name='LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
 
-	<!-- A1-A3 (or A1, A2 and A3), (C1, C2, C3 or C4) and D are mandatory -->
+    <xsl:variable name="LCIAIndicatorsInclOptional"
+                  select="document('')//xsl:variable[@name='LCIAIndicatorsLiteral']/*" />
+
+
+    <!-- A1-A3 (or A1, A2 and A3), (C1, C2, C3 or C4) and D are mandatory -->
     <xsl:template name="checkMandatoryModules">
         <xsl:variable name="originalDocument" select="/" />
 
@@ -117,9 +123,32 @@
         </xsl:for-each>
 
     </xsl:template>
-   
 
-   <xsl:template name="checkIndicatorPresence">
+
+    <!-- check correct units for LCIA indicators -->
+    <xsl:template name="checkLCIAIndicatorUnits">
+        <xsl:variable name="originalDocument" select="/" />
+
+        <xsl:for-each select="$originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult">
+            <xsl:variable name="currentIndicatorUUID" select="process:referenceToLCIAMethodDataSet/@refObjectId"/>
+            <xsl:variable name="currentIndicatorUnit" select="common:other/epd:referenceToUnitGroupDataSet/@refObjectId"/>
+            <xsl:variable name="expectedIndicatorUnit" select="$LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@unit"/>
+            <xsl:variable name="expectedIndicatorName" select="$LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@name"/>
+
+            <xsl:if test="not($expectedIndicatorUnit=$currentIndicatorUnit)">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">Found unit group UUID <xsl:value-of select="$currentIndicatorUnit"/> on indicator <xsl:value-of
+                            select="$expectedIndicatorName"/> <xsl:text> </xsl:text> <xsl:value-of
+                            select="$currentIndicatorUUID"/> but expected <xsl:value-of select="$expectedIndicatorUnit"/>.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:for-each>
+
+    </xsl:template>
+
+
+    <!-- check presence of LCI and LCIA indicators -->
+    <xsl:template name="checkIndicatorPresence">
       <xsl:call-template name="checkLCIIndicator">
          <xsl:with-param name="uuid" select="'20f32be5-0398-4288-9b6d-accddd195317'"/>
          <xsl:with-param name="name" select="'PERE'"/>
