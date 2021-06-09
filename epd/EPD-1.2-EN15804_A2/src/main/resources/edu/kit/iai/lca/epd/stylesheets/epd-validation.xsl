@@ -135,7 +135,7 @@
             <xsl:variable name="expectedIndicatorUnit" select="$LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@unit"/>
             <xsl:variable name="expectedIndicatorName" select="$LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@name"/>
 
-            <xsl:if test="not($expectedIndicatorUnit=$currentIndicatorUnit)">
+            <xsl:if test="$expectedIndicatorUnit!='' and not($expectedIndicatorUnit=$currentIndicatorUnit)">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Found unit group UUID <xsl:value-of select="$currentIndicatorUnit"/> on indicator <xsl:value-of
                             select="$expectedIndicatorName"/> <xsl:text> </xsl:text> <xsl:value-of
