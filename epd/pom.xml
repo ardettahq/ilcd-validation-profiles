@@ -25,6 +25,7 @@
         <module>EPD-1.2-Generic-15804_A1</module>
         <module>EPD-1.2-Generic-15804_A2</module>
         <module>EPD-1.2-OEKOBAUDAT</module>
+        <module>EPD-1.2-OEKOBAUDAT_A1</module>
         <module>EPD-1.2-EPDNorway_A1</module>
   </modules>
 </project>
