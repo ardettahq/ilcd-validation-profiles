@@ -1,3 +1,7 @@
+## 1.2.2
+
+- update ÖKOBAUDAT categories
+
 
 ## 1.2.0
 
