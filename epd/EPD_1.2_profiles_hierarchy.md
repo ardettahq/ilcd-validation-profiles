@@ -1,6 +1,7 @@
 | Name                       | Includes                        | Checks                                                       |
 | -------------------------- | ------------------------------- | ------------------------------------------------------------ |
 | EPD ÖKOBAUDAT 1.2          | EN15804+A2<br />EPD Generic 1.2 | included profiles + ÖKOBAUDAT specific rules and categories  |
+| EPD ÖKOBAUDAT 1.2 für A1   | EN15804+A1<br />EPD Generic 1.2 | included profiles + ÖKOBAUDAT specific rules and categories  |
 | EPD Generic 1.2 EN15804+A1 | EN15804+A1<br />EPD Generic 1.2 | included profiles                                            |
 | EPD Generic 1.2 EN15804+A2 | EN15804+A2<br />EPD Generic 1.2 | included profiles                                            |
 | EN15804+A1                 |                                 | Indicators for EN15804+A1, declaration of EN15804+A1 compliance |
@@ -15,6 +16,12 @@ object "ÖKOBAUDAT 1.2" as OBD12 {
 - ÖKOBAUDAT specific rules 
 - ÖKOBAUDAT categories
 }
+
+object "ÖKOBAUDAT 1.2 für A1" as OBD12A1 {
+- ÖKOBAUDAT specific rules 
+- ÖKOBAUDAT categories
+}
+
 
 object "ÖKOBAUDAT 1.1" as OBD11 {
 - ÖKOBAUDAT specific rules 
@@ -55,6 +62,9 @@ OBD11 *-- A1 : Composition
 
 OBD12 *-- Gen12 : Composition
 OBD12 *-- A2 : Composition
+
+OBD12A1 *-- Gen12 : Composition
+OBD12A1 *-- A1 : Composition
 
 Gen12A1 *-- Gen12 : Composition
 Gen12A1 *-- A1 : Composition
