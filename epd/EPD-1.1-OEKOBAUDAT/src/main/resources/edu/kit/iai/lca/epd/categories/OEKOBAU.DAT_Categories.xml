@@ -178,6 +178,7 @@
                 <ns2:category id="3.2.07" name="Holzfaserplatten"/>
                 <ns2:category id="3.2.08" name="Holzzementplatten"/>
                 <ns2:category id="3.2.09" name="Wood-Plastic-Composites"/>
+                <ns2:category id="3.2.10" name="Elemente aus Holzwerkstoffen"/>
             </ns2:category>
             <ns2:category id="3.3" name="Holzböden">
                 <ns2:category id="3.3.01" name="Laminat"/>
@@ -402,6 +403,28 @@
                 <ns2:category id="7.7.01" name="mechanisch"/>
                 <ns2:category id="7.7.02" name="elektrisch"/>
             </ns2:category>
+            <ns2:category id="7.8" name="Fenster">
+                <ns2:category id="7.8.01" name="Holzfenster"/>
+                <ns2:category id="7.8.02" name="Holz-Metallfenster"/>
+                <ns2:category id="7.8.03" name="Metallfenster"/>
+                <ns2:category id="7.8.04" name="Kunststofffenster"/>
+                <ns2:category id="7.8.05" name="Sonstige Fenster"/>
+            </ns2:category>
+            <ns2:category id="7.9" name="Fassaden">
+                <ns2:category id="7.9.01" name="Vorhangfassade - Pfosten-Riegel-Fassaden"/>
+                <ns2:category id="7.9.02" name="Vorhangfassade - Element-Fassaden"/>
+                <ns2:category id="7.9.03" name="Sonstige Fassaden"/>
+            </ns2:category>
+            <ns2:category id="7.10" name="Tageslichtsysteme und Rauch- / Wärmeabzugsanlagen ">
+                <ns2:category id="7.10.01" name="Oberlichter"/>
+                <ns2:category id="7.10.02" name="Rauch-/Wärmeabzugsanlagen"/>
+                <ns2:category id="7.10.03" name="Sonstige Tageslichtsysteme"/>
+            </ns2:category>
+            <ns2:category id="7.11" name="Zubehör für Fenster, Fassaden, Türen und Tore">
+                <ns2:category id="7.11.01" name="Sonnenschutzsysteme"/>
+                <ns2:category id="7.11.02" name="Fingerschutzsysteme"/>
+                <ns2:category id="7.11.03" name="Feuer-/Rauchschutzsysteme"/>
+            </ns2:category>
         </ns2:category>
         <ns2:category id="8" name="Gebäudetechnik">
             <ns2:category id="8.1" name="Heizung">
@@ -488,6 +511,7 @@
                 <ns2:category id="10.1.04" name="Innenwände"/>
                 <ns2:category id="10.1.05" name="Decken"/>
                 <ns2:category id="10.1.03" name="Aussenwände"/>
+                <ns2:category id="10.1.06" name="Böden"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="100" name="End of Life">
@@ -679,6 +703,7 @@
                 <ns2:category id="3.2.07" name="Holzfaserplatten"/>
                 <ns2:category id="3.2.08" name="Holzzementplatten"/>
                 <ns2:category id="3.2.09" name="Wood-Plastic-Composites"/>
+                <ns2:category id="3.2.10" name="Elemente aus Holzwerkstoffen"/>
             </ns2:category>
             <ns2:category id="3.3" name="Holzböden">
                 <ns2:category id="3.3.01" name="Laminat"/>
@@ -903,6 +928,28 @@
                 <ns2:category id="7.7.01" name="mechanisch"/>
                 <ns2:category id="7.7.02" name="elektrisch"/>
             </ns2:category>
+            <ns2:category id="7.8" name="Fenster">
+                <ns2:category id="7.8.01" name="Holzfenster"/>
+                <ns2:category id="7.8.02" name="Holz-Metallfenster"/>
+                <ns2:category id="7.8.03" name="Metallfenster"/>
+                <ns2:category id="7.8.04" name="Kunststofffenster"/>
+                <ns2:category id="7.8.05" name="Sonstige Fenster"/>
+            </ns2:category>
+            <ns2:category id="7.9" name="Fassaden">
+                <ns2:category id="7.9.01" name="Vorhangfassade - Pfosten-Riegel-Fassaden"/>
+                <ns2:category id="7.9.02" name="Vorhangfassade - Element-Fassaden"/>
+                <ns2:category id="7.9.03" name="Sonstige Fassaden"/>
+            </ns2:category>
+            <ns2:category id="7.10" name="Tageslichtsysteme und Rauch- / Wärmeabzugsanlagen ">
+                <ns2:category id="7.10.01" name="Oberlichter"/>
+                <ns2:category id="7.10.02" name="Rauch-/Wärmeabzugsanlagen"/>
+                <ns2:category id="7.10.03" name="Sonstige Tageslichtsysteme"/>
+            </ns2:category>
+            <ns2:category id="7.11" name="Zubehör für Fenster, Fassaden, Türen und Tore">
+                <ns2:category id="7.11.01" name="Sonnenschutzsysteme"/>
+                <ns2:category id="7.11.02" name="Fingerschutzsysteme"/>
+                <ns2:category id="7.11.03" name="Feuer-/Rauchschutzsysteme"/>
+            </ns2:category>
         </ns2:category>
         <ns2:category id="8" name="Gebäudetechnik">
             <ns2:category id="8.1" name="Heizung">
@@ -989,6 +1036,7 @@
                 <ns2:category id="10.1.04" name="Innenwände"/>
                 <ns2:category id="10.1.05" name="Decken"/>
                 <ns2:category id="10.1.03" name="Aussenwände"/>
+                <ns2:category id="10.1.06" name="Böden"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="100" name="End of Life">

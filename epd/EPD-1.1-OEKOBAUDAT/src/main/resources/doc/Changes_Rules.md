@@ -1,3 +1,8 @@
+## 1.0.43
+
+- update ÖKOBAUDAT categories (16.07.2021)
+
+
 ## 1.0.42
 
 - update ÖKOBAUDAT categories (01.04.2021)
