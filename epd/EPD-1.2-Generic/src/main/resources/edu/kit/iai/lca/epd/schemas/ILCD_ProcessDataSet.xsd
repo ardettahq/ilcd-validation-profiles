@@ -1199,7 +1199,7 @@
     <xs:complexType name="ReviewType">
         <xs:sequence>
             <!--<xs:group ref="common:ValidationGroup1"/>-->
-            <xs:element ref="common:reviewDetails" minOccurs="0" maxOccurs="1"/>
+            <xs:element ref="common:reviewDetails" minOccurs="0" maxOccurs="100"/>
             <xs:group ref="common:ValidationGroup3"/>
             <xs:element ref="common:other" minOccurs="0" maxOccurs="1"/>
         </xs:sequence>
