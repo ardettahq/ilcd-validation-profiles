@@ -28,4 +28,12 @@
         <module>EPD-1.2-OEKOBAUDAT_A1</module>
         <module>EPD-1.2-EPDNorway_A1</module>
   </modules>
+
+    <scm>
+        <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
+        <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
+        <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
+        <tag>HEAD</tag>
+    </scm>
+
 </project>
