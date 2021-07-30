@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- ILCD Format Version 1.1_SNAPSHOT Tools Build 1016 -->
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exslt="http://exslt.org/common" xmlns:categories="http://lca.jrc.it/ILCD/Categories"
-    xmlns:locations="http://lca.jrc.it/ILCD/Locations" xmlns:lciamethodologies="http://lca.jrc.it/ILCD/LCIAMethodologies" xmlns:process="http://lca.jrc.it/ILCD/Process"
-    xmlns:lciamethod="http://lca.jrc.it/ILCD/LCIAMethod" xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:flowproperty="http://lca.jrc.it/ILCD/FlowProperty"
-    xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
-    xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:process="http://lca.jrc.it/ILCD/Process"
+                xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:common="http://lca.jrc.it/ILCD/Common"
+                xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019">
 
     <xsl:import href="validate-common-1.0.xsl"/>
     <xsl:import href="validate-references-1.0.xsl"/>
@@ -34,11 +32,12 @@
             <xsl:with-param name="element" select="/process:processDataSet[@epd2:epd-version='1.2']"/>
             <xsl:with-param name="elementDesc">On root element, attribute @epd-version with value "1.2"</xsl:with-param>
             <xsl:with-param name="suppressDefaultPrefix" select="'true'"/>
+            <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
     </xsl:template>
 
     <xsl:template match="flow:flowDataSet">
-    	<xsl:variable name="uuid" select="/flow:flowDataSet/flow:flowInformation/flow:dataSetInformation/flow:UUID/@text"/>
+    	<xsl:variable name="uuid" select="/flow:flowDataSet/flow:flowInformation/flow:dataSetInformation/flow:UUID/text()"/>
     	<!--  exclude the LCI indicator flows -->
     	<xsl:if test="$uuid!='20f32be5-0398-4288-9b6d-accddd195317' or 
     				  $uuid!='fb3ec0de-548d-4508-aea5-00b73bf6f702' or 
@@ -159,6 +158,7 @@
             <xsl:with-param name="element" select="process:modellingAndValidation/process:LCIMethodAndAllocation/process:typeOfDataSet"/>
             <xsl:with-param name="value1" select="'EPD'"/>
             <xsl:with-param name="elementDesc" select="'type of dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
         <xsl:call-template name="checkPresence">
@@ -175,6 +175,7 @@
             <xsl:with-param name="value4" select="'specific dataset'"/>
             <xsl:with-param name="value5" select="'template dataset'"/>
             <xsl:with-param name="elementDesc" select="'type of dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
         <!-- TODO: exactly one default scenario per group -->
@@ -220,6 +221,37 @@
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:referenceToOwnershipOfDataSet"/>
             <xsl:with-param name="elementDesc" select="'owner of dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
+
+        <xsl:if test="process:modellingAndValidation/process:LCIMethodAndAllocation/common:other/epd:subType!='generic dataset' and process:modellingAndValidation/process:LCIMethodAndAllocation/common:other/epd:subType!='representative dataset'">
+            <!-- referenceToOriginalEPD -->
+            <xsl:call-template name="checkPresence">
+                <xsl:with-param name="element" select="process:modellingAndValidation/process:dataSourcesTreatmentAndRepresentativeness/common:other/epd2:referenceToOriginalEPD[@refObjectId]"/>
+                <xsl:with-param name="elementDesc" select="'reference to original EPD'"/>
+                <xsl:with-param name="messagePrefix"/>
+            </xsl:call-template>
+
+            <!-- publicationDate -->
+            <xsl:call-template name="checkPresence">
+                <xsl:with-param name="element" select="process:processInformation/process:time/common:other/epd2:publicationDateOfEPD"/>
+                <xsl:with-param name="elementDesc" select="'publication date of EPD'"/>
+                <xsl:with-param name="messagePrefix"/>
+            </xsl:call-template>
+
+            <!-- registration number -->
+            <xsl:call-template name="checkPresence">
+                <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:registrationNumber"/>
+                <xsl:with-param name="elementDesc" select="'publisher of the dataset'"/>
+                <xsl:with-param name="messagePrefix"/>
+            </xsl:call-template>
+
+        </xsl:if>
+
+        <!-- issuer/registration authority -->
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:referenceToRegistrationAuthority[@refObjectId]"/>
+            <xsl:with-param name="elementDesc" select="'issuer of the dataset/registration authority (usually the Program Operator)'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
