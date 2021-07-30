@@ -242,7 +242,7 @@
             <!-- registration number -->
             <xsl:call-template name="checkPresence">
                 <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:registrationNumber"/>
-                <xsl:with-param name="elementDesc" select="'publisher of the dataset'"/>
+                <xsl:with-param name="elementDesc" select="'registration number'"/>
                 <xsl:with-param name="messagePrefix"/>
             </xsl:call-template>
 

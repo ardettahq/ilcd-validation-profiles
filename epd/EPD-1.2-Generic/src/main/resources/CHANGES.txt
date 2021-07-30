@@ -1,3 +1,8 @@
+1.0.4
+
+- correct caption in validation message for registration number
+
+
 1.0.3
 
 - check for presence of:
