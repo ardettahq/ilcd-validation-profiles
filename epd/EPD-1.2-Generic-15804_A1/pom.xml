@@ -3,7 +3,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.okworx.ilcd.validation.profiles</groupId>
     <artifactId>EPD-1.2-Generic-15804_A1</artifactId>
     <version>1.0.2-SNAPSHOT</version>
     <packaging>jar</packaging>
@@ -12,7 +11,7 @@
         <groupId>com.okworx.ilcd.validation.profiles</groupId>
         <artifactId>validation-profiles</artifactId>
         <version>1.0.0</version>
-        <relativePath>../..</relativePath>
+        <relativePath>../../pom.xml</relativePath>
     </parent>
 
 
@@ -62,7 +61,7 @@
 		<dependency>
 			<groupId>com.okworx.ilcd.validation.profiles</groupId>
 			<artifactId>EPD-1.2-Generic</artifactId>
-			<version>1.0.2</version>
+			<version>1.0.4</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
