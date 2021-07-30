@@ -2,7 +2,7 @@
 <!-- ILCD Format Version 1.1_SNAPSHOT Tools Build 1016 -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:process="http://lca.jrc.it/ILCD/Process"
                 xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013"
-                xmlns:matml="http://www.matml.org/">
+                xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
 
     <xsl:import href="validate-common-1.0.xsl"/>
 
@@ -108,8 +108,6 @@
     </xsl:template>
     
 
-
-
     <xsl:template name="checkFieldsPresence">
 
         <xsl:call-template name="checkPresence">
@@ -160,6 +158,7 @@
             <xsl:with-param name="element" select="process:modellingAndValidation/process:LCIMethodAndAllocation/process:typeOfDataSet"/>
             <xsl:with-param name="value1" select="'EPD'"/>
             <xsl:with-param name="elementDesc" select="'type of dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
         <xsl:call-template name="checkPresence">
@@ -176,6 +175,7 @@
             <xsl:with-param name="value4" select="'specific dataset'"/>
             <xsl:with-param name="value5" select="'template dataset'"/>
             <xsl:with-param name="elementDesc" select="'type of dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
         <!-- TODO: exactly one default scenario per group -->
@@ -217,6 +217,53 @@
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:referenceToPrecedingDataSetVersion"/>
             <xsl:with-param name="elementDesc" select="'reference to preceding version of dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
+
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:processInformation/process:dataSetInformation/process:name/process:baseName[@xml:lang='en']"/>
+            <xsl:with-param name="elementDesc" select="'name (in English)'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
+
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:processInformation/process:technology/process:technologyDescriptionAndIncludedProcesses[@xml:lang='en']"/>
+            <xsl:with-param name="elementDesc" select="'technology description (in English)'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
+
+        <!-- Publisher of the data set -->
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:other/epd2:referenceToPublisher[@refObjectId]"/>
+            <xsl:with-param name="elementDesc" select="'publisher of the dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
+
+        <!-- data set generator/modeller -->
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:administrativeInformation/process:dataGenerator/common:referenceToPersonOrEntityGeneratingTheDataSet[@refObjectId]"/>
+            <xsl:with-param name="elementDesc" select="'data set generator/modeller'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
+
+        <!-- Copyright -->
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:copyright"/>
+            <xsl:with-param name="elementDesc" select="'publisher of the dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
+
+        <!-- License type -->
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:licenseType"/>
+            <xsl:with-param name="elementDesc" select="'publisher of the dataset'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
+
+        <!-- Access and use restrictions -->
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:accessRestrictions"/>
+            <xsl:with-param name="elementDesc" select="'publisher of the dataset'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 

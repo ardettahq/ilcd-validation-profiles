@@ -1,3 +1,17 @@
+## 1.2.4
+
+- add rules to enforce presence of *name* and *technology description* fields
+  in English
+- the following additional fields must be present:
+	- *data set generator/modeller*
+	- *Publisher of the data set*
+	- *Publication date of EPD (non-generic data)*
+	- *Issuer of the data set*
+	- *Registration number (non-generic data)*
+	- *Copyright*
+	- *License type*
+	- *Access and use restrictions*
+
 
 ## 1.2.1
 
