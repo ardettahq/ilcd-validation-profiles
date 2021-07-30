@@ -249,21 +249,21 @@
         <!-- Copyright -->
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:copyright"/>
-            <xsl:with-param name="elementDesc" select="'publisher of the dataset'"/>
+            <xsl:with-param name="elementDesc" select="'copyright'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
         <!-- License type -->
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:licenseType"/>
-            <xsl:with-param name="elementDesc" select="'publisher of the dataset'"/>
+            <xsl:with-param name="elementDesc" select="'license type'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
         <!-- Access and use restrictions -->
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:accessRestrictions"/>
-            <xsl:with-param name="elementDesc" select="'publisher of the dataset'"/>
+            <xsl:with-param name="elementDesc" select="'access and use restrictions'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
