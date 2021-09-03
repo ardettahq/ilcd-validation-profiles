@@ -1,3 +1,15 @@
+## 3.1.0
+
+- add checks for eILCD (lifeCycleModel datasets):
+  - multiplication factor must be present
+  - parameter syntax:
+    - Parameter names may be up to 15 characters long.
+    - Parameter names shall only contain alphabetic characters, digits, underscores and dashes (no spaces or other special characters are allowed).
+    - Parameter names shall begin with an alphabetic character, not a digit or special character (e.g. names like “2parameters” are not allowed).
+    - A formula must not be longer than 255 characters.
+  - the LCIA results for all EF methods must be declared in the reference process of the model
+
+
 ## 3.0.7
 
 - update eILCD schema (lifeCycleModel dataset) to 2.0

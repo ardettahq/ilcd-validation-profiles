@@ -12,9 +12,23 @@
 
 
    <!-- process dataset-specific validation -->
+   <!--
+       For Life Cycle Model datasets, this will check the following:
+
+       1. whether multiplication factor is present
+       2. parameter syntax:
+            o	Parameter names may be up to 15 characters long.
+            o	Parameter names shall only contain alphabetic characters, digits, underscores and dashes (no spaces or other special characters are allowed).
+            o	Parameter names shall begin with an alphabetic character, not a digit or special character (e.g. names like “2parameters” are not allowed).
+            o	A formula must not be longer than 255 characters.
+       3. TODO the reference process bears all necessary metadata
+       5. the LCIA results for all EF methods are declared in the reference process
+   -->
+
    <xsl:template match="lcm:lifeCycleModelDataSet">
       <xsl:call-template name="checkMultiplicationFactorPresence"/>
       <xsl:call-template name="checkParameterSyntax"/>
+      <xsl:call-template name="checkMetaDataInReferenceProcess"/>
       <xsl:call-template name="checkLCIAResultsPresence"/>
 
    </xsl:template>
@@ -49,6 +63,7 @@
          <!-- prepare first part of the message for any possible events -->
          <xsl:variable name="prefix" select="concat('parameter name ', $paramName, ' on process instance ', $instanceId)"/>
 
+         <!-- parameter names may be up to 15 characters long -->
          <xsl:if test="string-length($paramName) &gt; 15">
             <xsl:call-template name="validationEvent">
                <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
@@ -56,6 +71,7 @@
             </xsl:call-template>
          </xsl:if>
 
+         <!-- parameter names must start with an alphabetic character -->
          <xsl:if test="string-length(translate(substring($paramName, 1, 1), 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPYRSTUVWXYZ', '')) != 0">
             <xsl:call-template name="validationEvent">
                <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
@@ -63,6 +79,7 @@
             </xsl:call-template>
          </xsl:if>
 
+         <!-- parameter names shall only contain alphabetic characters, digits, underscores and dashes (no spaces or other special characters are allowed) -->
          <xsl:if
             test="string-length(translate(substring($paramName, 1, string-length($paramName)), 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPYRSTUVWXYZ0123456789_-', '')) != 0">
             <xsl:call-template name="validationEvent">
@@ -71,11 +88,23 @@
             </xsl:call-template>
          </xsl:if>
 
+         <!-- a formula must not be longer than 255 characters -->
+         <xsl:if test="string-length($paramValue) &gt; 255">
+            <xsl:call-template name="validationEvent">
+               <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
+               <xsl:with-param name="message" select="concat($prefix, ' has a formula longer than 255 characters, but 255 is the maximum allowed length')"/>
+            </xsl:call-template>
+         </xsl:if>
+
       </xsl:for-each>
 
    </xsl:template>
 
 
+   <!-- 3. TODO the reference process bears all necessary metadata -->
+   <xsl:template name="checkMetaDataInReferenceProcess">
+
+   </xsl:template>
 
 
    <!-- check that LCIA results are present in reference process -->
@@ -103,32 +132,27 @@
                <xsl:with-param name="message" select="'The reference to the reference process could not be resolved, neither a UUID nor a URI are specified.'"/>
             </xsl:call-template>
          </xsl:when>
-         
+
+         <!-- TODO: handle case where process cannot be found -->
          <xsl:otherwise>
             <xsl:variable name="processByUUID" select="document(concat('../processes/', $referenceProcessUUID, '.xml'))"/>
-            
-            <xsl:variable name="processByURI" select="document($referenceProcessURI)"/>
-            
+                        <xsl:variable name="processByURI" select="document($referenceProcessURI)"/>
 
-            <xsl:variable name="processByUUID2" select="document(concat('../processes/', $referenceProcessUUID, '.xml'))"/>
-            
-            <xsl:variable name="processByURI2" select="document($referenceProcessURI)"/>
-
-            <xsl:call-template name="validationEvent">
+            <!-- debug message -->
+<!--            <xsl:call-template name="validationEvent">
                <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
-               <xsl:with-param name="message"><xsl:value-of select="count($processByURI/*/*)"/> - <xsl:value-of select="count($processByURI2/*/*)"/> - <xsl:value-of
-                  select="count($processByUUID/*/*)"/> - <xsl:value-of select="count($processByUUID2/*/*)"/></xsl:with-param>
-            </xsl:call-template>
-            
-            
+               <xsl:with-param name="message"><xsl:value-of select="count($processByURI/*/*)"/> - <xsl:value-of
+                  select="count($processByUUID/*/*)"/> </xsl:with-param>
+            </xsl:call-template>-->
+
            <xsl:variable name="indicatorsCount" select="count($processByURI//process:LCIAResults)"/>
-            
-            <xsl:call-template name="validationEvent">
-               <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
-               <xsl:with-param name="message"><xsl:value-of select="$indicatorsCount"/> indicators found in reference process</xsl:with-param>
-            </xsl:call-template>
-            
-            
+
+            <xsl:if test="$indicatorsCount=0">
+               <xsl:call-template name="validationEvent">
+                  <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
+                  <xsl:with-param name="message">no LCIA results found in reference process <xsl:value-of select="$referenceProcessUUID"/> (but they must be declared here)</xsl:with-param>
+               </xsl:call-template>
+            </xsl:if>
 
          </xsl:otherwise>
       </xsl:choose>
