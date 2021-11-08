@@ -1,3 +1,9 @@
+## 3.1.1
+
+- Add checks for file names of external files - allowed characters are 
+  a-z A-Z 0-9 . - _ , ( ) and spaces.
+
+
 ## 3.1.0
 
 - add checks for eILCD (lifeCycleModel datasets):
