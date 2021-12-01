@@ -1,3 +1,8 @@
+## 3.1.2
+
+- Name of process category with ID "3.7" is now "Systems"/"Textiles, furnitures and other interiors" (before: "furniture" without the trailing s).
+
+
 ## 3.1.1
 
 - Add checks for file names of external files - allowed characters are 
