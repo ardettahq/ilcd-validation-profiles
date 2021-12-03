@@ -72,7 +72,7 @@
          </xsl:if>
 
          <!-- parameter names must start with an alphabetic character -->
-         <xsl:if test="string-length(translate(substring($paramName, 1, 1), 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPYRSTUVWXYZ', '')) != 0">
+         <xsl:if test="string-length(translate(substring($paramName, 1, 1), 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', '')) != 0">
             <xsl:call-template name="validationEvent">
                <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
                <xsl:with-param name="message" select="concat($prefix, ' must start with an alphabetic character')"/>
@@ -81,7 +81,7 @@
 
          <!-- parameter names shall only contain alphabetic characters, digits, underscores and dashes (no spaces or other special characters are allowed) -->
          <xsl:if
-            test="string-length(translate(substring($paramName, 1, string-length($paramName)), 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPYRSTUVWXYZ0123456789_-', '')) != 0">
+            test="string-length(translate(substring($paramName, 1, string-length($paramName)), 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-', '')) != 0">
             <xsl:call-template name="validationEvent">
                <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
                <xsl:with-param name="message" select="concat($prefix, ' must only contain alphanumeric characters, underscores and dashes')"/>
