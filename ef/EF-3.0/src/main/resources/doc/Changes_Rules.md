@@ -1,6 +1,7 @@
 ## 3.1.2
 
 - Name of process category with ID "3.7" is now "Systems"/"Textiles, furnitures and other interiors" (before: "furniture" without the trailing s).
+- The presence of compliance declarations is checked according to the rules described in the "Guide for EF compliant data sets v2.0".
 
 
 ## 3.1.1

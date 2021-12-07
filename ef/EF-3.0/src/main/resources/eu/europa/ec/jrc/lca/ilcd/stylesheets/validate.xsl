@@ -13,7 +13,9 @@
     <xsl:include href="el-validation.xsl"/>
     
     <xsl:include href="ef-validation.xsl"/>
-    
+
+    <xsl:include href="validate-ef-common-1.0.xsl"/>
+
     <xsl:output indent="no" method="text"/>
 
     <xsl:variable name="version" select="'1.1'"/>
@@ -101,6 +103,8 @@
         <xsl:call-template name="checkFieldsProcessEL"/>
 
         <xsl:call-template name="checkFieldsProcessEF"/>
+
+        <xsl:call-template name="checkEFComplianceDeclarations"/>
 
     </xsl:template>
 
