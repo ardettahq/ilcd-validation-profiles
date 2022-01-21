@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- extension to allow for additional numeric values for data quality indicators -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://eplca.jrc.ec.europa.eu/ILCD/Extensions/2017"
+    xmlns:numdqi="http://eplca.jrc.ec.europa.eu/ILCD/Extensions/2017" xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:process="http://lca.jrc.it/ILCD/Process"
+    xmlns:ilcd="http://lca.jrc.it/ILCD" elementFormDefault="qualified" attributeFormDefault="qualified" version="1.1">
+
+    <xs:import namespace="http://lca.jrc.it/ILCD/Common" schemaLocation="ILCD_Common_DataTypes.xsd"/>
+
+    <xs:attribute name="numericValue" type="numdqi:numericDqiValue"/>
+
+    <xs:simpleType name="numericDqiValue">
+        <xs:restriction base="common:Real">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>
