@@ -14,7 +14,7 @@
     
     <xsl:include href="ef-validation.xsl"/>
 
-    <xsl:include href="validate-ef-common-1.0.xsl"/>
+    <xsl:include href="validate-ef-common-1.1.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
