@@ -1,3 +1,8 @@
+## 1.2.6
+
+- update reference data
+
+
 ## 1.2.5
 
 - allow negative values on GWP-total, GWP-b and POCP indicators
