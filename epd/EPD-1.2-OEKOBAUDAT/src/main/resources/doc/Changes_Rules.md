@@ -1,3 +1,8 @@
+## 1.2.5
+
+- allow negative values on GWP-total, GWP-b and POCP indicators
+
+
 ## 1.2.4
 
 - add rules to enforce presence of *name* and *technology description* fields
