@@ -31,6 +31,18 @@ Note: the credentials for the Bitbucket repo need to be stored in the ~/.m2/sett
 </settings>
 ```
 
+
+## Dependency updates
+
+When an updated profile has been released that is used as a dependency by multiple other profiles,
+easily find out where it may need to be updated using the Maven versions plugin from the intermediate
+folder (`ef` etc.):
+
+```bash
+ef$ mvn versions:display-dependency-updates
+```
+
+
 ## How profiles are organized
 
 There are basically three options to create a profile:
