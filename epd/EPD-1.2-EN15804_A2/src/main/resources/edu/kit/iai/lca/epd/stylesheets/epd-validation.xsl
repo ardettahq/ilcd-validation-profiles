@@ -234,10 +234,12 @@
       <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'6a37f984-a4b3-458a-a20a-64418c145fa2'"/>
          <xsl:with-param name="name" select="'GWP-total'"/>
+         <xsl:with-param name="negativeAllowed" select="true()"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'2356e1ab-0185-4db5-86e5-16de51c7485c'"/>
          <xsl:with-param name="name" select="'GWP-b'"/>
+         <xsl:with-param name="negativeAllowed" select="true()"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'5f635281-343e-44fb-83df-1971b155e6b6'"/>
@@ -267,6 +269,7 @@
       <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'b5c610fe-def3-11e6-bf01-fe55135034f3'"/>
          <xsl:with-param name="name" select="'POCP'"/>
+         <xsl:with-param name="negativeAllowed" select="true()"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIAIndicator">
          <xsl:with-param name="uuid" select="'b2ad6110-c78d-11e6-9d9d-cec0c932ce01'"/>
