@@ -1,3 +1,9 @@
+## 3.2.0
+
+- Declaration of LCIA results for the default mandatory EF 3.0 LCIA methods as per the EF Data Guide (5.2.16). 
+- Required fields will now be checked whether they actually contain any non-empty text.
+
+
 ## 3.1.2
 
 - Name of process category with ID "3.7" is now "Systems"/"Textiles, furnitures and other interiors" (before: "furniture" without the trailing s).

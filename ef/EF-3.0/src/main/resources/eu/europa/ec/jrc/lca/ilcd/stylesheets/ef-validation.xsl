@@ -69,6 +69,77 @@
     </xsl:template>
 
 
+    <xsl:template name="checkLCIAResults">
+
+        <!-- only for "non-supporting processes -->
+        <xsl:if test="not(process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = '2f8a3ebd-befc-4ea9-a6de-34bb6d426d2f'])">
+
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b5c632be-def3-11e6-bf01-fe55135034f3'"/>
+                <xsl:with-param name="name" select="'Ionising radiation, human health'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b5c629d6-def3-11e6-bf01-fe55135034f3'"/>
+                <xsl:with-param name="name" select="'Ozone depletion'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b5c619fa-def3-11e6-bf01-fe55135034f3'"/>
+                <xsl:with-param name="name" select="'Eutrophication marine'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b5c614d2-def3-11e6-bf01-fe55135034f3'"/>
+                <xsl:with-param name="name" select="'Eutrophication, terrestrial'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b5c611c6-def3-11e6-bf01-fe55135034f3'"/>
+                <xsl:with-param name="name" select="'Acidification'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b5c610fe-def3-11e6-bf01-fe55135034f3'"/>
+                <xsl:with-param name="name" select="'Photochemical ozone formation - human health'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b5c602c6-def3-11e6-bf01-fe55135034f3'"/>
+                <xsl:with-param name="name" select="'EF-particulate Matter'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b53ec18f-7377-4ad3-86eb-cc3f4f276b2b'"/>
+                <xsl:with-param name="name" select="'Eutrophication, freshwater'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b2ad6d9a-c78d-11e6-9d9d-cec0c932ce01'"/>
+                <xsl:with-param name="name" select="'Climate change'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b2ad6890-c78d-11e6-9d9d-cec0c932ce01'"/>
+                <xsl:with-param name="name" select="'Land use'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b2ad66ce-c78d-11e6-9d9d-cec0c932ce01'"/>
+                <xsl:with-param name="name" select="'Water use'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b2ad6494-c78d-11e6-9d9d-cec0c932ce01'"/>
+                <xsl:with-param name="name" select="'Resource use, minerals and metals'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'b2ad6110-c78d-11e6-9d9d-cec0c932ce01'"/>
+                <xsl:with-param name="name" select="'Resource use, fossils'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'3af763a5-b7a1-48c9-9cee-1f223481fcef'"/>
+                <xsl:with-param name="name" select="'Human toxicity, non-cancer'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'2299222a-bbd8-474f-9d4f-4dd1f18aea7c'"/>
+                <xsl:with-param name="name" select="'Human toxicity, cancer'"/>
+            </xsl:call-template>
+            <xsl:call-template name="checkLCIAResult">
+                <xsl:with-param name="uuid" select="'ee1082d1-b0f7-43ca-a1f0-21e2a4a74511'"/>
+                <xsl:with-param name="name" select="'Ecotoxicity, freshwater'"/>
+            </xsl:call-template>
+        </xsl:if>
+    </xsl:template>
 
     <!-- all datasets: EF regionalization locations -->
 
