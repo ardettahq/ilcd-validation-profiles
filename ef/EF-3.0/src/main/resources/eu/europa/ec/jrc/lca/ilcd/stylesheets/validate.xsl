@@ -24,25 +24,10 @@
 
     <xsl:param name="noEmptyClassification" select="false()"/>
 
-    <xsl:param name="locationsFile">
-        <xsl:choose>
-            <xsl:when test="/*/@locations">
-                <!--            <xsl:message>locations were specified: <xsl:value-of select="/*/@locations"/></xsl:message>-->
-                <xsl:value-of select="/*/@locations"/>
-            </xsl:when>
-            <xsl:when test="document(concat($pathPrefix, $defaultLocationsFile), /)/locations:ILCDLocations">
-                <!--            <xsl:message>locations were not specified, using default file</xsl:message>-->
-                <xsl:value-of select="concat($pathPrefix, $defaultLocationsFile)"/>
-            </xsl:when>
-            <xsl:otherwise>
-                <!--            <xsl:message>locations were not specified, using reference file</xsl:message>-->
-                <xsl:value-of select="$referenceLocationsFile"/>
-            </xsl:otherwise>
-        </xsl:choose>
-    </xsl:param>
+    <xsl:param name="locationsFile" select="'EFLocations_Reference'"/>
 
     <xsl:param name="validLocations">
-        <xsl:copy-of select="document($referenceLocationsFile)"/>
+        <xsl:copy-of select="document('EFLocations_Reference.xml')"/>
     </xsl:param>
 
     <xsl:param name="LCIAMethodologiesFile">
