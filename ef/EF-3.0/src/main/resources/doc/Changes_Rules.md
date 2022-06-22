@@ -2,6 +2,8 @@
 
 - Declaration of LCIA results for the default mandatory EF 3.0 LCIA methods as per the EF Data Guide (5.2.16). 
 - Required fields will now be checked whether they actually contain any non-empty text.
+- DQR must be present on each 3rd party, independent external review or independent review panel.
+- DQR numerical value must match the textual value.
 
 
 ## 3.1.2

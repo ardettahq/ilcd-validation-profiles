@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- ILCD Format Version 1.1_SNAPSHOT Tools Build 1016 -->
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exslt="http://exslt.org/common" xmlns:categories="http://lca.jrc.it/ILCD/Categories"
-    xmlns:locations="http://lca.jrc.it/ILCD/Locations" xmlns:lciamethodologies="http://lca.jrc.it/ILCD/LCIAMethodologies" xmlns:process="http://lca.jrc.it/ILCD/Process"
-    xmlns:lciamethod="http://lca.jrc.it/ILCD/LCIAMethod" xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:flowproperty="http://lca.jrc.it/ILCD/FlowProperty"
-    xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
-    xmlns:common="http://lca.jrc.it/ILCD/Common">
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exslt="http://exslt.org/common"
+                xmlns:locations="http://lca.jrc.it/ILCD/Locations"
+                xmlns:process="http://lca.jrc.it/ILCD/Process"
+                xmlns:lciamethod="http://lca.jrc.it/ILCD/LCIAMethod"
+                xmlns:common="http://lca.jrc.it/ILCD/Common"
+                xmlns:ext="http://eplca.jrc.ec.europa.eu/ILCD/Extensions/2017">
 
     <xsl:import href="common-1.1.xsl"/>
     
@@ -40,33 +41,108 @@
 
     <xsl:template name="checkDQI">
         <xsl:param name="indicatorName"/>
-               
-        <!-- todo: check individually for each of those reviews -->
-        <xsl:variable name="DQIvalue" select="process:modellingAndValidation/process:validation/process:review[@type='Accredited third party review' or @type='Independent external review' or @type='Independent review panel']/common:dataQualityIndicators/common:dataQualityIndicator[@name=$indicatorName]/@value"/>
-        
-        <xsl:choose>
-            <xsl:when test="string($DQIvalue)=''">
-                <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
-                    <xsl:with-param name="message">Data Quality Indicator for <xsl:value-of select="$indicatorName"/> must be present.</xsl:with-param>
-                </xsl:call-template>
-            </xsl:when>
-            <xsl:otherwise>
-                <xsl:choose>            
-                    <xsl:when test="$DQIvalue='Very good' or $DQIvalue='Good' or $DQIvalue='Fair'">
-                        <!-- we're good -->
-                    </xsl:when>
-                    <xsl:otherwise>
+
+        <xsl:for-each select="process:modellingAndValidation/process:validation/process:review[@type='Accredited third party review' or @type='Independent external review' or @type='Independent review panel']">
+            <xsl:variable name="DQIvalue" select="common:dataQualityIndicators/common:dataQualityIndicator[@name=$indicatorName]/@value"/>
+            <xsl:variable name="DQIvalueNumeric" select="common:dataQualityIndicators/common:dataQualityIndicator[@name=$indicatorName]/@ext:numericValue"/>
+
+            <xsl:variable name="reviewType" select="@type"/>
+
+            <xsl:variable name="commonMessagePrefix">
+                <xsl:text>Review '</xsl:text><xsl:value-of select="$reviewType"/><xsl:text>', Data Quality Indicator for '</xsl:text><xsl:value-of select="$indicatorName"/><xsl:text>'</xsl:text>
+            </xsl:variable>
+
+            <xsl:choose>
+                <xsl:when test="string($DQIvalue)=''">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
+                        <xsl:with-param name="message"><xsl:value-of select="$commonMessagePrefix"/> must be present.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:choose>
+                        <xsl:when test="$DQIvalue='Very good' or $DQIvalue='Good' or $DQIvalue='Fair'">
+                            <!-- we're good -->
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <xsl:call-template name="validationEvent">
+                                <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
+                                <xsl:with-param name="message"><xsl:value-of select="$commonMessagePrefix"/> must be either "Very good", "Good" or "Fair", but is "<xsl:value-of select="$DQIvalue"/>".</xsl:with-param>
+                            </xsl:call-template>
+                        </xsl:otherwise>
+                    </xsl:choose>
+
+                    <!-- now let's check whether textual and numerical values match -->
+                    <xsl:variable name="DQIValueCheckResult">
+                        <xsl:call-template name="checkDQIValue">
+                            <xsl:with-param name="textValue" select="$DQIvalue"/>
+                            <xsl:with-param name="numericValue" select="$DQIvalueNumeric"/>
+                        </xsl:call-template>
+                    </xsl:variable>
+
+                    <xsl:variable name="valuesMappingHint">
+                        <xsl:text>The correct mapping is: 1.0 ≦ r ≦ 1.5: Very good / 1.5 ≨ r ≦ 2.5: Good / 2.5 ≨ r ≦ 3.5: Fair / 3.5 ≨ r ≦ 4.5: Poor / 4.5 ≨ r ≦ 5.0: Very poor</xsl:text>
+                    </xsl:variable>
+
+                    <xsl:if test="$DQIValueCheckResult='false'">
                         <xsl:call-template name="validationEvent">
                             <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
-                            <xsl:with-param name="message">Data Quality Indicator for <xsl:value-of select="$indicatorName"/> must be either "Very good", "Good" or "Fair", but is "<xsl:value-of select="$DQIvalue"/>".</xsl:with-param>
+                            <xsl:with-param name="message"><xsl:value-of select="$commonMessagePrefix"/>: textual value "<xsl:value-of select="$DQIvalue"/>" does not match numerical value "<xsl:value-of select="$DQIvalueNumeric"/>". <xsl:value-of
+                                    select="$valuesMappingHint"/></xsl:with-param>
                         </xsl:call-template>
-                    </xsl:otherwise>
-                </xsl:choose>
-            </xsl:otherwise>
-        </xsl:choose>    
-        
+                    </xsl:if>
+
+                </xsl:otherwise>
+            </xsl:choose>
+
+        </xsl:for-each>
+
     </xsl:template>
+
+    <xsl:template name="checkDQIValue">
+        <xsl:param name="textValue"/>
+        <xsl:param name="numericValue"/>
+
+        <!-- here's the mapping from the spec
+        1.0-1.5  	Very good
+    	1.6-2.5  	Good
+	    2.6-3.5  	Fair
+	    3.6-4.5  	Poor
+	    4.6-5.0  	Very poor
+
+	    We'll round anything to the first post-comma digit and then apply this mapping.
+
+        for the explanation:
+        1.0 <= r <= 1.5: Very good
+    	1.5 < r <= 2.5: Good
+	    2.5 < r <= 3.5:	Fair
+	    3.5 < r <= 4.5:	Poor
+	    4.5 < r <= 5.0:	Very poor
+
+        -->
+
+        <xsl:variable name="resultingNumericValue" select="round(number($numericValue) * 10) div 10"/>
+
+        <xsl:choose>
+            <xsl:when test="$textValue='Very good' and $resultingNumericValue &gt;= 1.0 and $resultingNumericValue &lt;= 1.5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:when test="$textValue='Good' and $resultingNumericValue &gt; 1.5 and $resultingNumericValue &lt;= 2.5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:when test="$textValue='Fair' and $resultingNumericValue &gt; 2.5 and $resultingNumericValue &lt;= 3.5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:when test="$textValue='Poor' and $resultingNumericValue &gt; 3.5 and $resultingNumericValue &lt;= 4.5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:when test="$textValue='Very poor' and $resultingNumericValue &gt; 4.5 and $resultingNumericValue &lt;= 5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:value-of select="string(false())"/>
+            </xsl:otherwise>
+        </xsl:choose></xsl:template>
 
 
     <xsl:template name="checkLCIAResults">
