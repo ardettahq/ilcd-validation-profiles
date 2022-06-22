@@ -81,7 +81,7 @@
                     </xsl:variable>
 
                     <xsl:variable name="valuesMappingHint">
-                        <xsl:text>The correct mapping is: 1.0 ≦ r ≦ 1.5: Very good / 1.5 ≨ r ≦ 2.5: Good / 2.5 ≨ r ≦ 3.5: Fair / 3.5 ≨ r ≦ 4.5: Poor / 4.5 ≨ r ≦ 5.0: Very poor</xsl:text>
+                        <xsl:text>The correct mapping is: 1.0 ≦ r ≦ 1.5: Very good / 1.5 ≨ r ≦ 2.0: Good / 2.0 ≨ r ≦ 3.0: Fair / 3.0 ≨ r ≦ 4.0: Poor / 4.0 ≨ r ≦ 5.0: Very poor</xsl:text>
                     </xsl:variable>
 
                     <xsl:if test="$DQIValueCheckResult='false'">
@@ -104,20 +104,13 @@
         <xsl:param name="numericValue"/>
 
         <!-- here's the mapping from the spec
-        1.0-1.5  	Very good
-    	1.6-2.5  	Good
-	    2.6-3.5  	Fair
-	    3.6-4.5  	Poor
-	    4.6-5.0  	Very poor
+        1.0 ≦ r ≦ 1.5   Very good
+    	1.5 ≨ r ≦ 2.0  	Good
+	    2.0 ≨ r ≦ 3.0  	Fair
+	    3.0 ≨ r ≦ 4.5  	Poor
+	    4.0 ≨ r ≦ 5.0  	Very poor
 
 	    We'll round anything to the first post-comma digit and then apply this mapping.
-
-        for the explanation:
-        1.0 <= r <= 1.5: Very good
-    	1.5 < r <= 2.5: Good
-	    2.5 < r <= 3.5:	Fair
-	    3.5 < r <= 4.5:	Poor
-	    4.5 < r <= 5.0:	Very poor
 
         -->
 
@@ -127,16 +120,16 @@
             <xsl:when test="$textValue='Very good' and $resultingNumericValue &gt;= 1.0 and $resultingNumericValue &lt;= 1.5">
                 <xsl:value-of select="string(true())"/>
             </xsl:when>
-            <xsl:when test="$textValue='Good' and $resultingNumericValue &gt; 1.5 and $resultingNumericValue &lt;= 2.5">
+            <xsl:when test="$textValue='Good' and $resultingNumericValue &gt; 1.5 and $resultingNumericValue &lt;= 2.0">
                 <xsl:value-of select="string(true())"/>
             </xsl:when>
-            <xsl:when test="$textValue='Fair' and $resultingNumericValue &gt; 2.5 and $resultingNumericValue &lt;= 3.5">
+            <xsl:when test="$textValue='Fair' and $resultingNumericValue &gt; 2.0 and $resultingNumericValue &lt;= 3.0">
                 <xsl:value-of select="string(true())"/>
             </xsl:when>
-            <xsl:when test="$textValue='Poor' and $resultingNumericValue &gt; 3.5 and $resultingNumericValue &lt;= 4.5">
+            <xsl:when test="$textValue='Poor' and $resultingNumericValue &gt; 3.0 and $resultingNumericValue &lt;= 4.0">
                 <xsl:value-of select="string(true())"/>
             </xsl:when>
-            <xsl:when test="$textValue='Very poor' and $resultingNumericValue &gt; 4.5 and $resultingNumericValue &lt;= 5">
+            <xsl:when test="$textValue='Very poor' and $resultingNumericValue &gt; 4.0 and $resultingNumericValue &lt;= 5">
                 <xsl:value-of select="string(true())"/>
             </xsl:when>
             <xsl:otherwise>
