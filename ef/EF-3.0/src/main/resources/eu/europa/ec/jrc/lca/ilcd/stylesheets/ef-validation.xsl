@@ -45,6 +45,7 @@
         <xsl:for-each select="process:modellingAndValidation/process:validation/process:review[@type='Accredited third party review' or @type='Independent external review' or @type='Independent review panel']">
             <xsl:variable name="DQIvalue" select="common:dataQualityIndicators/common:dataQualityIndicator[@name=$indicatorName]/@value"/>
             <xsl:variable name="DQIvalueNumeric" select="common:dataQualityIndicators/common:dataQualityIndicator[@name=$indicatorName]/@ext:numericValue"/>
+            <xsl:variable name="DQIvalueNumericCount" select="count(common:dataQualityIndicators/common:dataQualityIndicator[@name=$indicatorName]/@ext:numericValue)"/>
 
             <xsl:variable name="reviewType" select="@type"/>
 
@@ -56,7 +57,7 @@
                 <xsl:when test="string($DQIvalue)=''">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
-                        <xsl:with-param name="message"><xsl:value-of select="$commonMessagePrefix"/> must be present.</xsl:with-param>
+                        <xsl:with-param name="message"><xsl:value-of select="$commonMessagePrefix"/> must be present in both textual and numerical form.</xsl:with-param>
                     </xsl:call-template>
                 </xsl:when>
                 <xsl:otherwise>
@@ -80,11 +81,17 @@
                         </xsl:call-template>
                     </xsl:variable>
 
-                    <xsl:variable name="valuesMappingHint">
-                        <xsl:text>The correct mapping is: 1.0 ≦ r ≦ 1.5: Very good / 1.5 ≨ r ≦ 2.0: Good / 2.0 ≨ r ≦ 3.0: Fair / 3.0 ≨ r ≦ 4.0: Poor / 4.0 ≨ r ≦ 5.0: Very poor</xsl:text>
-                    </xsl:variable>
+                    <xsl:if test="$DQIvalueNumericCount = 0">
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
+                            <xsl:with-param name="message"><xsl:value-of select="$commonMessagePrefix"/>: numerical value is required.</xsl:with-param>
+                        </xsl:call-template>
+                    </xsl:if>
 
-                    <xsl:if test="$DQIValueCheckResult='false'">
+                    <xsl:if test="$DQIvalueNumericCount != 0 and $DQIValueCheckResult = 'false'">
+                        <xsl:variable name="valuesMappingHint">
+                            <xsl:text>The correct mapping is: 1.0 ≦ r ≦ 1.5: Very good / 1.5 ≨ r ≦ 2.0: Good / 2.0 ≨ r ≦ 3.0: Fair / 3.0 ≨ r ≦ 4.0: Poor / 4.0 ≨ r ≦ 5.0: Very poor</xsl:text>
+                        </xsl:variable>
                         <xsl:call-template name="validationEvent">
                             <xsl:with-param name="fancyMessages" select="$fancyMessages"/>
                             <xsl:with-param name="message"><xsl:value-of select="$commonMessagePrefix"/>: textual value "<xsl:value-of select="$DQIvalue"/>" does not match numerical value "<xsl:value-of select="$DQIvalueNumeric"/>". <xsl:value-of

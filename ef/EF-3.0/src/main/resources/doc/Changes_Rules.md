@@ -1,3 +1,8 @@
+## 3.2.1
+
+- DQR numerical value must be declared.
+
+
 ## 3.2.0
 
 - Check declaration of LCIA results for the default mandatory EF 3.0 LCIA methods as per the EF Data Guide (5.2.16). 
