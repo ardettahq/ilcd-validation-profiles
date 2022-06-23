@@ -3,10 +3,10 @@ Ant-Version: Apache Ant 1.7.1
 Created-By: com.okworx.ilcd.validation.util.ReferenceListCreator 1.4.0
 
 Name: ILCD-Validator-Profile
-Profile-Name: Environmental Footprint (EF) 3.0 (w/o Energy&Transport processes)
+Profile-Name: Environmental Footprint (EF) 3.0 (w/o EF background data)
 Profile-Version: ${project.version}
 Profile-ILCD-Validation-Version: 1.6
-Profile-Description: for Environmental Footprint (EF) 3.0 flow list with eILCD 2.0 + additional checks for eILCD (life cycle model datasets). This profile will skip validation of the Energy & Transport background datasets.
+Profile-Description: for Environmental Footprint (EF) 3.0 flow list with eILCD 2.0 + additional checks for eILCD (life cycle model datasets). This profile will skip validation of any EF3.0 Energy+Transport background datasets.
 Profile-Changelog-Semantic: doc/Changes_Rules.md
 Profile-Changelog-Technical: doc/Changes_Technical.md
 Profile-ActiveAspects: Links,Reference Flows,XML Schema Validity,Custom Validity
