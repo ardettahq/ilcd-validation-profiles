@@ -1,4 +1,4 @@
-## 3.2.1
+## 3.2.2
 
 - DQR numerical value must be declared.
 
