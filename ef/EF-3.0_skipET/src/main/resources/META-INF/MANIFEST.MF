@@ -10,6 +10,7 @@ Profile-Description: for Environmental Footprint (EF) 3.0 flow list with eILCD 2
 Profile-Changelog-Semantic: doc/Changes_Rules.md
 Profile-Changelog-Technical: doc/Changes_Technical.md
 Profile-ActiveAspects: Links,Reference Flows,XML Schema Validity,Custom Validity
+Profile-Reference: eu/europa/ec/jrc/lca/ilcd/reference
 Profile-ReferenceElementaryFlows: EF_elementary_flows_rev3.0.ser.z
 Profile-ReferenceObjectsOther: EF_reference_objects_rev3.0_incl_ET_processes.ser.z
 Profile-Include-1-Jar: EF-3.0.jar
