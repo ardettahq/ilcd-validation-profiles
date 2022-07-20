@@ -6,6 +6,12 @@
 
     <!-- Changelog
 
+    1.3
+        - add EF 3.1
+
+    1.2
+        - bump common to 1.1
+
     1.1
         - add EF 4.0
 
@@ -41,12 +47,19 @@
     <xsl:variable name="ISO_14044_UUID" select="'1adb438d-4a8b-4919-885e-0a66da3c0f2a'"/>
     <xsl:variable name="ISO_14044_Name" select="'ISO 14044'"/>
     <xsl:variable name="ISO_14044_Name_and_UUID" select="concat('&quot;', $ISO_14044_Name, '&quot; (', $ISO_14044_UUID, ')')"/>
+
     <xsl:variable name="EF_2_0_UUID" select="'c2633e08-f120-4def-b761-a63acbd75d8c'"/>
     <xsl:variable name="EF_2_0_Name" select="'Environmental Footprint 2.0'"/>
     <xsl:variable name="EF_2_0_Name_and_UUID" select="concat('&quot;', $EF_2_0_Name, '&quot; (', $EF_2_0_UUID, ')')"/>
+
     <xsl:variable name="EF_3_0_UUID" select="'3f5b0b56-60e6-4df7-869d-a811830386d9'"/>
     <xsl:variable name="EF_3_0_Name" select="'Environmental Footprint 3.0'"/>
     <xsl:variable name="EF_3_0_Name_and_UUID" select="concat('&quot;', $EF_3_0_Name, '&quot; (', $EF_3_0_UUID, ')')"/>
+
+    <xsl:variable name="EF_3_1_UUID" select="'0eb2b770-2cb1-43cf-9fbc-215df36fe9f0'"/>
+    <xsl:variable name="EF_3_1_Name" select="'Environmental Footprint 3.1'"/>
+    <xsl:variable name="EF_3_1_Name_and_UUID" select="concat('&quot;', $EF_3_1_Name, '&quot; (', $EF_3_1_UUID, ')')"/>
+
     <xsl:variable name="EF_4_0_UUID" select="'d6a16320-0d7e-4b53-8248-1a74413ec87a'"/>
     <xsl:variable name="EF_4_0_Name" select="'Environmental Footprint 4.0'"/>
     <xsl:variable name="EF_4_0_Name_and_UUID" select="concat('&quot;', $EF_4_0_Name, '&quot; (', $EF_4_0_UUID, ')')"/>
@@ -56,6 +69,7 @@
 
     <xsl:variable name="EF_2_0" select="'EF 2.0'"/>
     <xsl:variable name="EF_3_0" select="'EF 3.0'"/>
+    <xsl:variable name="EF_3_1" select="'EF 3.1'"/>
     <xsl:variable name="EF_4_0" select="'EF 4.0'"/>
 
 
@@ -147,6 +161,13 @@
             </xsl:call-template>
         </xsl:variable>
 
+        <xsl:variable name="has_ef3.1">
+            <xsl:call-template name="hasComplianceDeclaration">
+                <xsl:with-param name="complianceSection" select="$complianceSection"/>
+                <xsl:with-param name="complianceSystemUUID" select="$EF_3_1_UUID"/>
+            </xsl:call-template>
+        </xsl:variable>
+
         <xsl:variable name="has_ef4.0">
             <xsl:call-template name="hasComplianceDeclaration">
                 <xsl:with-param name="complianceSection" select="$complianceSection"/>
@@ -154,21 +175,21 @@
             </xsl:call-template>
         </xsl:variable>
 
-        <!-- one of EF2.0, EF3.0, EF4.0 must be declared -->
-        <xsl:if test="not($has_ef2.0 or $has_ef3.0 or $has_ef4.0)">
+        <!-- one of EF2.0, EF3.0, EF3.1, EF4.0 must be declared -->
+        <xsl:if test="not($has_ef2.0 or $has_ef3.0 or $has_ef3.1 or $has_ef4.0)">
             <xsl:call-template name="validationEvent">
                 <xsl:with-param name="message">Declaration of one of the compliance systems <xsl:value-of
-                        select="concat($EF_2_0_Name_and_UUID, ', ', $EF_3_0_Name_and_UUID, ', ', $EF_4_0_Name_and_UUID)"/> is required
+                        select="concat($EF_2_0_Name_and_UUID, ', ', $EF_3_0_Name_and_UUID, ', ', $EF_3_1_Name_and_UUID, ', ', $EF_4_0_Name_and_UUID)"/> is required
                     but was not found.
                 </xsl:with-param>
             </xsl:call-template>
         </xsl:if>
 
-        <!-- only one of EF2.0, EF3.0, EF4.0 must be declared -->
-        <xsl:if test="(number($has_ef2.0) + number($has_ef3.0) + number($has_ef4.0)) &gt; 1">
+        <!-- only one of EF2.0, EF3.0, EF3.1, EF4.0 must be declared -->
+        <xsl:if test="(number($has_ef2.0) + number($has_ef3.0) + number($has_ef3.1) + number($has_ef4.0)) &gt; 1">
             <xsl:call-template name="validationEvent">
                 <xsl:with-param name="message">One one of the compliance systems <xsl:value-of
-                        select="concat($EF_2_0_Name_and_UUID, ', ', $EF_3_0_Name_and_UUID, ', ', $EF_4_0_Name_and_UUID)"/> may be declared
+                        select="concat($EF_2_0_Name_and_UUID, ', ', $EF_3_0_Name_and_UUID, ', ', $EF_3_1_Name_and_UUID, ', ', $EF_4_0_Name_and_UUID)"/> may be declared
                     but multiple were found.
                 </xsl:with-param>
             </xsl:call-template>
@@ -288,6 +309,13 @@
             </xsl:call-template>
         </xsl:variable>
 
+        <xsl:variable name="has_ef3.1">
+            <xsl:call-template name="hasComplianceDeclaration">
+                <xsl:with-param name="complianceSection" select="$complianceSection"/>
+                <xsl:with-param name="complianceSystemUUID" select="$EF_3_1_UUID"/>
+            </xsl:call-template>
+        </xsl:variable>
+
         <xsl:variable name="has_ef4.0">
             <xsl:call-template name="hasComplianceDeclaration">
                 <xsl:with-param name="complianceSection" select="$complianceSection"/>
@@ -295,7 +323,7 @@
             </xsl:call-template>
         </xsl:variable>
 
-        <xsl:variable name="ef234" select="concat($has_ef4.0, $has_ef3.0, $has_ef2.0)"/>
+        <xsl:variable name="ef234" select="concat($has_ef4.0, $has_ef3.1, $has_ef3.0, $has_ef2.0)"/>
         <xsl:variable name="ef234_true_count">
             <xsl:call-template name="substring-count">
                 <xsl:with-param name="string" select="$ef234"/>
@@ -304,20 +332,20 @@
         </xsl:variable>
 
         <xsl:choose>
-            <!-- one of EF2.0, EF3.0, EF4.0 must be declared -->
+            <!-- one of EF2.0, EF3.0, EF3.1, EF4.0 must be declared -->
             <xsl:when test="$ef234_true_count=0">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Declaration of one of the compliance systems <xsl:value-of
-                            select="concat($EF_2_0_Name_and_UUID, ', ', $EF_3_0_Name_and_UUID, ', ', $EF_4_0_Name_and_UUID)"/> is required
+                            select="concat($EF_2_0_Name_and_UUID, ', ', $EF_3_0_Name_and_UUID, ', ', $EF_3_1_Name_and_UUID, ', ', $EF_4_0_Name_and_UUID)"/> is required
                         but was not found.
                     </xsl:with-param>
                 </xsl:call-template>
             </xsl:when>
-            <!-- exactly one of EF2.0, EF3.0, EF4.0 must be declared -->
+            <!-- exactly one of EF2.0, EF3.0, EF3.1, EF4.0 must be declared -->
             <xsl:when test="$ef234_true_count &gt; 1">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Exactly one of the compliance systems <xsl:value-of
-                            select="concat($EF_2_0_Name_and_UUID, ', ', $EF_3_0_Name_and_UUID, ', ', $EF_4_0_Name_and_UUID)"/> may be declared
+                            select="concat($EF_2_0_Name_and_UUID, ', ', $EF_3_0_Name_and_UUID, ', ', $EF_3_1_Name_and_UUID, ', ', $EF_4_0_Name_and_UUID)"/> may be declared
                         but multiple were found.
                     </xsl:with-param>
                 </xsl:call-template>
@@ -352,6 +380,9 @@
         <xsl:choose>
             <xsl:when test="$complianceSection/common:referenceToComplianceSystem[@refObjectId=$EF_4_0_UUID]">
                 <xsl:value-of select="$EF_4_0"/>
+            </xsl:when>
+            <xsl:when test="$complianceSection/common:referenceToComplianceSystem[@refObjectId=$EF_3_1_UUID]">
+                <xsl:value-of select="$EF_3_1"/>
             </xsl:when>
             <xsl:when test="$complianceSection/common:referenceToComplianceSystem[@refObjectId=$EF_3_0_UUID]">
                 <xsl:value-of select="$EF_3_0"/>
