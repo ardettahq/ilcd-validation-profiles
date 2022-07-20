@@ -226,7 +226,7 @@
                 <xsl:with-param name="name" select="'Eutrophication, freshwater'"/>
             </xsl:call-template>
             <xsl:call-template name="checkLCIAResult">
-                <xsl:with-param name="uuid" select="'b2ad6d9a-c78d-11e6-9d9d-cec0c932ce01'"/>
+                <xsl:with-param name="uuid" select="'6209b35f-9447-40b5-b68c-a1099e3674a0'"/>
                 <xsl:with-param name="name" select="'Climate change'"/>
             </xsl:call-template>
             <xsl:call-template name="checkLCIAResult">
@@ -246,7 +246,7 @@
                 <xsl:with-param name="name" select="'Resource use, fossils'"/>
             </xsl:call-template>
             <xsl:call-template name="checkLCIAResult">
-                <xsl:with-param name="uuid" select="'3af763a5-b7a1-48c9-9cee-1f223481fcef'"/>
+                <xsl:with-param name="uuid" select="'7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8'"/>
                 <xsl:with-param name="name" select="'Human toxicity, non-cancer'"/>
             </xsl:call-template>
             <xsl:call-template name="checkLCIAResult">
@@ -254,7 +254,7 @@
                 <xsl:with-param name="name" select="'Human toxicity, cancer'"/>
             </xsl:call-template>
             <xsl:call-template name="checkLCIAResult">
-                <xsl:with-param name="uuid" select="'ee1082d1-b0f7-43ca-a1f0-21e2a4a74511'"/>
+                <xsl:with-param name="uuid" select="'05316e7a-b254-4bea-9cf0-6bf33eb5c630'"/>
                 <xsl:with-param name="name" select="'Ecotoxicity, freshwater'"/>
             </xsl:call-template>
         </xsl:if>
