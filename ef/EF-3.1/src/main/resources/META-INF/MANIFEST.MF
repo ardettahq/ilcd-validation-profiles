@@ -16,7 +16,7 @@ Profile-Categories: eu/europa/ec/jrc/lca/ilcd/categories/ILCDClassification.xml
 Profile-StylesheetsPath: eu/europa/ec/jrc/lca/ilcd/stylesheets
 Profile-ValidationStylesheet: validate.xsl
 Profile-Reference: eu/europa/ec/jrc/lca/ilcd/reference
-Profile-ReferenceElementaryFlows: EF_elementary_flows_rev3.0.ser.z
-Profile-ReferenceObjectsOther: EF_reference_objects_rev3.0.ser.z
+Profile-ReferenceElementaryFlows: EF_elementary_flows_rev3.1.ser.z
+Profile-ReferenceObjectsOther: EF_reference_objects_rev3.1.ser.z
 Profile-Include-1-Jar: ef-check-lifecyclemodels.jar
 Profile-Include-1-Select: Profile Specific Rules
