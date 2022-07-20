@@ -75,10 +75,12 @@
 
                     <!-- now let's check whether textual and numerical values match -->
                     <xsl:variable name="DQIValueCheckResult">
-                        <xsl:call-template name="checkDQIValue">
-                            <xsl:with-param name="textValue" select="$DQIvalue"/>
-                            <xsl:with-param name="numericValue" select="$DQIvalueNumeric"/>
-                        </xsl:call-template>
+                        <!-- disable for now -->
+                        <xsl:value-of select="'true'"/>
+<!--                        <xsl:call-template name="checkDQIValue">-->
+<!--                            <xsl:with-param name="textValue" select="$DQIvalue"/>-->
+<!--                            <xsl:with-param name="numericValue" select="$DQIvalueNumeric"/>-->
+<!--                        </xsl:call-template>-->
                     </xsl:variable>
 
                     <xsl:if test="$DQIvalueNumericCount = 0">
@@ -106,7 +108,47 @@
 
     </xsl:template>
 
+    <!-- (currently not used) this is the mapping from the format extension spec -->
     <xsl:template name="checkDQIValue">
+        <xsl:param name="textValue"/>
+        <xsl:param name="numericValue"/>
+
+        <!-- here's the mapping from the spec
+        1.0 ≦ r ≦ 1.5   Very good
+    	1.6 ≨ r ≦ 2.5  	Good
+	    2.6 ≨ r ≦ 3.5  	Fair
+	    3.6 ≨ r ≦ 4.5  	Poor
+	    4.6 ≨ r ≦ 5.0  	Very poor
+
+	    We'll CUT anything to the first post-comma digit and then apply this mapping.
+        -->
+
+        <xsl:variable name="resultingNumericValue" select="floor(number($numericValue) * 10) div 10"/>
+
+        <xsl:choose>
+            <xsl:when test="$textValue='Very good' and $resultingNumericValue &gt;= 1.0 and $resultingNumericValue &lt;= 1.5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:when test="$textValue='Good' and $resultingNumericValue &gt;= 1.6 and $resultingNumericValue &lt;= 2.5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:when test="$textValue='Fair' and $resultingNumericValue &gt;= 2.6 and $resultingNumericValue &lt;= 3.5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:when test="$textValue='Poor' and $resultingNumericValue &gt;= 3.6 and $resultingNumericValue &lt;= 4.5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:when test="$textValue='Very poor' and $resultingNumericValue &gt;= 4.6 and $resultingNumericValue &lt;= 5">
+                <xsl:value-of select="string(true())"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:value-of select="string(false())"/>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- (currently not used) these are the rules defined in some PEF documents, we have rolled back the checks to the previous rules -->
+    <xsl:template name="checkDQIValueAccordingToPEFDocs">
         <xsl:param name="textValue"/>
         <xsl:param name="numericValue"/>
 
@@ -121,7 +163,7 @@
 
         -->
 
-        <xsl:variable name="resultingNumericValue" select="round(number($numericValue) * 10) div 10"/>
+        <xsl:variable name="resultingNumericValue" select="floor(number($numericValue) * 10) div 10"/>
 
         <xsl:choose>
             <xsl:when test="$textValue='Very good' and $resultingNumericValue &gt;= 1.0 and $resultingNumericValue &lt;= 1.5">
@@ -142,7 +184,8 @@
             <xsl:otherwise>
                 <xsl:value-of select="string(false())"/>
             </xsl:otherwise>
-        </xsl:choose></xsl:template>
+        </xsl:choose>
+    </xsl:template>
 
 
     <xsl:template name="checkLCIAResults">

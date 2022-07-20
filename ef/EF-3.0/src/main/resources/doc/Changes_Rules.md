@@ -1,3 +1,8 @@
+## 3.2.3
+
+- Roll back requirement "DQR numerical value must match the textual value" due to ambiguous definitions in published documents.
+
+
 ## 3.2.2
 
 - DQR numerical value must be declared.
