@@ -2,7 +2,7 @@
 <!-- ILCD Format Version 1.1_SNAPSHOT Tools Build 1016 -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:process="http://lca.jrc.it/ILCD/Process"
                 xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:common="http://lca.jrc.it/ILCD/Common"
-                xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019">
+                xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
 
     <xsl:import href="validate-common-1.0.xsl"/>
     <xsl:import href="validate-references-1.0.xsl"/>
@@ -59,8 +59,63 @@
     				  $uuid!='98daf38a-7a79-46d3-9a37-2b7bd0955810'">
 	        <xsl:call-template name="checkFlowReferenceFlowPropertyPresence"/>
     	</xsl:if>
+        <xsl:call-template name="checkMaterialProperties"/>
     </xsl:template>
-    
+
+
+    <xsl:template name="checkMaterialProperties">
+        <xsl:variable name="matMLContent" select="/flow:flowDataSet/flow:flowInformation/flow:dataSetInformation/common:other/matml:MatML_Doc"/>
+
+        <!-- check that a value and the correct unit are declared for material properties -->
+        <xsl:for-each select="$matMLContent/matml:Metadata/matml:PropertyDetails">
+            <xsl:variable name="index" select="@id"/>
+            <xsl:variable name="originalName" select="matml:Name/text()"/>
+            <xsl:variable name="name" select="translate($originalName,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')"/>
+
+            <!-- for each declared property, we'll look for the expected unit if that can't be found, we'll complain -->
+            <xsl:variable name="expectedUnit">
+                <xsl:choose>
+                    <xsl:when test="$name='bulk density'">kg/m^3</xsl:when>
+                    <xsl:when test="$name='grammage'">kg/m^2</xsl:when>
+                    <xsl:when test="$name='gross density'">kg/m^3</xsl:when>
+                    <xsl:when test="$name='layer thickness'">m</xsl:when>
+                    <xsl:when test="$name='productiveness'">m^2</xsl:when>
+                    <xsl:when test="$name='linear density'">kg/m</xsl:when>
+                    <xsl:when test="$name='conversion factor to 1 kg'">-</xsl:when>
+                    <xsl:otherwise>#unsupported#</xsl:otherwise>
+                </xsl:choose>
+            </xsl:variable>
+
+            <xsl:choose>
+                <xsl:when test="$expectedUnit='#unsupported#'">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="type" select="'warning'"/>
+                        <xsl:with-param name="message">Unsupported material property '<xsl:value-of select="$name"/>' found.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:if test="matml:Units/@name!=$expectedUnit or matml:Units/matml:Unit/matml:Name/text()!=$expectedUnit">
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="type" select="'error'"/>
+                            <xsl:with-param name="message">The expected unit '<xsl:value-of select="$expectedUnit"/>' for material property '<xsl:value-of select="$name"/>' could not be found.</xsl:with-param>
+                        </xsl:call-template>
+                    </xsl:if>
+                </xsl:otherwise>
+            </xsl:choose>
+
+            <!-- make sure a value is declared -->
+            <xsl:if test="count($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index])=0 or string(number($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/text()))='NaN'">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="type" select="'error'"/>
+                    <xsl:with-param name="message">No value has been declared for material property '<xsl:value-of select="$name"/>'.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+
+        </xsl:for-each>
+
+    </xsl:template>
+
+
     <xsl:template name="checkFlowReferenceFlowPropertyPresence">
         
         <xsl:variable name="numberOfDeclaredFlowProperties" select="count(/flow:flowDataSet/flow:flowProperties/flow:flowProperty)"/>
