@@ -1,3 +1,11 @@
+1.0.6
+
+- check material properties for:
+    - correctly declared unit
+    - value must be present and a number
+    - issue warning for unsupported material properties
+
+
 1.0.3
 
 - check for presence of:

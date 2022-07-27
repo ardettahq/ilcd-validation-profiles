@@ -1,3 +1,8 @@
+1.0.6
+
+- check declared values, correct units for material properties
+
+
 1.0.5
 
 - update reference objects
