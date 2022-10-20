@@ -8,8 +8,6 @@ Profile-ILCD-Validation-Version: 1.7
 Profile-Description: ILCD+EPD 1.2 Schemas, basic rules and indicators according to EN15804+A1 
 Profile-ActiveAspects: Links,XML Schema Validity,Profile Specific Rules
 Profile-SupportedAspects: Links,Orphaned Items,XML Schema Validity,Profile Specific Rules
-Profile-StylesheetsPath: edu/kit/iai/lca/epd/stylesheets
-Profile-ValidationStylesheet: epd-validation.xsl
 Profile-Include-1-Jar: EPD-1.2-Generic.jar
 Profile-Include-1-Select: XML Schema Validity,Profile Specific Rules,Reference Objects
 Profile-Include-2-Jar: EPD-1.2-EN15804_A1.jar
