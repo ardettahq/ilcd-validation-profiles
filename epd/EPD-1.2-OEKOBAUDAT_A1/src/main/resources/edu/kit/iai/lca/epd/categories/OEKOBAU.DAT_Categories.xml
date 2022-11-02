@@ -60,6 +60,9 @@
                 <ns2:category id="1.6.01" name="EoL Putz"/>
                 <ns2:category id="1.6.02" name="EoL Armierungen"/>
             </ns2:category>
+            <ns2:category id="1.7" name="Pigmente">
+                <ns2:category id="1.7.01" name="Anorganische Pigmente"/>
+            </ns2:category>
         </ns2:category>
         <ns2:category id="2" name="Dämmstoffe">
             <ns2:category id="2.1" name="Mineralwolle">
@@ -158,6 +161,7 @@
             </ns2:category>
             <ns2:category id="2.26" name="Ortschaum">
                 <ns2:category id="2.26.01" name="Mineralisch"/>
+                <ns2:category id="2.26.02" name="Organisch"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="3" name="Holz">
@@ -468,6 +472,9 @@
                 <ns2:category id="8.7.03" name="EoL Sanitär"/>
                 <ns2:category id="8.7.04" name="EoL Elektro"/>
                 <ns2:category id="8.7.05" name="EoL Beförderungstechnik"/>
+            </ns2:category>
+            <ns2:category id="8.8" name="Brandschutz">
+                <ns2:category id="8.8.01" name="Schutzsysteme zur Kabel- und Rohrabschottung"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="9" name="Sonstige">
@@ -585,6 +592,9 @@
                 <ns2:category id="1.6.01" name="EoL Putz"/>
                 <ns2:category id="1.6.02" name="EoL Armierungen"/>
             </ns2:category>
+            <ns2:category id="1.7" name="Pigmente">
+                <ns2:category id="1.7.01" name="Anorganische Pigmente"/>
+            </ns2:category>
         </ns2:category>
         <ns2:category id="2" name="Dämmstoffe">
             <ns2:category id="2.1" name="Mineralwolle">
@@ -683,6 +693,7 @@
             </ns2:category>
             <ns2:category id="2.26" name="Ortschaum">
                 <ns2:category id="2.26.01" name="Mineralisch"/>
+                <ns2:category id="2.26.02" name="Organisch"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="3" name="Holz">
@@ -993,6 +1004,9 @@
                 <ns2:category id="8.7.03" name="EoL Sanitär"/>
                 <ns2:category id="8.7.04" name="EoL Elektro"/>
                 <ns2:category id="8.7.05" name="EoL Beförderungstechnik"/>
+            </ns2:category>
+            <ns2:category id="8.8" name="Brandschutz">
+                <ns2:category id="8.8.01" name="Schutzsysteme zur Kabel- und Rohrabschottung"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="9" name="Sonstige">
