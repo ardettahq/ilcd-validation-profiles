@@ -1,6 +1,16 @@
+## 1.2.8
+
+- Update ÖKOBAUDAT categories.
+
+
+## 1.2.7
+
+- Add rules to check for material property value and correct unit (via EPD-1.2-Generic profile).
+
+
 ## 1.2.6
 
-- update reference data
+- Update reference data.
 
 
 ## 1.2.5

@@ -1,6 +1,11 @@
+## 1.2.6
+
+- Update ÖKOBAUDAT categories.
+
+
 ## 1.2.5
 
-- update reference data
+- Update reference data.
 
 
 ## 1.2.4
