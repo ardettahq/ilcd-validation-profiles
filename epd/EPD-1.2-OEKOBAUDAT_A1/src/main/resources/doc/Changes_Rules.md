@@ -1,3 +1,9 @@
+## 1.2.7
+
+- Fix for field which is mandatory in English: it is *technical purpose* (instead of
+  *technology description*)-
+
+
 ## 1.2.6
 
 - Update ÖKOBAUDAT categories.

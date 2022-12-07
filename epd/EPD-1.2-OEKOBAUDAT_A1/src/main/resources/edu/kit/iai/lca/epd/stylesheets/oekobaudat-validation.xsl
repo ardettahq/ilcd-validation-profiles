@@ -227,8 +227,8 @@
         </xsl:call-template>
 
         <xsl:call-template name="checkPresence">
-            <xsl:with-param name="element" select="process:processInformation/process:technology/process:technologyDescriptionAndIncludedProcesses[@xml:lang='en']"/>
-            <xsl:with-param name="elementDesc" select="'technology description (in English)'"/>
+            <xsl:with-param name="element" select="process:processInformation/process:technology/process:technologicalApplicability[@xml:lang='en']"/>
+            <xsl:with-param name="elementDesc" select="'technical purpose (in English)'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
