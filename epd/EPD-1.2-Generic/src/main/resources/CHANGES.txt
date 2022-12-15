@@ -1,6 +1,7 @@
 1.0.7
 
 - allow both full MatML unit and simplified syntax for material property units
+- update reference objects
 
 
 1.0.6
