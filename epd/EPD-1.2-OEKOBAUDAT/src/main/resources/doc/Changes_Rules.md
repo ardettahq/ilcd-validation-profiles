@@ -1,3 +1,9 @@
+## 1.2.11
+
+- Allow both full MatML unit and simplified syntax for material property units (via EPD-1.2-Generic profile).
+- Update reference data.
+
+
 ## 1.2.10
 
 - Fix for field which is mandatory in English: it is *technical purpose* (instead of
