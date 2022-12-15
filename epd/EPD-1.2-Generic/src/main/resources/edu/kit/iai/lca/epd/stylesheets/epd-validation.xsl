@@ -73,7 +73,8 @@
             <xsl:variable name="name" select="translate($originalName,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')"/>
 
             <!-- for each declared property, we'll look for the expected unit if that can't be found, we'll complain -->
-            <xsl:variable name="expectedUnit">
+            <!-- there are two ways to express the unit - either as simple text ($expectedUnitSimple) or in MatML notation -->
+            <xsl:variable name="expectedUnitSimple">
                 <xsl:choose>
                     <xsl:when test="$name='bulk density'">kg/m^3</xsl:when>
                     <xsl:when test="$name='grammage'">kg/m^2</xsl:when>
@@ -86,18 +87,99 @@
                 </xsl:choose>
             </xsl:variable>
 
+<!--            <xsl:message>MP: <xsl:value-of select="$name"/></xsl:message>-->
+
+            <xsl:variable name="expectedUnitMatMlEval">
+                <xsl:choose>
+                    <xsl:when test="$name='bulk density'">
+                        <!-- kg/m^3 -->
+                        <!--
+                        <mat:Units name="kg/m^3" description="kilograms per cubic metre">
+                           <mat:Unit>
+                              <mat:Name>kg</mat:Name>
+                           </mat:Unit>
+                           <mat:Unit power="-3">
+                              <mat:Name>m</mat:Name>
+                           </mat:Unit>
+                        </mat:Units>
+                        -->
+                        <!-- kg/m^3 -->
+                        <xsl:if test="matml:Units/@name=$expectedUnitSimple and
+                                      count(matml:Units/matml:Unit)=2 and
+                                      matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')] and
+                                      matml:Units/matml:Unit[matml:Name/text()='m' and @power='-3']">
+                            <xsl:value-of select="true()"/>
+                        </xsl:if>
+                    </xsl:when>
+                    <xsl:when test="$name='grammage'">
+                        <!-- kg/m^2 -->
+                        <!-- kg/m^3 -->
+                        <xsl:if test="matml:Units/@name=$expectedUnitSimple and
+                                      count(matml:Units/matml:Unit)=2 and
+                                      matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')] and
+                                      matml:Units/matml:Unit[matml:Name/text()='m' and @power='-2']">
+                            <xsl:value-of select="true()"/>
+                        </xsl:if>
+                    </xsl:when>
+                    <xsl:when test="$name='gross density'">
+                        <!-- kg/m^3 -->
+                        <xsl:if test="matml:Units/@name=$expectedUnitSimple and
+                                      count(matml:Units/matml:Unit)=2 and
+                                      matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')] and
+                                      matml:Units/matml:Unit[matml:Name/text()='m' and @power='-3']">
+                            <xsl:value-of select="true()"/>
+                        </xsl:if>
+                    </xsl:when>
+                    <xsl:when test="$name='layer thickness'">
+                        <!-- m -->
+                        <xsl:if test="matml:Units/@name=$expectedUnitSimple and
+                                      count(matml:Units/matml:Unit)=1 and
+                                      matml:Units/matml:Unit[matml:Name/text()='m' and (not(@power) or @power='1')]">
+                            <xsl:value-of select="true()"/>
+                        </xsl:if>
+                    </xsl:when>
+                    <xsl:when test="$name='productiveness'">
+                        <!-- m^2 -->
+                        <xsl:if test="matml:Units/@name=$expectedUnitSimple and
+                                      count(matml:Units/matml:Unit)=1 and
+                                      matml:Units/matml:Unit[matml:Name/text()='m' and @power='2']">
+                            <xsl:value-of select="true()"/>
+                        </xsl:if>
+                    </xsl:when>
+                    <xsl:when test="$name='linear density'">
+                        <!-- kg/m -->
+                        <xsl:if test="matml:Units/@name=$expectedUnitSimple and
+                                      count(matml:Units/matml:Unit)=2 and
+                                      matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')] and
+                                      matml:Units/matml:Unit[matml:Name/text()='m' and @power='-1']">
+                            <xsl:value-of select="true()"/>
+                        </xsl:if>
+                    </xsl:when>
+                    <xsl:when test="$name='conversion factor to 1 kg'">
+                        <xsl:if test="matml:Units/@name=$expectedUnitSimple and
+                                      count(matml:Units/matml:Unit)=1 and
+                                      matml:Units/matml:Unit[matml:Name/text()='-' and (not(@power) or @power='1')]">
+                            <xsl:value-of select="true()"/>
+                        </xsl:if>
+                    </xsl:when>
+                    <xsl:otherwise>#unsupported#</xsl:otherwise>
+                </xsl:choose>
+            </xsl:variable>
+
+<!--            <xsl:message>MATML eval: <xsl:value-of select="$expectedUnitMatMlEval"/></xsl:message>-->
+
             <xsl:choose>
-                <xsl:when test="$expectedUnit='#unsupported#'">
+                <xsl:when test="$expectedUnitSimple='#unsupported#'">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="type" select="'warning'"/>
                         <xsl:with-param name="message">Unsupported material property '<xsl:value-of select="$name"/>' found.</xsl:with-param>
                     </xsl:call-template>
                 </xsl:when>
                 <xsl:otherwise>
-                    <xsl:if test="matml:Units/@name!=$expectedUnit or matml:Units/matml:Unit/matml:Name/text()!=$expectedUnit">
+                    <xsl:if test="matml:Units/@name!=$expectedUnitSimple or (matml:Units/matml:Unit/matml:Name/text()!=$expectedUnitSimple and $expectedUnitMatMlEval!='true')">
                         <xsl:call-template name="validationEvent">
                             <xsl:with-param name="type" select="'error'"/>
-                            <xsl:with-param name="message">The expected unit '<xsl:value-of select="$expectedUnit"/>' for material property '<xsl:value-of select="$name"/>' could not be found.</xsl:with-param>
+                            <xsl:with-param name="message">The expected unit '<xsl:value-of select="$expectedUnitSimple"/>' for material property '<xsl:value-of select="$name"/>' could not be found.</xsl:with-param>
                         </xsl:call-template>
                     </xsl:if>
                 </xsl:otherwise>
