@@ -4,8 +4,8 @@
                 xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:common="http://lca.jrc.it/ILCD/Common"
                 xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
 
-    <xsl:import href="validate-common-1.1.xsl"/>
-    <xsl:import href="validate-references-1.1.xsl"/>
+    <xsl:import href="validate-common-1.2.xsl"/>
+    <xsl:import href="validate-references-1.2.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
@@ -327,7 +327,7 @@
         <!-- TODO: exactly one default scenario per group -->
         <!--        <xsl:if test="count(process:processInformation/process:dataSetInformation/common:other/epd:scenarios/epd:scenario)>0">
             <xsl:call-template name="checkPresence">
-                <xsl:with-param name="element" select="process:processInformation/process:dataSetInformation/common:other/epd:scenarios/epd:scenarinno[@epd:default='true']"/>
+                <xsl:with-param name="element" select="process:processInformation/process:dataSetInformation/common:other/epd:scenarios/epd:scenario[@epd:default='true']"/>
                 <xsl:with-param name="elementDesc" select="'Exactly one default scenario per group'"/>
                 <xsl:with-param name="suppressDefaultPrefix" select="'true'"/>
                 <xsl:with-param name="messagePrefix"/>
