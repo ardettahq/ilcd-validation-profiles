@@ -37,28 +37,28 @@
     </xsl:template>
 
     <xsl:template match="flow:flowDataSet">
-    	<xsl:variable name="uuid" select="/flow:flowDataSet/flow:flowInformation/flow:dataSetInformation/flow:UUID/text()"/>
+    	<xsl:variable name="uuid" select="/flow:flowDataSet/flow:flowInformation/flow:dataSetInformation/common:UUID/text()"/>
     	<!--  exclude the LCI indicator flows -->
-    	<xsl:if test="$uuid!='20f32be5-0398-4288-9b6d-accddd195317' or 
-    				  $uuid!='fb3ec0de-548d-4508-aea5-00b73bf6f702' or 
-    				  $uuid!='53f97275-fa8a-4cdd-9024-65936002acd0' or 
-    				  $uuid!='ac857178-2b45-46ec-892a-a9a4332f0372' or 
-    				  $uuid!='1421caa0-679d-4bf4-b282-0eb850ccae27' or 
-    				  $uuid!='06159210-646b-4c8d-8583-da9b3b95a6c1' or 
-    				  $uuid!='c6a1f35f-2d09-4f54-8dfb-97e502e1ce92' or 
-    				  $uuid!='64333088-a55f-4aa2-9a31-c10b07816787' or 
-    				  $uuid!='89def144-d39a-4287-b86f-efde453ddcb2' or 
-    				  $uuid!='3cf952c8-f3a4-461d-8c96-96456ca62246' or 
-    				  $uuid!='430f9e0f-59b2-46a0-8e0d-55e0e84948fc' or 
-    				  $uuid!='b29ef66b-e286-4afa-949f-62f1a7b4d7fa' or 
-    				  $uuid!='3449546e-52ad-4b39-b809-9fb77cea8ff6' or 
-    				  $uuid!='a2b32f97-3fc7-4af2-b209-525bc6426f33' or 
-    				  $uuid!='d7fe48a5-4103-49c8-9aae-b0b5dfdbd6ae' or 
-    				  $uuid!='59a9181c-3aaf-46ee-8b13-2b3723b6e447' or 
-    				  $uuid!='4da0c987-2b76-40d6-9e9e-82a017aaaf29' or 
+    	<xsl:if test="$uuid!='20f32be5-0398-4288-9b6d-accddd195317' and
+    				  $uuid!='fb3ec0de-548d-4508-aea5-00b73bf6f702' and
+    				  $uuid!='53f97275-fa8a-4cdd-9024-65936002acd0' and
+    				  $uuid!='ac857178-2b45-46ec-892a-a9a4332f0372' and
+    				  $uuid!='1421caa0-679d-4bf4-b282-0eb850ccae27' and
+    				  $uuid!='06159210-646b-4c8d-8583-da9b3b95a6c1' and
+    				  $uuid!='c6a1f35f-2d09-4f54-8dfb-97e502e1ce92' and
+    				  $uuid!='64333088-a55f-4aa2-9a31-c10b07816787' and
+    				  $uuid!='89def144-d39a-4287-b86f-efde453ddcb2' and
+    				  $uuid!='3cf952c8-f3a4-461d-8c96-96456ca62246' and
+    				  $uuid!='430f9e0f-59b2-46a0-8e0d-55e0e84948fc' and
+    				  $uuid!='b29ef66b-e286-4afa-949f-62f1a7b4d7fa' and
+    				  $uuid!='3449546e-52ad-4b39-b809-9fb77cea8ff6' and
+    				  $uuid!='a2b32f97-3fc7-4af2-b209-525bc6426f33' and
+    				  $uuid!='d7fe48a5-4103-49c8-9aae-b0b5dfdbd6ae' and
+    				  $uuid!='59a9181c-3aaf-46ee-8b13-2b3723b6e447' and
+    				  $uuid!='4da0c987-2b76-40d6-9e9e-82a017aaaf29' and
     				  $uuid!='98daf38a-7a79-46d3-9a37-2b7bd0955810'">
             <xsl:call-template name="checkFlowReferenceFlowPropertyPresence"/>
-            <xsl:call-template name="checkFlowAllowedFlowProperties"/>
+            <xsl:call-template name="checkFlowInvalidFlowProperties"/>
     	</xsl:if>
         <xsl:call-template name="checkMaterialProperties"/>
     </xsl:template>
@@ -198,7 +198,7 @@
 
     </xsl:template>
 
-    <!-- a reference flow property must be present -->
+    <!-- a reference flow property must be present and from a list of allowed ones -->
     <xsl:template name="checkFlowReferenceFlowPropertyPresence">
         
         <xsl:variable name="numberOfDeclaredFlowProperties" select="count(/flow:flowDataSet/flow:flowProperties/flow:flowProperty)"/>
@@ -215,14 +215,67 @@
                         <xsl:with-param name="message">No reference flow property is declared for the reference flow.</xsl:with-param>
                     </xsl:call-template>                                                  
                 </xsl:if>
+
+                <!-- reference FP UUID must be from a list of allowed ones -->
+                <xsl:variable name="referenceFPUUID" select="/flow:flowDataSet/flow:flowProperties/flow:flowProperty[@dataSetInternalID=/flow:flowDataSet/flow:flowInformation/flow:quantitativeReference/flow:referenceToReferenceFlowProperty]/flow:referenceToFlowPropertyDataSet/@refObjectId"/>
+
+                <xsl:if test="$referenceFPUUID != '93a60a56-a3c8-11da-a746-0800200b9a66' and
+                            $referenceFPUUID != '93a60a56-a3c8-22da-a746-0800200c9a66' and
+                            $referenceFPUUID != '93a60a56-a3c8-19da-a746-0800200c9a66' and
+                            $referenceFPUUID != '838aaa23-0117-11db-92e3-0800200c9a66' and
+                            $referenceFPUUID != '01846770-4cfe-4a25-8ad9-919d8d378345' and
+                            $referenceFPUUID != '93a60a56-a3c8-21da-a746-0800200c9a66' and
+                            $referenceFPUUID != 'c0447923-0e60-4b3c-97c2-a86dddd9eea5' and
+                            $referenceFPUUID != '838aaa20-0117-11db-92e3-0800200c9a66' and
+                            $referenceFPUUID != '93a60a56-a3c8-14da-a746-0800200c9a66' and
+                            $referenceFPUUID != '93a60a56-a3c8-11da-a746-0800200c9a66'">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="message">An invalid reference flow property (<xsl:value-of
+                                select="$referenceFPUUID"/>) is declared for the reference flow. The reference flow property must be one of Mass, Volume, Area, Length Number of pieces, Area*time, Duration, Goods transport (mass*distance), Gross calorific value, Net calorific value.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:if>
+
+
             </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
 
 
-    <!-- any declared flow properties must be from a list of known ones, otherwise we'll raise an error -->
-    <xsl:template name="checkFlowAllowedFlowProperties">
-        <xsl:for-each select="/flow:flowDataSet/flow:flowProperties/flow:flowProperty">
+    <!-- if any declared flow properties are actually unit groups, we'll raise an error -->
+    <xsl:template name="checkFlowInvalidFlowProperties">
+        <xsl:for-each select="/flow:flowDataSet/flow:flowProperties/flow:flowProperty/flow:referenceToFlowPropertyDataSet">
+            <xsl:variable name="referencedUUID" select="translate(@refObjectId, 'ABCDEF', 'abcdef')"/>
+
+            <xsl:if test="$referencedUUID = 'f170abd3-f010-45f4-8e7c-9871a5c0421b' or
+                        $referencedUUID = '93a60a57-a4c8-11da-a746-0800200c9a66' or
+                        $referencedUUID = '93a60a57-a3c8-23da-a746-0800200c9a66' or
+                        $referencedUUID = '93a60a57-a3c8-20da-a746-0800200c9a66' or
+                        $referencedUUID = '93a60a57-a3c8-18da-a746-0800200c9a66' or
+                        $referencedUUID = '93a60a57-a3c8-16da-a746-0800200c9a66' or
+                        $referencedUUID = '93a60a57-a3c8-12da-a746-0800200c9a66' or
+                        $referencedUUID = '93a60a57-a3c8-11da-a746-0800200c9a66' or
+                        $referencedUUID = '5beb6eed-33a9-47b8-9ede-1dfe8f679159' or
+                        $referencedUUID = '59f191d6-5dd3-4553-af88-1a32accfe308' or
+                        $referencedUUID = '03cc996d-7177-4738-aa32-1572a5172ccc' or
+                        $referencedUUID = 'ad38d542-3fe9-439d-9b95-2f5f7752acaf' or
+                        $referencedUUID = 'cd950537-0a98-4044-9ba7-9f9a68d0a504' or
+                        $referencedUUID = 'de5104d8-3de0-4218-a29d-b7123ce9ca3c' or
+                        $referencedUUID = 'c20a03d7-bd90-4569-bc94-66cfd364dfc8' or
+                        $referencedUUID = '838aaa22-0117-11db-92e3-0800200c9a66' or
+                        $referencedUUID = 'b3a220db-0613-42ab-84bc-b153d339cb0d' or
+                        $referencedUUID = '838aaa21-0117-11db-92e3-0800200c9a66' or
+                        $referencedUUID = '59f191d6-5dd3-4553-af88-1a32accfe308' or
+                        $referencedUUID = '5454b231-270e-45e6-89b2-7f4f3e482245' or
+                        $referencedUUID = '1acf7c0f-aa9d-4022-a4b7-fe0b54ea0b91' or
+                        $referencedUUID = '934110e3-baf4-49e9-992c-3d8109a6aafb' or
+                        $referencedUUID = '3620148f-c5db-48ce-9065-a10092089aca' or
+                        $referencedUUID = 'ff8ed45d-bbfb-4531-8c7b-9b95e52bd41d' or
+                        $referencedUUID = '93a60a57-a3c8-23da-a746-0800200c9a66'">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">An invalid flow property (<xsl:value-of
+                            select="$referencedUUID"/>) is declared for the reference flow. The specified UUID actually belongs to a unit group dataset which may not be declared here! This is strictly a violation of the ILCD format specification.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
         </xsl:for-each>
     </xsl:template>
 

@@ -1,3 +1,8 @@
+1.0.8
+
+- check for valid reference flow property declarations in flow datasets
+
+
 1.0.7
 
 - allow both full MatML unit and simplified syntax for material property units
