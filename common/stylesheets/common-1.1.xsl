@@ -4,16 +4,18 @@
                 xmlns:process="http://lca.jrc.it/ILCD/Process"
                 xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:categories="http://lca.jrc.it/ILCD/Categories">
 
-    <!-- switch debug messages on or off by setting to true() or false() -->
-    <xsl:variable name="debug" select="false()"/>
-
     <!-- Changes:
 
-    1.1 - add 'nonEmpty' parameter to checkPresence template
+    1.1
+        - add 'nonEmpty' parameter to checkPresence template
         - add template for checking LCIA results
         - fix misc. warnings
 
     -->
+
+    <!-- switch debug messages on or off by setting to true() or false() -->
+    <xsl:variable name="debug" select="false()"/>
+
 
     <xsl:variable name="fancyMessages" select="false()"/>
 
