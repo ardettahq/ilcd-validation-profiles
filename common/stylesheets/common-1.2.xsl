@@ -60,6 +60,7 @@
     <xsl:template name="checkPresence">
         <xsl:param name="element"/>
         <xsl:param name="elementDesc" select="local-name($element)"/>
+        <xsl:param name="messagePrefix" select="''"/>
         <xsl:param name="suppressDefaultPrefix" select="'false'"/>
         <xsl:param name="nonEmpty" select="'false'"/>
 
