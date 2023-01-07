@@ -6,6 +6,13 @@
                 xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
                 xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:lcm="http://eplca.jrc.ec.europa.eu/ILCD/LifeCycleModel/2017">
 
+    <!-- Changes:
+
+    1.1
+        - check file names of external files for allowed characters are a-z A-Z 0-9 . - _ , ( ) [space]
+
+    -->
+
     <xsl:variable name="referenceTypes" select="document('reference_types-1.0.xml')/referenceTypes"/>
 
     <!-- check references -->
