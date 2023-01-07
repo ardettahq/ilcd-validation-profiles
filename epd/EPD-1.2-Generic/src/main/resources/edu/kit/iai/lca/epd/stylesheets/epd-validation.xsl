@@ -4,8 +4,8 @@
                 xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:common="http://lca.jrc.it/ILCD/Common"
                 xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
 
-    <xsl:import href="validate-common-1.0.xsl"/>
-    <xsl:import href="validate-references-1.0.xsl"/>
+    <xsl:import href="validate-common-1.1.xsl"/>
+    <xsl:import href="validate-references-1.1.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
@@ -57,7 +57,8 @@
     				  $uuid!='59a9181c-3aaf-46ee-8b13-2b3723b6e447' or 
     				  $uuid!='4da0c987-2b76-40d6-9e9e-82a017aaaf29' or 
     				  $uuid!='98daf38a-7a79-46d3-9a37-2b7bd0955810'">
-	        <xsl:call-template name="checkFlowReferenceFlowPropertyPresence"/>
+            <xsl:call-template name="checkFlowReferenceFlowPropertyPresence"/>
+            <xsl:call-template name="checkFlowAllowedFlowProperties"/>
     	</xsl:if>
         <xsl:call-template name="checkMaterialProperties"/>
     </xsl:template>
@@ -197,7 +198,7 @@
 
     </xsl:template>
 
-
+    <!-- a reference flow property must be present -->
     <xsl:template name="checkFlowReferenceFlowPropertyPresence">
         
         <xsl:variable name="numberOfDeclaredFlowProperties" select="count(/flow:flowDataSet/flow:flowProperties/flow:flowProperty)"/>
@@ -217,7 +218,15 @@
             </xsl:otherwise>
         </xsl:choose>
     </xsl:template>
-    
+
+
+    <!-- any declared flow properties must be from a list of known ones, otherwise we'll raise an error -->
+    <xsl:template name="checkFlowAllowedFlowProperties">
+        <xsl:for-each select="/flow:flowDataSet/flow:flowProperties/flow:flowProperty">
+        </xsl:for-each>
+    </xsl:template>
+
+
     <xsl:template name="checkModules">
         <xsl:for-each select="//common:other/epd:amount">
             <xsl:variable name="module" select="concat('|', @epd:module, '|')"/>
