@@ -91,6 +91,8 @@
 
         <xsl:call-template name="checkEFComplianceDeclarations"/>
 
+        <xsl:call-template name="checkEFReferenceFlowConstraints"/>
+
         <xsl:call-template name="checkLCIAResults"/>
 
     </xsl:template>

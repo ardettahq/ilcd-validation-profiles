@@ -188,6 +188,23 @@
     </xsl:template>
 
 
+    <xsl:template name="checkEFReferenceFlowConstraints">
+
+        <!-- only one reference flow is allowed -->
+
+        <xsl:variable name="numRefFlows">
+            <xsl:value-of select="count(/process:processDataSet/process:processInformation/process:quantitativeReference/process:referenceToReferenceFlow)"/>
+        </xsl:variable>
+
+        <xsl:if test="$numRefFlows &gt; 1">
+            <xsl:call-template name="validationEvent">
+                <xsl:with-param name="message">Only one reference flow is allowed as per EF modelling requirements, but <xsl:value-of select="$numRefFlows"/> reference flows have been found to be declared.</xsl:with-param>
+            </xsl:call-template>
+        </xsl:if>
+
+    </xsl:template>
+
+
     <xsl:template name="checkLCIAResults">
 
         <!-- only for "non-supporting processes -->
