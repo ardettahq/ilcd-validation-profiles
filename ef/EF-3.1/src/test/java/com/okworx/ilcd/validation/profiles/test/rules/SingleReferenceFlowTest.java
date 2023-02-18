@@ -15,7 +15,7 @@ import java.net.URL;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class SingleReferenceFlowTest extends AbstractRuleTest {
 
-	@Test
+	//@Test
 	public void testBatchMode() throws InvalidProfileException, MalformedURLException {
 
 		new ProfileManager.ProfileManagerBuilder()

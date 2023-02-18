@@ -6,9 +6,9 @@
 
     <parent>
         <groupId>com.okworx.ilcd.validation.profiles</groupId>
-        <artifactId>validation-profiles</artifactId>
-        <version>1.0.0</version>
-        <relativePath>../..</relativePath>
+        <artifactId>EF-parent</artifactId>
+        <version>1.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
      <dependencies>
@@ -17,6 +17,22 @@
              <artifactId>ef-check-lifecyclemodels</artifactId>
              <version>1.0.1</version>
              <scope>provided</scope>
+         </dependency>
+         <dependency>
+             <groupId>com.okworx.ilcd.validation</groupId>
+             <artifactId>ilcd-validation</artifactId>
+         </dependency>
+         <dependency>
+             <groupId>junit</groupId>
+             <artifactId>junit</artifactId>
+         </dependency>
+         <dependency>
+             <groupId>org.apache.logging.log4j</groupId>
+             <artifactId>log4j-api</artifactId>
+         </dependency>
+         <dependency>
+             <groupId>org.apache.logging.log4j</groupId>
+             <artifactId>log4j-core</artifactId>
          </dependency>
      </dependencies>
 
@@ -47,14 +63,13 @@
 
             <!-- copy project resources to target/jar-content-->
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
-                <version>3.1.0</version>
             </plugin>
 
             <plugin><!-- set target/jar-content as source directory for jar -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>${mavenJarPluginVersion}</version>
             </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>

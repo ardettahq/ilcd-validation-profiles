@@ -2,20 +2,24 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <artifactId>EF-parent</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <parent>
         <groupId>com.okworx.ilcd.validation.profiles</groupId>
         <artifactId>validation-profiles</artifactId>
-        <version>1.0.0</version>
-        <relativePath>..</relativePath>
+        <version>1.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <modules>
         <module>EF-1.0</module>
         <module>EF-2.0</module>
         <module>EF-3.0</module>
+        <module>EF-3.0_skipET</module>
+        <module>EF-3.1</module>
+        <module>EF-4.0</module>
         <module>ef-check-lifecyclemodels</module>
   </modules>
+
 </project>
