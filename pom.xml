@@ -37,6 +37,26 @@
         <maven.jar.plugin.version>3.2.0</maven.jar.plugin.version>
         <staging.timeout.minutes>10</staging.timeout.minutes>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.okworx.ilcd.validation</groupId>
+            <artifactId>ilcd-validation</artifactId>
+            <version>2.4.10</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j</artifactId>
+            <version>2.19.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 
     <build>
         <plugins>
