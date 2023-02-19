@@ -6,7 +6,7 @@
     xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
     xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:lcm="http://eplca.jrc.ec.europa.eu/ILCD/LifeCycleModel/2017">
 
-    <xsl:include href="validate-common-1.0.xsl"/>
+    <xsl:include href="validate-common-1.1.xsl"/>
     
     <xsl:include href="validate-references-1.1.xsl"/>
     
@@ -14,7 +14,7 @@
     
     <xsl:include href="ef-validation.xsl"/>
 
-    <xsl:include href="validate-ef-common-1.1.xsl"/>
+    <xsl:include href="validate-ef-common-1.3.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
@@ -24,25 +24,10 @@
 
     <xsl:param name="noEmptyClassification" select="false()"/>
 
-    <xsl:param name="locationsFile">
-        <xsl:choose>
-            <xsl:when test="/*/@locations">
-                <!--            <xsl:message>locations were specified: <xsl:value-of select="/*/@locations"/></xsl:message>-->
-                <xsl:value-of select="/*/@locations"/>
-            </xsl:when>
-            <xsl:when test="document(concat($pathPrefix, $defaultLocationsFile), /)/locations:ILCDLocations">
-                <!--            <xsl:message>locations were not specified, using default file</xsl:message>-->
-                <xsl:value-of select="concat($pathPrefix, $defaultLocationsFile)"/>
-            </xsl:when>
-            <xsl:otherwise>
-                <!--            <xsl:message>locations were not specified, using reference file</xsl:message>-->
-                <xsl:value-of select="$referenceLocationsFile"/>
-            </xsl:otherwise>
-        </xsl:choose>
-    </xsl:param>
+    <xsl:param name="locationsFile" select="'EFLocations_Reference'"/>
 
     <xsl:param name="validLocations">
-        <xsl:copy-of select="document($referenceLocationsFile)"/>
+        <xsl:copy-of select="document('EFLocations_Reference.xml')"/>
     </xsl:param>
 
     <xsl:param name="LCIAMethodologiesFile">
@@ -105,6 +90,10 @@
         <xsl:call-template name="checkFieldsProcessEF"/>
 
         <xsl:call-template name="checkEFComplianceDeclarations"/>
+
+        <xsl:call-template name="checkEFReferenceFlowConstraints"/>
+
+        <xsl:call-template name="checkLCIAResults"/>
 
     </xsl:template>
 
