@@ -519,6 +519,7 @@
                 <ns2:category id="10.1.05" name="Decken"/>
                 <ns2:category id="10.1.03" name="Aussenwände"/>
                 <ns2:category id="10.1.06" name="Böden"/>
+                <ns2:category id="10.1.07" name="Bewehrung"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="100" name="End of Life">
@@ -1051,6 +1052,7 @@
                 <ns2:category id="10.1.05" name="Decken"/>
                 <ns2:category id="10.1.03" name="Aussenwände"/>
                 <ns2:category id="10.1.06" name="Böden"/>
+                <ns2:category id="10.1.07" name="Bewehrung"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="100" name="End of Life">
