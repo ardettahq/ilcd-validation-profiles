@@ -1,3 +1,9 @@
+## 1.3.0
+
+- Check for valid reference flow property declarations in flow datasets (via EPD-1.2-Generic profile).
+- Update ÖKOBAUDAT categories.
+
+
 ## 1.2.8
 
 - Allow both full MatML unit and simplified syntax for material property units (via EPD-1.2-Generic profile).
