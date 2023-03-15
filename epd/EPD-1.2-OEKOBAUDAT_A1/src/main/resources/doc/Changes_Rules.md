@@ -1,3 +1,8 @@
+## 1.4.0
+
+- Update ÖKOBAUDAT categories.
+
+
 ## 1.3.0
 
 - Check for valid reference flow property declarations in flow datasets (via EPD-1.2-Generic profile).
