@@ -1,3 +1,8 @@
+## 1.5.0
+
+- Update ÖKOBAUDAT categories.
+
+
 ## 1.4.0
 
 - Update ÖKOBAUDAT categories.

@@ -163,6 +163,9 @@
                 <ns2:category id="2.26.01" name="Mineralisch"/>
                 <ns2:category id="2.26.02" name="Organisch"/>
             </ns2:category>
+            <ns2:category id="2.27" name="Schaumbeton">
+                <ns2:category id="2.27.01" name="Schaumbeton Dämmplatte"/>
+            </ns2:category>
         </ns2:category>
         <ns2:category id="3" name="Holz">
             <ns2:category id="3.1" name="Vollholz">
@@ -521,6 +524,7 @@
                 <ns2:category id="10.1.06" name="Böden"/>
                 <ns2:category id="10.1.07" name="Bewehrung"/>
                 <ns2:category id="10.1.08" name="Tragende wärmedämmende Elemente"/>
+                <ns2:category id="10.1.09" name="Dachaufbauten"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="100" name="End of Life">
@@ -697,6 +701,9 @@
                 <ns2:category id="2.26.01" name="Mineralisch"/>
                 <ns2:category id="2.26.02" name="Organisch"/>
             </ns2:category>
+            <ns2:category id="2.27" name="Schaumbeton">
+                <ns2:category id="2.27.01" name="Schaumbeton Dämmplatte"/>
+            </ns2:category>
         </ns2:category>
         <ns2:category id="3" name="Holz">
             <ns2:category id="3.1" name="Vollholz">
@@ -1055,6 +1062,7 @@
                 <ns2:category id="10.1.06" name="Böden"/>
                 <ns2:category id="10.1.07" name="Bewehrung"/>
                 <ns2:category id="10.1.08" name="Tragende wärmedämmende Elemente"/>
+                <ns2:category id="10.1.09" name="Dachaufbauten"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="100" name="End of Life">
