@@ -164,7 +164,7 @@
                 <ns2:category id="2.26.02" name="Organisch"/>
             </ns2:category>
             <ns2:category id="2.27" name="Schaumbeton">
-                <ns2:category id="2.27.01" name="Schaumbeton Dämmplatte"/>
+                <ns2:category id="2.27.01" name="Schaumbeton Dämmplatten"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="3" name="Holz">
@@ -702,7 +702,7 @@
                 <ns2:category id="2.26.02" name="Organisch"/>
             </ns2:category>
             <ns2:category id="2.27" name="Schaumbeton">
-                <ns2:category id="2.27.01" name="Schaumbeton Dämmplatte"/>
+                <ns2:category id="2.27.01" name="Schaumbeton Dämmplatten"/>
             </ns2:category>
         </ns2:category>
         <ns2:category id="3" name="Holz">
