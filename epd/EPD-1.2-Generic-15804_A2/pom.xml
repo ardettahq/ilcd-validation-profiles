@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>EPD-1.2-Generic-15804_A2</artifactId>
-    <version>1.0.9-SNAPSHOT</version>
+    <version>1.0.9</version>
     <packaging>jar</packaging>
     
     <parent>
@@ -75,6 +75,6 @@
         <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
         <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
         <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
-        <tag>HEAD</tag>
+        <tag>EPD-1.2-Generic-15804_A2-1.0.9</tag>
     </scm>
 </project>
