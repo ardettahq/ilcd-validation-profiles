@@ -187,10 +187,24 @@
             </xsl:choose>
 
             <!-- make sure a value is declared -->
-            <xsl:if test="count($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index])=0 or string(number($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/text()))='NaN'">
+            <xsl:if test="count($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index])=0">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="type" select="'error'"/>
                     <xsl:with-param name="message">No value has been declared for material property '<xsl:value-of select="$name"/>'.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+            <xsl:if test="string(number($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/text()))='NaN'">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="type" select="'error'"/>
+                    <xsl:with-param name="message">No valid number value has been declared for material property '<xsl:value-of select="$name"/>'.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+
+            <!-- make sure a discrete value is declared -->
+            <xsl:if test="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/@format!='integer' and $matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/@format!='float'">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="type" select="'error'"/>
+                    <xsl:with-param name="message">A discrete integer or float value must be declared for material property '<xsl:value-of select="$name"/>'.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
 
