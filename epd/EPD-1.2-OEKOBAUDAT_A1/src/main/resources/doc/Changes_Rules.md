@@ -1,3 +1,8 @@
+## 1.7.0
+
+- Enforce discrete values for material properties (via EPD-1.2-Generic profile).
+
+
 ## 1.6.0
 
 - Update ÖKOBAUDAT categories.
