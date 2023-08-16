@@ -1,9 +1,15 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.okworx.ilcd.validation.profiles</groupId>
     <artifactId>test-base</artifactId>
-    <version>1.0.5</version>
+    <version>1.0.5-SNAPSHOT</version>
     <packaging>jar</packaging>
+
+    <parent>
+        <groupId>com.okworx.ilcd.validation.profiles</groupId>
+        <artifactId>test-parent</artifactId>
+        <version>1.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
 
      <build>
         <plugins>
@@ -46,7 +52,7 @@
         <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
         <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
         <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
-        <tag>test-base-1.0.5</tag>
+        <tag>test-base-1.0.4</tag>
     </scm>
 
 </project>
