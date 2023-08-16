@@ -6,9 +6,9 @@
 
     <parent>
         <groupId>com.okworx.ilcd.validation.profiles</groupId>
-        <artifactId>ILCD-parent</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
+        <artifactId>validation-profiles</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../../pom.xml</relativePath>
     </parent>
 
     <build>
