@@ -4,13 +4,6 @@
     <version>1.0.5-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <parent>
-        <groupId>com.okworx.ilcd.validation.profiles</groupId>
-        <artifactId>test-parent</artifactId>
-        <version>1.0.1-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
-    </parent>
-
      <build>
         <plugins>
             <plugin>
