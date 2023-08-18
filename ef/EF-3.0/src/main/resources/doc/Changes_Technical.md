@@ -1,3 +1,8 @@
+## 3.3.1
+
+- Otherwise unchanged profile (identical to 3.3.0) after restructuring profiles source code.
+
+
 ## 3.2.1
 
 - Fix an issue where the EF Locations list would not be picked up properly.
