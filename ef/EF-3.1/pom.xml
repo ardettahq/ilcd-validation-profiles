@@ -18,22 +18,6 @@
              <version>1.0.1</version>
              <scope>provided</scope>
          </dependency>
-         <dependency>
-             <groupId>com.okworx.ilcd.validation</groupId>
-             <artifactId>ilcd-validation</artifactId>
-         </dependency>
-         <dependency>
-             <groupId>junit</groupId>
-             <artifactId>junit</artifactId>
-         </dependency>
-         <dependency>
-             <groupId>org.apache.logging.log4j</groupId>
-             <artifactId>log4j-api</artifactId>
-         </dependency>
-         <dependency>
-             <groupId>org.apache.logging.log4j</groupId>
-             <artifactId>log4j-core</artifactId>
-         </dependency>
      </dependencies>
 
     <build>
