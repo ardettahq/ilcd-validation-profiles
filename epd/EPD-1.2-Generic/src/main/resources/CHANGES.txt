@@ -1,3 +1,13 @@
+1.0.10
+
+- update reference data - new GaBi version, Nordic GWP indicator
+
+
+1.0.9
+
+- enforce discrete values for declared material properties
+
+
 1.0.8
 
 - check for valid reference flow property declarations in flow datasets
