@@ -1,3 +1,8 @@
+1.0.11
+
+- update reference data - add Sphera contact
+
+
 1.0.10
 
 - update reference data - new GaBi version, Nordic GWP indicator
