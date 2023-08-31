@@ -49,8 +49,8 @@
 	    <LCIAIndicator name="SQP" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true">b2ad6890-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
 	    <LCIAIndicator name="ODP" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b">b5c629d6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
 	    <LCIAIndicator name="POCP" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6">b5c610fe-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="ADPF" unit="93a60a57-a3c8-11da-a746-0800200c9a66">b2ad6110-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
-	    <LCIAIndicator name="ADPE" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4">b2ad6494-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="ADP-f" unit="93a60a57-a3c8-11da-a746-0800200c9a66">b2ad6110-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
+	    <LCIAIndicator name="ADP-mm" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4">b2ad6494-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
 	    <LCIAIndicator name="WDP" unit="6ae2df01-888e-46c8-b17d-49fa3869b476">b2ad66ce-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
 	</xsl:variable>
 
