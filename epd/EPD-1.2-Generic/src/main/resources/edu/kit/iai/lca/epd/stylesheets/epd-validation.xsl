@@ -204,7 +204,7 @@
             <xsl:if test="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/@format!='integer' and $matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/@format!='float'">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="type" select="'error'"/>
-                    <xsl:with-param name="message">A discrete integer or float value must be declared for material property '<xsl:value-of select="$name"/>'.</xsl:with-param>
+                    <xsl:with-param name="message">A discrete integer or float value must be declared for material property '<xsl:value-of select="$name"/>', but format <xsl:value-of select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/@format"/> is specified.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
 

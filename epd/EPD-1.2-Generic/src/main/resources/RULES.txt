@@ -1,6 +1,6 @@
 1.0.9
 
-- enforce discrete values for material properties
+- enforce discrete values for material properties (format='float' or format='integer')
 
 
 1.0.8
