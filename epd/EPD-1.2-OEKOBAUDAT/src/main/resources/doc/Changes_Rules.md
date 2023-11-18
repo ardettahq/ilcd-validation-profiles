@@ -1,3 +1,9 @@
+## 1.8.0
+
+- Enforce correct declaration of scenarios - no undeclared, no unreferenced
+  scenarios; exactly one default scenario per group (via EPD-1.2-Generic profile).
+
+
 ## 1.7.2
 
 - Update reference data.
