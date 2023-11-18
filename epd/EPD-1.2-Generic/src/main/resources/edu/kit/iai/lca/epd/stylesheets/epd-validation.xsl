@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- ILCD Format Version 1.1_SNAPSHOT Tools Build 1016 -->
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:process="http://lca.jrc.it/ILCD/Process"
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+                xmlns:process="http://lca.jrc.it/ILCD/Process"
                 xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:common="http://lca.jrc.it/ILCD/Common"
-                xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
+                xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019"
+                xmlns:matml="http://www.matml.org/" xmlns:exslt="http://exslt.org/common">
 
     <xsl:import href="validate-common-1.2.xsl"/>
     <xsl:import href="validate-references-1.2.xsl"/>
@@ -24,6 +26,7 @@
         <xsl:call-template name="checkEPD12Version"/>
         <xsl:call-template name="checkFieldsPresence"/>
         <xsl:call-template name="checkModules"/>
+        <xsl:call-template name="checkScenarios"/>
         <xsl:call-template name="checkBackgroundData"/>
     </xsl:template>
 
@@ -109,7 +112,7 @@
                                       count(matml:Units/matml:Unit)=2 and
                                       matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')] and
                                       matml:Units/matml:Unit[matml:Name/text()='m' and @power='-3']">
-                            <xsl:value-of select="true()"/>
+                            <xsl:value-of select="string(true())"/>
                         </xsl:if>
                     </xsl:when>
                     <xsl:when test="$name='grammage'">
@@ -119,7 +122,7 @@
                                       count(matml:Units/matml:Unit)=2 and
                                       matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')] and
                                       matml:Units/matml:Unit[matml:Name/text()='m' and @power='-2']">
-                            <xsl:value-of select="true()"/>
+                            <xsl:value-of select="string(true())"/>
                         </xsl:if>
                     </xsl:when>
                     <xsl:when test="$name='gross density'">
@@ -128,7 +131,7 @@
                                       count(matml:Units/matml:Unit)=2 and
                                       matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')] and
                                       matml:Units/matml:Unit[matml:Name/text()='m' and @power='-3']">
-                            <xsl:value-of select="true()"/>
+                            <xsl:value-of select="string(true())"/>
                         </xsl:if>
                     </xsl:when>
                     <xsl:when test="$name='layer thickness'">
@@ -136,7 +139,7 @@
                         <xsl:if test="matml:Units/@name=$expectedUnitSimple and
                                       count(matml:Units/matml:Unit)=1 and
                                       matml:Units/matml:Unit[matml:Name/text()='m' and (not(@power) or @power='1')]">
-                            <xsl:value-of select="true()"/>
+                            <xsl:value-of select="string(true())"/>
                         </xsl:if>
                     </xsl:when>
                     <xsl:when test="$name='productiveness'">
@@ -144,7 +147,7 @@
                         <xsl:if test="matml:Units/@name=$expectedUnitSimple and
                                       count(matml:Units/matml:Unit)=1 and
                                       matml:Units/matml:Unit[matml:Name/text()='m' and @power='2']">
-                            <xsl:value-of select="true()"/>
+                            <xsl:value-of select="string(true())"/>
                         </xsl:if>
                     </xsl:when>
                     <xsl:when test="$name='linear density'">
@@ -153,14 +156,14 @@
                                       count(matml:Units/matml:Unit)=2 and
                                       matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')] and
                                       matml:Units/matml:Unit[matml:Name/text()='m' and @power='-1']">
-                            <xsl:value-of select="true()"/>
+                            <xsl:value-of select="string(true())"/>
                         </xsl:if>
                     </xsl:when>
                     <xsl:when test="$name='conversion factor to 1 kg'">
                         <xsl:if test="matml:Units/@name=$expectedUnitSimple and
                                       count(matml:Units/matml:Unit)=1 and
                                       matml:Units/matml:Unit[matml:Name/text()='-' and (not(@power) or @power='1')]">
-                            <xsl:value-of select="true()"/>
+                            <xsl:value-of select="string(true())"/>
                         </xsl:if>
                     </xsl:when>
                     <xsl:otherwise>#unsupported#</xsl:otherwise>
@@ -330,6 +333,85 @@
         </xsl:if>
     </xsl:template>
 
+    <xsl:template name="checkScenarios">
+        <!-- scenarios -->
+        <!-- 1. scenario declarations in metadata must match scenarios used in results - no more and no less -->
+        <!-- 2. exactly one default scenario per group -->
+        <!-- 3. scenarios used for one module must be consistently declared on each indicator -->
+
+<!--        <xsl:message>DEBUG checking scenarios</xsl:message>-->
+
+        <!--    - collect declared scenarios in metadata
+                - collect declared scenarios in results -->
+        <xsl:variable name="declaredScenarios" select="process:processInformation/process:dataSetInformation/common:other/epd:scenarios"/>
+        <xsl:variable name="usedScenarios" select="process:exchanges/process:exchange/common:other/epd:amount[@epd:scenario]"/>
+
+        <!--    1. scenarios declared in metadata section must be referenced in results  -->
+        <xsl:for-each select="exslt:node-set($declaredScenarios)/epd:scenario">
+            <xsl:variable name="declaredName" select="@epd:name"/>
+
+<!--            <xsl:message>DEBUG declared scenario: <xsl:value-of select="@epd:group"/> # <xsl:value-of select="@epd:name"/></xsl:message>-->
+<!--            <xsl:message>DEBUG <xsl:value-of select="count(exslt:node-set($usedScenarios)[@epd:scenario=$declaredName])"/></xsl:message>-->
+
+            <xsl:if test="count(exslt:node-set($usedScenarios)[@epd:scenario=$declaredName])=0">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">Scenario '<xsl:value-of select="$declaredName"/>' has been declared in metadata section but is never referenced.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:for-each>
+
+        <!--    1. scenarios referenced results must have been declared in metadata section  -->
+        <xsl:for-each select="exslt:node-set($usedScenarios)">
+            <xsl:variable name="referencedName" select="@epd:scenario"/>
+
+            <xsl:if test="count(exslt:node-set($declaredScenarios)/epd:scenario[@epd:name=$referencedName])=0">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">Scenario '<xsl:value-of select="$referencedName"/>' is referenced in results but has not been declared in metadata section.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:for-each>
+
+        <!--    2. exactly one default scenario per group  -->
+        <xsl:for-each select="exslt:node-set($declaredScenarios)/epd:scenario/@epd:group">
+<!--            <xsl:message>DEBUG checking scenario group <xsl:value-of select="."/></xsl:message>-->
+            <xsl:variable name="declaredGroup" select="."/>
+            <xsl:variable name="defaultCount" select="count(exslt:node-set($declaredScenarios)/epd:scenario[@epd:group=$declaredGroup and @epd:default=true()])"/>
+            <xsl:choose>
+                <xsl:when test="$defaultCount = 0">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="message">No default scenario declared for scenario group '<xsl:value-of select="$declaredGroup"/>'. Exactly one default scenario must be declared per group.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$defaultCount &gt; 1">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="message">More than one default scenario declared for scenario group '<xsl:value-of select="$declaredGroup"/>'. Exactly one default scenario must be declared per group.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:when>
+            </xsl:choose>
+        </xsl:for-each>
+        <!--    2. now check for those w/o group attribute  -->
+        <xsl:for-each select="exslt:node-set($declaredScenarios)/epd:scenario[not(@epd:group)]">
+            <xsl:variable name="scenarioName" select="@epd:name"/>
+<!--            <xsl:message>DEBUG checking default scenario group for <xsl:value-of select="$scenarioName"/></xsl:message>-->
+            <xsl:variable name="defaultCount" select="count(exslt:node-set($declaredScenarios)/epd:scenario[not(@epd:group) and @epd:default=true()])"/>
+            <xsl:choose>
+                <xsl:when test="$defaultCount = 0">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="message">No default scenario declared, scenario name is '<xsl:value-of select="$scenarioName"/>'. Exactly one default scenario must be declared.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="$defaultCount &gt; 1">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="message">More than one default scenario declared, scenario name is '<xsl:value-of select="$scenarioName"/>'. Exactly one default scenario must be declared.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:when>
+            </xsl:choose>
+        </xsl:for-each>
+
+        <!--  TODO  3. scenarios used for one module must be consistently declared on each indicator -->
+
+    </xsl:template>
+
     <xsl:template name="checkFieldsPresence">
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:processInformation/process:dataSetInformation/common:UUID"/>
@@ -390,17 +472,6 @@
             <xsl:with-param name="elementDesc" select="'type of dataset'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
-
-        <!-- TODO: exactly one default scenario per group -->
-        <!--        <xsl:if test="count(process:processInformation/process:dataSetInformation/common:other/epd:scenarios/epd:scenario)>0">
-            <xsl:call-template name="checkPresence">
-                <xsl:with-param name="element" select="process:processInformation/process:dataSetInformation/common:other/epd:scenarios/epd:scenario[@epd:default='true']"/>
-                <xsl:with-param name="elementDesc" select="'Exactly one default scenario per group'"/>
-                <xsl:with-param name="suppressDefaultPrefix" select="'true'"/>
-                <xsl:with-param name="messagePrefix"/>
-            </xsl:call-template>
-        </xsl:if>
--->
 
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:modellingAndValidation/process:validation/process:review/common:referenceToNameOfReviewerAndInstitution"/>

@@ -1,3 +1,9 @@
+1.0.13
+
+- add checks for scenarios: mandatory declaration in metadata, no unreferenced
+  scenarios, exactly one default scenario per group
+
+
 1.0.12
 
 - clarify validation message regarding discrete values for material properties
