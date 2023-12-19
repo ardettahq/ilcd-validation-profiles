@@ -1,3 +1,8 @@
+1.0.14
+
+- update reference data - add ecoinvent 3.10 and GaBi 2023.02 versions
+
+
 1.0.13
 
 - add checks for scenarios: mandatory declaration in metadata, no unreferenced
