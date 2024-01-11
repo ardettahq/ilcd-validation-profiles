@@ -4,7 +4,7 @@
                 xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013"
                 xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
 
-    <xsl:import href="validate-common-1.0.xsl"/>
+    <xsl:import href="validate-common-1.3.xsl"/>
 
     <xsl:template match="/">
         <xsl:apply-templates/>

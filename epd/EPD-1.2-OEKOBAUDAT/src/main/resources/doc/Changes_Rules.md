@@ -1,3 +1,8 @@
+## 1.9.0
+
+- Enforce declaration of correct category IDs.
+
+
 ## 1.8.1
 
 - Update reference data.

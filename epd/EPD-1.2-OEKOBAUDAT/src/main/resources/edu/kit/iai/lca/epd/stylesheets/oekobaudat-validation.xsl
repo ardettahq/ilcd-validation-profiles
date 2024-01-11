@@ -4,7 +4,7 @@
                 xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013"
                 xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
 
-    <xsl:import href="validate-common-1.0.xsl"/>
+    <xsl:import href="validate-common-1.3.xsl"/>
 
     <xsl:template match="/">
         <xsl:apply-templates/>
@@ -228,7 +228,7 @@
 
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:processInformation/process:technology/process:technologicalApplicability[@xml:lang='en']"/>
-            <xsl:with-param name="elementDesc" select="'technical purpose of product or process (in English)'"/>
+            <xsl:with-param name="elementDesc" select="'technical purpose (in English)'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
