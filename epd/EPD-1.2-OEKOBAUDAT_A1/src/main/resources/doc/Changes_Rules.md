@@ -1,3 +1,8 @@
+## 1.10.0
+
+- Update ÖKOBAUDAT categories.
+
+
 ## 1.9.0
 
 - Enforce declaration of correct category IDs.
