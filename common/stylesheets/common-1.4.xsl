@@ -6,6 +6,9 @@
 
     <!-- Changes:
 
+    1.4
+        - add parameter for validation event type to checkPresence template
+
     1.3
         - add check for class IDs in classification checking
 
@@ -66,6 +69,7 @@
         <xsl:param name="messagePrefix" select="''"/>
         <xsl:param name="suppressDefaultPrefix" select="'false'"/>
         <xsl:param name="nonEmpty" select="'false'"/>
+        <xsl:param name="eventType" select="'error'"/>
 
         <xsl:if test="$nonEmpty='true'">
             <xsl:if test="string-length(normalize-space(string($element)))=0">
@@ -78,6 +82,7 @@
 
         <xsl:if test="count($element)=0">
             <xsl:call-template name="validationEvent">
+                <xsl:with-param name="type" select="$eventType"/>
                 <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
                 <xsl:with-param name="message"><xsl:if test="$suppressDefaultPrefix='false'">Element '</xsl:if> <xsl:value-of select="$elementDesc"/><xsl:if test="$suppressDefaultPrefix='false'">'</xsl:if> must be present.</xsl:with-param>
             </xsl:call-template>

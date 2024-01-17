@@ -1,3 +1,8 @@
+## 1.11.0
+
+- Downgrade missing "reference to preceding dataset" from error to warning.
+
+
 ## 1.10.0
 
 - Update ÖKOBAUDAT categories.
