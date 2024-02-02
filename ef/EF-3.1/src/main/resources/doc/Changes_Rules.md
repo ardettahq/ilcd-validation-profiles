@@ -1,4 +1,4 @@
-## 3.2.1
+## 3.2.3
 
 - Correct names and UUIDs of PEF/OEF documents that are mandatory to be declared.
 
