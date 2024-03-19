@@ -6,9 +6,9 @@
 
     <parent>
         <groupId>com.okworx.ilcd.validation.profiles</groupId>
-        <artifactId>EF-parent</artifactId>
-        <version>1.0.1</version>
-        <relativePath>../pom.xml</relativePath>
+        <artifactId>validation-profiles</artifactId>
+        <version>1.0.2</version>
+        <relativePath>../../pom.xml</relativePath>
     </parent>
 
      <dependencies>
