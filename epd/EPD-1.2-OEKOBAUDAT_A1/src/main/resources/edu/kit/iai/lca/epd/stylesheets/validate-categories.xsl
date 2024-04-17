@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- ILCD Format Version 1.1_SNAPSHOT Tools Build 1016 -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exslt="http://exslt.org/common" xmlns:categories="http://lca.jrc.it/ILCD/Categories"
-    xmlns:locations="http://lca.jrc.it/ILCD/Locations" xmlns:lciamethodologies="http://lca.jrc.it/ILCD/LCIAMethodologies" xmlns:process="http://lca.jrc.it/ILCD/Process"
-    xmlns:lciamethod="http://lca.jrc.it/ILCD/LCIAMethod" xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:flowproperty="http://lca.jrc.it/ILCD/FlowProperty"
-    xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
-    xmlns:common="http://lca.jrc.it/ILCD/Common">
+     xmlns:process="http://lca.jrc.it/ILCD/Process" xmlns:common="http://lca.jrc.it/ILCD/Common">
 
-    <xsl:import href="common-1.3.xsl"/>
+    <xsl:import href="common-1.4.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
@@ -87,7 +84,7 @@
         <xsl:for-each select="common:class">
             <xsl:if test="not(@classId) or @classId=''">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="type" select="'error'"></xsl:with-param>
+                    <xsl:with-param name="type" select="'error'"/>
                     <xsl:with-param name="message">No class ID has been declared for category "<xsl:value-of select="text()"/>" (level <xsl:value-of select="@level"/>).</xsl:with-param>
                 </xsl:call-template>               
             </xsl:if>
