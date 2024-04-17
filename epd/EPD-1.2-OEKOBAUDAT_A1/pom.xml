@@ -57,13 +57,13 @@
 		<dependency>
 			<groupId>com.okworx.ilcd.validation.profiles</groupId>
 			<artifactId>EPD-1.2-Generic</artifactId>
-			<version>1.0.15-SNAPSHOT</version>
+			<version>1.0.15</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>com.okworx.ilcd.validation.profiles</groupId>
 			<artifactId>EPD-1.2-EN15804_A1</artifactId>
-			<version>1.0.0</version>
+			<version>1.0.1</version>
 			<scope>provided</scope>
 		</dependency>
 	</dependencies>
