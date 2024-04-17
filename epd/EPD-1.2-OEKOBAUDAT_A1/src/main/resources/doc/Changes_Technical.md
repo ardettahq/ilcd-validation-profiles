@@ -1,3 +1,8 @@
+## 1.11.1
+
+- Fix broken include of common stylesheet.
+
+
 ## 1.7.3
 
 - Clarify validation message regarding discrete values for material properties (via EPD-1.2-Generic profile).
