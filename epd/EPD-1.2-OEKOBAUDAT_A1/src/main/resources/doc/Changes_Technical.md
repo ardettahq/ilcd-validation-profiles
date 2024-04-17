@@ -1,6 +1,7 @@
 ## 1.11.1
 
 - Fix broken include of common stylesheet.
+- Adjust internal POM inheritance.
 
 
 ## 1.7.3

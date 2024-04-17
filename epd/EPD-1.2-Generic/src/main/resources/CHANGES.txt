@@ -1,3 +1,8 @@
+1.0.15
+
+- Adjust internal POM inheritance.
+
+
 1.0.14
 
 - update reference data - add ecoinvent 3.10 and GaBi 2023.02 versions

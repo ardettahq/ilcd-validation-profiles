@@ -1,3 +1,8 @@
+1.0.4
+
+- Adjust internal POM inheritance.
+
+
 1.0.2
 
 - allow negative values on GWP-total, GWP-b, POCP indicators
