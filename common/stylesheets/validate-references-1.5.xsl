@@ -6,6 +6,9 @@
 
     <!-- Changes:
 
+    1.5
+        - import common-1.5
+
     1.2
         - remove unused NS declarations
         - import common-1.2
@@ -15,7 +18,7 @@
 
     -->
 
-    <xsl:import href="common-1.2.xsl"/>
+    <xsl:import href="common-1.5.xsl"/>
 
     <xsl:variable name="referenceTypes" select="document('reference_types-1.0.xml')/referenceTypes"/>
 

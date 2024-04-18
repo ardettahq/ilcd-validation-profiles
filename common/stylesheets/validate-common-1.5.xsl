@@ -5,13 +5,22 @@
 
     <!-- Changes:
 
+    1.5
+        - bump common to 1.5
+
+    1.4
+        - bump common to 1.4
+
+    1.3
+        - bump common to 1.3
+
     1.2
         - remove unused NS declarations
 
     -->
 
 
-    <xsl:import href="common-1.2.xsl"/>
+    <xsl:import href="common-1.5.xsl"/>
 
      <xsl:param name="pathPrefix">
         <xsl:choose>
