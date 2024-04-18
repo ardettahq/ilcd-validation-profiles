@@ -4,7 +4,7 @@
                 xmlns:flow="http://lca.jrc.it/ILCD/Flow" xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013"
                 xmlns:epd2="http://www.indata.network/EPD/2019" xmlns:matml="http://www.matml.org/">
 
-    <xsl:import href="validate-common-1.4.xsl"/>
+    <xsl:import href="validate-common-1.5.xsl"/>
 
     <xsl:template match="/">
         <xsl:apply-templates/>
@@ -146,11 +146,13 @@
             <xsl:with-param name="element" select="process:processInformation/process:technology/process:technologyDescriptionAndIncludedProcesses"/>
             <xsl:with-param name="elementDesc" select="'technology description'"/>
             <xsl:with-param name="messagePrefix"/>
+            <xsl:with-param name="nonEmptyStrict" select="'true'"/>
         </xsl:call-template>
 
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:processInformation/process:technology/process:technologicalApplicability"/>
             <xsl:with-param name="elementDesc" select="'technical purpose'"/>
+            <xsl:with-param name="nonEmptyStrict" select="'true'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
@@ -225,12 +227,14 @@
             <xsl:with-param name="element" select="process:processInformation/process:dataSetInformation/process:name/process:baseName[@xml:lang='en']"/>
             <xsl:with-param name="elementDesc" select="'name (in English)'"/>
             <xsl:with-param name="messagePrefix"/>
+            <xsl:with-param name="nonEmptyStrict" select="'true'"/>
         </xsl:call-template>
 
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:processInformation/process:technology/process:technologicalApplicability[@xml:lang='en']"/>
             <xsl:with-param name="elementDesc" select="'technical purpose (in English)'"/>
             <xsl:with-param name="messagePrefix"/>
+            <xsl:with-param name="nonEmptyStrict" select="'true'"/>
         </xsl:call-template>
 
         <!-- Publisher of the data set -->
@@ -266,6 +270,7 @@
             <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:accessRestrictions"/>
             <xsl:with-param name="elementDesc" select="'access and use restrictions'"/>
             <xsl:with-param name="messagePrefix"/>
+            <xsl:with-param name="nonEmptyStrict" select="'true'"/>
         </xsl:call-template>
 
         <xsl:apply-templates/>

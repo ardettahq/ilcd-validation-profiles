@@ -6,8 +6,8 @@
                 xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019"
                 xmlns:matml="http://www.matml.org/" xmlns:exslt="http://exslt.org/common">
 
-    <xsl:import href="validate-common-1.2.xsl"/>
-    <xsl:import href="validate-references-1.2.xsl"/>
+    <xsl:import href="validate-common-1.5.xsl"/>
+    <xsl:import href="validate-references-1.5.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
@@ -423,6 +423,7 @@
             <xsl:with-param name="element" select="process:processInformation/process:dataSetInformation/process:name/process:baseName"/>
             <xsl:with-param name="elementDesc" select="'name'"/>
             <xsl:with-param name="messagePrefix"/>
+            <xsl:with-param name="nonEmptyStrict" select="'true'"/>
         </xsl:call-template>
 
        <xsl:call-template name="checkPresence">
@@ -528,6 +529,7 @@
                 <xsl:with-param name="element" select="process:administrativeInformation/process:publicationAndOwnership/common:registrationNumber"/>
                 <xsl:with-param name="elementDesc" select="'registration number'"/>
                 <xsl:with-param name="messagePrefix"/>
+                <xsl:with-param name="nonEmptyStrict" select="'true'"/>
             </xsl:call-template>
 
         </xsl:if>
