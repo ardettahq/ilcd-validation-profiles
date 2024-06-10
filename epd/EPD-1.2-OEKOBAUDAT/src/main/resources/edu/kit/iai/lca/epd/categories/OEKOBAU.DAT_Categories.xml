@@ -89,6 +89,7 @@
             </ns2:category>
             <ns2:category id="2.6" name="Schaumglas">
                 <ns2:category id="2.6.01" name="Platten"/>
+                <ns2:category id="2.6.02" name="Granulat"/>
             </ns2:category>
             <ns2:category id="2.7" name="Holzwolleplatten">
                 <ns2:category id="2.7.01" name="Holzwolleleichtbauplatten"/>
@@ -628,6 +629,7 @@
             </ns2:category>
             <ns2:category id="2.6" name="Schaumglas">
                 <ns2:category id="2.6.01" name="Platten"/>
+                <ns2:category id="2.6.02" name="Granulat"/>
             </ns2:category>
             <ns2:category id="2.7" name="Holzwolleplatten">
                 <ns2:category id="2.7.01" name="Holzwolleleichtbauplatten"/>
