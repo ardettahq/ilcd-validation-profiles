@@ -2,7 +2,7 @@
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:process="http://lca.jrc.it/ILCD/Process"
                 xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013">
 
-    <xsl:import href="validate-common-1.0.xsl"/>
+    <xsl:import href="validate-common-1.5.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
@@ -32,7 +32,7 @@
    
    
    <!-- check for mandatory modules -->	
-	<xsl:variable name="LCIAIndicatorsLiteral">
+	<xsl:variable name="EF30LCIAIndicatorsLiteral">
 	    <LCIAIndicator name="AP" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed">b5c611c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
 	    <LCIAIndicator name="GWP-total" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1">6a37f984-a4b3-458a-a20a-64418c145fa2</LCIAIndicator>
 	    <LCIAIndicator name="GWP-biogenic" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1">2356e1ab-0185-4db5-86e5-16de51c7485c</LCIAIndicator>
@@ -54,18 +54,18 @@
 	    <LCIAIndicator name="WDP" unit="6ae2df01-888e-46c8-b17d-49fa3869b476">b2ad66ce-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
 	</xsl:variable>
 
-    <xsl:variable name="LCIAIndicators"
-                  select="document('')//xsl:variable[@name='LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
+    <xsl:variable name="EF30LCIAIndicators"
+                  select="document('')//xsl:variable[@name='EF30LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
 
-    <xsl:variable name="LCIAIndicatorsInclOptional"
-                  select="document('')//xsl:variable[@name='LCIAIndicatorsLiteral']/*" />
+    <xsl:variable name="EF30LCIAIndicatorsInclOptional"
+                  select="document('')//xsl:variable[@name='EF30LCIAIndicatorsLiteral']/*" />
 
 
     <!-- A1-A3 (or A1, A2 and A3), (C1, C2, C3 or C4) and D are mandatory -->
     <xsl:template name="checkMandatoryModules">
         <xsl:variable name="originalDocument" select="/" />
 
-        <xsl:for-each select="$LCIAIndicators">
+        <xsl:for-each select="$EF30LCIAIndicators">
             <xsl:variable name="currentIndicatorUUID" select="./text()"/>
             <xsl:variable name="countA1toA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1-A3' and string-length(text())!=0])"/>
             <xsl:variable name="countA1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1' and string-length(text())!=0])"/>
@@ -132,8 +132,8 @@
         <xsl:for-each select="$originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult">
             <xsl:variable name="currentIndicatorUUID" select="process:referenceToLCIAMethodDataSet/@refObjectId"/>
             <xsl:variable name="currentIndicatorUnit" select="common:other/epd:referenceToUnitGroupDataSet/@refObjectId"/>
-            <xsl:variable name="expectedIndicatorUnit" select="$LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@unit"/>
-            <xsl:variable name="expectedIndicatorName" select="$LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@name"/>
+            <xsl:variable name="expectedIndicatorUnit" select="$EF30LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@unit"/>
+            <xsl:variable name="expectedIndicatorName" select="$EF30LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@name"/>
 
             <xsl:if test="$expectedIndicatorUnit!='' and not($expectedIndicatorUnit=$currentIndicatorUnit)">
                 <xsl:call-template name="validationEvent">

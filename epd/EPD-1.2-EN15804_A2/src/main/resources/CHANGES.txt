@@ -1,3 +1,8 @@
+2.0.0
+
+- Add distinction between EN15804+A2 (EF3.0) and EN15804+A2 (EF3.1).
+
+
 1.0.4
 
 - Adjust internal POM inheritance.
