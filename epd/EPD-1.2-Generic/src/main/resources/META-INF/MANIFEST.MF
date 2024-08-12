@@ -13,7 +13,7 @@ Profile-StylesheetsPath: edu/kit/iai/lca/epd/stylesheets
 Profile-ValidationStylesheet: epd-validation.xsl
 Profile-Reference: edu/kit/iai/lca/epd/reference
 Profile-ReferenceElementaryFlows: EPD_elementary_flows_empty.ser.z
-Profile-ReferenceObjectsOther: EPD_reference_objects_8_2024.ser.z
+Profile-ReferenceObjectsOther: EPD_reference_objects_08_2024.ser.z
 
 
 
