@@ -1,3 +1,13 @@
+## 3.0.2
+
+- Fix mandatory modules for EN15804+A1.
+
+
+## 3.0.1
+
+- Fix method UUIDs for EN15804+A1.
+
+
 ## 3.0.0
 
 - Universal profile now includes EN15804+A1 and EN15804+A2 (EF 3.0/3.1).

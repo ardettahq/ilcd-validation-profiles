@@ -1,3 +1,8 @@
+## 2.0.1
+
+- Fix mandatory modules for EN15804+A1.
+
+
 ## 2.0.0
 
 **This release replaces both EPD-1.2-Generic-EN15804_A1 and EPD-1.2-Generic-EN15804_A2.**
