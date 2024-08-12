@@ -19,13 +19,13 @@
     <xsl:variable name="complianceA2_EF31_declared" select="count(/process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = $Compliance_15804_A2_EF31])"/>
 
     <xsl:variable name="A1LCIAIndicatorsLiteral">
-        <LCIAIndicator name="AP" uuid="" version="" unit=""/>
-        <LCIAIndicator name="GWP" uuid="" version="" unit="" negativeAllowed="true"></LCIAIndicator>
-        <LCIAIndicator name="EP" uuid="" version="" unit=""></LCIAIndicator>
-        <LCIAIndicator name="ODP" uuid="" version="" unit=""></LCIAIndicator>
-        <LCIAIndicator name="POCP" uuid="" version="" unit="" negativeAllowed="true"></LCIAIndicator>
-        <LCIAIndicator name="ADPF" uuid="" version="" unit=""></LCIAIndicator>
-        <LCIAIndicator name="ADPE" uuid="" version="" unit=""></LCIAIndicator>
+        <LCIAIndicator name="AP" uuid="b4274add-93b7-4905-a5e4-2e878c4e4216" version="" unit="bc50c624-a9bc-45b1-a9b0-e6b10d00476f"/>
+        <LCIAIndicator name="GWP" uuid="77e416eb-a363-4258-a04e-171d843a6460" version="" unit="77e416eb-a363-4258-a04e-171d843a6460" negativeAllowed="true"></LCIAIndicator>
+        <LCIAIndicator name="EP" uuid="f58827d0-b407-4ec6-be75-8b69efb98a0f" version="" unit="f58827d0-b407-4ec6-be75-8b69efb98a0f"></LCIAIndicator>
+        <LCIAIndicator name="ODP" uuid="06dcd26f-025f-401a-a7c1-5e457eb54637" version="" unit="06dcd26f-025f-401a-a7c1-5e457eb54637"></LCIAIndicator>
+        <LCIAIndicator name="POCP" uuid="f58827d0-b407-4ec6-be75-8b69efb98a0f" version="" unit="f58827d0-b407-4ec6-be75-8b69efb98a0f" negativeAllowed="true"></LCIAIndicator>
+        <LCIAIndicator name="ADPE" uuid="f7c73bb9-ab1a-4249-9c6d-379a0de6f67e" version="" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"></LCIAIndicator>
+        <LCIAIndicator name="ADPF" uuid="804ebcdf-309d-4098-8ed8-fdaf2f389981" version="" unit="93a60a57-a3c8-11da-a746-0800200c9a66"></LCIAIndicator>
     </xsl:variable>
 
     <xsl:variable name="A2EF30LCIAIndicatorsLiteral">
