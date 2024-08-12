@@ -1,10 +1,6 @@
-## 3.0.2
-
-- Fix mandatory modules for EN15804+A1.
-
-
 ## 3.0.1
 
+- Fix mandatory modules for EN15804+A1.
 - Fix method UUIDs for EN15804+A1.
 
 
