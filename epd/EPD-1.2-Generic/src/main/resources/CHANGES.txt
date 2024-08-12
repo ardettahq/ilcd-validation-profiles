@@ -1,3 +1,8 @@
+1.0.16
+
+- Update reference data - add GaBi 2024 and EF 3.1 methods.
+
+
 1.0.15
 
 - Adjust internal POM inheritance.
