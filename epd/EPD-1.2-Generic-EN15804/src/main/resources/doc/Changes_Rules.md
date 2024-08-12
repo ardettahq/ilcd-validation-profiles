@@ -1,3 +1,8 @@
+## 2.0.2
+ 
+- Fix issue with reference ojects.
+
+
 ## 2.0.1
 
 - Fix mandatory modules for EN15804+A1.
