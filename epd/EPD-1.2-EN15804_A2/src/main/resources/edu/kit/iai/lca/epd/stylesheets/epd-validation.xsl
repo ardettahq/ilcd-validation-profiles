@@ -8,51 +8,112 @@
 
     <xsl:variable name="fancyMessages" select="false()"/>
 
+    <!-- constants -->
+    <xsl:variable name="Compliance_15804_A2_EF30" select="'c0016b33-8cf7-415c-ac6e-deba0d21440d'"/>
+    <xsl:variable name="Compliance_15804_A2_EF31" select="'d4aa3ec7-b1d7-4a4a-a6cb-37af88dcc902'"/>
+
+    <!-- which compliance systems have been declared -->
+    <xsl:variable name="complianceA2_EF30_declared" select="count(/process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = $Compliance_15804_A2_EF30])"/>
+    <xsl:variable name="complianceA2_EF31_declared" select="count(/process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = $Compliance_15804_A2_EF31])"/>
+
     <xsl:template match="/">
         <xsl:apply-templates/>
     </xsl:template>
 
 
     <xsl:template match="process:processDataSet">
-       <xsl:call-template name="checkIndicatorPresence"/>
+        <xsl:call-template name="checkLCIIndicatorPresence"/>
 
-       <xsl:call-template name="checkMandatoryModules"/>
+        <xsl:if test="$complianceA2_EF30_declared!=0">
+            <xsl:call-template name="checkMandatoryLCIAIndicators">
+                <xsl:with-param name="originalDocument" select="/"/>
+                <xsl:with-param name="indicatorsList" select="$EF30LCIAIndicators"/>
+            </xsl:call-template>
 
-       <xsl:call-template name="checkLCIAIndicatorUnits"/>
+            <xsl:call-template name="checkMandatoryModules">
+                <xsl:with-param name="originalDocument" select="/"/>
+                <xsl:with-param name="indicatorsList" select="$EF30LCIAIndicators"/>
+            </xsl:call-template>
 
-       <xsl:call-template name="checkPresence">
+            <xsl:call-template name="checkLCIAIndicatorUnits">
+                <xsl:with-param name="originalDocument" select="/"/>
+                <xsl:with-param name="indicatorsList" select="$EF30LCIAIndicatorsInclOptional"/>
+            </xsl:call-template>
+        </xsl:if>
+
+        <xsl:if test="$complianceA2_EF31_declared!=0">
+            <xsl:call-template name="checkMandatoryLCIAIndicators">
+                <xsl:with-param name="originalDocument" select="/"/>
+                <xsl:with-param name="indicatorsList" select="$EF31LCIAIndicators"/>
+            </xsl:call-template>
+
+            <xsl:call-template name="checkMandatoryModules">
+                <xsl:with-param name="originalDocument" select="/"/>
+                <xsl:with-param name="indicatorsList" select="$EF31LCIAIndicators"/>
+            </xsl:call-template>
+
+            <xsl:call-template name="checkLCIAIndicatorUnits">
+                <xsl:with-param name="originalDocument" select="/"/>
+                <xsl:with-param name="indicatorsList" select="$EF31LCIAIndicatorsInclOptional"/>
+            </xsl:call-template>
+        </xsl:if>
+
+
+        <xsl:call-template name="checkPresence">
           <xsl:with-param name="element"
-            select="/process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = 'c0016b33-8cf7-415c-ac6e-deba0d21440d']"/>
-          <xsl:with-param name="elementDesc" select="'compliance to 15804+A2 compliance system'"/>
+            select="/process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = $Compliance_15804_A2_EF30 or @refObjectId = $Compliance_15804_A2_EF31]"/>
+          <xsl:with-param name="elementDesc" select="'compliance to 15804+A2 (EF 3.0 or 3.1) compliance system'"/>
           <xsl:with-param name="suppressDefaultPrefix" select="'true'"/>
           <xsl:with-param name="messagePrefix"/>
        </xsl:call-template>
 
     </xsl:template>
-   
-   
-   <!-- check for mandatory modules -->	
-	<xsl:variable name="EF30LCIAIndicatorsLiteral">
-	    <LCIAIndicator name="AP" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed">b5c611c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="GWP-total" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1">6a37f984-a4b3-458a-a20a-64418c145fa2</LCIAIndicator>
-	    <LCIAIndicator name="GWP-biogenic" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1">2356e1ab-0185-4db5-86e5-16de51c7485c</LCIAIndicator>
-	    <LCIAIndicator name="GWP-fossil" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1">5f635281-343e-44fb-83df-1971b155e6b6</LCIAIndicator>
-	    <LCIAIndicator name="GWP-luluc" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true">4331bbdb-978a-490d-8707-eeb047f01a55</LCIAIndicator>
-	    <LCIAIndicator name="ETP-fw" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true">ee1082d1-b0f7-43ca-a1f0-21e2a4a74511</LCIAIndicator>
-	    <LCIAIndicator name="PM" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true">b5c602c6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="EP-marine" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f">b5c619fa-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="EP-freshwater" unit="0429039d-a61d-4590-ba67-aa4a20a810a1">b53ec18f-7377-4ad3-86eb-cc3f4f276b2b</LCIAIndicator>
-	    <LCIAIndicator name="EP-terrestrial" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401">b5c614d2-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="HTP-c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true">2299222a-bbd8-474f-9d4f-4dd1f18aea7c</LCIAIndicator>
-	    <LCIAIndicator name="HTP-nc" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true">3af763a5-b7a1-48c9-9cee-1f223481fcef</LCIAIndicator>
-	    <LCIAIndicator name="IRP" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true">b5c632be-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="SQP" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true">b2ad6890-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
-	    <LCIAIndicator name="ODP" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b">b5c629d6-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="POCP" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6">b5c610fe-def3-11e6-bf01-fe55135034f3</LCIAIndicator>
-	    <LCIAIndicator name="ADP-f" unit="93a60a57-a3c8-11da-a746-0800200c9a66">b2ad6110-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
-	    <LCIAIndicator name="ADP-mm" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4">b2ad6494-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
-	    <LCIAIndicator name="WDP" unit="6ae2df01-888e-46c8-b17d-49fa3869b476">b2ad66ce-c78d-11e6-9d9d-cec0c932ce01</LCIAIndicator>
-	</xsl:variable>
+
+
+   <!-- check for mandatory modules -->
+    <xsl:variable name="EF30LCIAIndicatorsLiteral">
+        <LCIAIndicator name="AP" uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.03.009" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"/>
+        <LCIAIndicator name="GWP-total" uuid="6a37f984-a4b3-458a-a20a-64418c145fa2" version="04.00.016" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" negativeAllowed="true"></LCIAIndicator>
+        <LCIAIndicator name="GWP-biogenic" uuid="2356e1ab-0185-4db5-86e5-16de51c7485c" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" negativeAllowed="true"></LCIAIndicator>
+        <LCIAIndicator name="GWP-fossil" uuid="5f635281-343e-44fb-83df-1971b155e6b6" version="01.00.008" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"></LCIAIndicator>
+        <LCIAIndicator name="GWP-luluc" uuid="4331bbdb-978a-490d-8707-eeb047f01a55" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="ETP-fw" uuid="ee1082d1-b0f7-43ca-a1f0-21e2a4a74511" version="01.00.002" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="PM" uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"></LCIAIndicator>
+        <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"></LCIAIndicator>
+        <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"></LCIAIndicator>
+        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="01.00.003" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="HTP-nc" uuid="3af763a5-b7a1-48c9-9cee-1f223481fcef" version="01.00.002" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"></LCIAIndicator>
+        <LCIAIndicator name="POCP" uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.00.013" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6" negativeAllowed="true"></LCIAIndicator>
+        <LCIAIndicator name="ADP-f" uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"></LCIAIndicator>
+        <LCIAIndicator name="ADP-mm" uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"></LCIAIndicator>
+        <LCIAIndicator name="WDP" uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"></LCIAIndicator>
+    </xsl:variable>
+
+    <xsl:variable name="EF31LCIAIndicatorsLiteral">
+        <LCIAIndicator name="AP" uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.04.000" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"/>
+        <LCIAIndicator name="GWP-total" uuid="a7ea142a-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"></LCIAIndicator>
+        <LCIAIndicator name="GWP-biogenic" uuid="a7ea186c-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"></LCIAIndicator>
+        <LCIAIndicator name="GWP-fossil" uuid="a7ea19c0-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"></LCIAIndicator>
+        <LCIAIndicator name="GWP-luluc" uuid="a7ea1ae2-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="ETP-fw" uuid="05316e7a-b254-4bea-9cf0-6bf33eb5c630" version="01.00.000" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="PM" uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"></LCIAIndicator>
+        <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"></LCIAIndicator>
+        <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"></LCIAIndicator>
+        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="HTP-nc" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"></LCIAIndicator>
+        <LCIAIndicator name="POCP" uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.01.000" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6"></LCIAIndicator>
+        <LCIAIndicator name="ADP-f" uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"></LCIAIndicator>
+        <LCIAIndicator name="ADP-mm" uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"></LCIAIndicator>
+        <LCIAIndicator name="WDP" uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"></LCIAIndicator>
+    </xsl:variable>
 
     <xsl:variable name="EF30LCIAIndicators"
                   select="document('')//xsl:variable[@name='EF30LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
@@ -60,13 +121,20 @@
     <xsl:variable name="EF30LCIAIndicatorsInclOptional"
                   select="document('')//xsl:variable[@name='EF30LCIAIndicatorsLiteral']/*" />
 
+    <xsl:variable name="EF31LCIAIndicators"
+                  select="document('')//xsl:variable[@name='EF31LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
+
+    <xsl:variable name="EF31LCIAIndicatorsInclOptional"
+                  select="document('')//xsl:variable[@name='EF31LCIAIndicatorsLiteral']/*" />
+
 
     <!-- A1-A3 (or A1, A2 and A3), (C1, C2, C3 or C4) and D are mandatory -->
     <xsl:template name="checkMandatoryModules">
-        <xsl:variable name="originalDocument" select="/" />
+        <xsl:param name="originalDocument" />
+        <xsl:param name="indicatorsList" />
 
-        <xsl:for-each select="$EF30LCIAIndicators">
-            <xsl:variable name="currentIndicatorUUID" select="./text()"/>
+        <xsl:for-each select="$indicatorsList">
+            <xsl:variable name="currentIndicatorUUID" select="./@uuid"/>
             <xsl:variable name="countA1toA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1-A3' and string-length(text())!=0])"/>
             <xsl:variable name="countA1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1' and string-length(text())!=0])"/>
             <xsl:variable name="countA2" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A2' and string-length(text())!=0])"/>
@@ -107,17 +175,17 @@
 
             <xsl:if test="$makeException='false' and $countA1toA3=0 and ($countA1 + $countA2 + $countA3 != 3)">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">mandatory module A1-A3 has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
+                    <xsl:with-param name="message">Mandatory module A1-A3 is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
             <xsl:if test="$makeException='false' and ($countC1 + $countC2 + $countC3 + $countC4 = 0)">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">mandatory module C has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
+                    <xsl:with-param name="message">Mandatory module C is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
             <xsl:if test="$makeException='false' and $countD=0">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">mandatory module D has not been declared for indicator <xsl:value-of select="./@name"/></xsl:with-param>
+                    <xsl:with-param name="message">Mandatory module D is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
         </xsl:for-each>
@@ -127,13 +195,14 @@
 
     <!-- check correct units for LCIA indicators -->
     <xsl:template name="checkLCIAIndicatorUnits">
-        <xsl:variable name="originalDocument" select="/" />
+        <xsl:param name="originalDocument" />
+        <xsl:param name="indicatorsList" /> <!-- including optional ones -->
 
         <xsl:for-each select="$originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult">
             <xsl:variable name="currentIndicatorUUID" select="process:referenceToLCIAMethodDataSet/@refObjectId"/>
             <xsl:variable name="currentIndicatorUnit" select="common:other/epd:referenceToUnitGroupDataSet/@refObjectId"/>
-            <xsl:variable name="expectedIndicatorUnit" select="$EF30LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@unit"/>
-            <xsl:variable name="expectedIndicatorName" select="$EF30LCIAIndicatorsInclOptional[text()=$currentIndicatorUUID]/@name"/>
+            <xsl:variable name="expectedIndicatorUnit" select="$indicatorsList[text()=$currentIndicatorUUID]/@unit"/>
+            <xsl:variable name="expectedIndicatorName" select="$indicatorsList[text()=$currentIndicatorUUID]/@name"/>
 
             <xsl:if test="$expectedIndicatorUnit!='' and not($expectedIndicatorUnit=$currentIndicatorUnit)">
                 <xsl:call-template name="validationEvent">
@@ -146,9 +215,38 @@
 
     </xsl:template>
 
+    <xsl:template name="checkMandatoryLCIAIndicators">
+        <xsl:param name="originalDocument" />
+        <xsl:param name="indicatorsList" />
 
-    <!-- check presence of LCI and LCIA indicators -->
-    <xsl:template name="checkIndicatorPresence">
+        <xsl:for-each select="$indicatorsList">
+            <xsl:variable name="currentIndicatorUUID" select="./@uuid"/>
+            <xsl:variable name="currentIndicatorVersion" select="./@version"/>
+            <xsl:variable name="currentIndicatorName" select="./@name"/>
+            <xsl:variable name="currentIndicatorNegativeAllowed" select="./@negativeAllowed"/>
+            <xsl:variable name="count" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[string-length(text())!=0])"/>
+
+            <xsl:if test="$count=0">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">Mandatory LCIA indicator <xsl:value-of select="./@name"/> is not declared.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+
+            <xsl:for-each select="process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId = $currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1' or @epd:module='A2' or @epd:module='A3' or @epd:module='A1-A3']">
+                <xsl:if test="$currentIndicatorNegativeAllowed!='true' and starts-with(., '-')">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="type" select="'warning'"/>
+                        <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCIA indicator <xsl:value-of select="$currentIndicatorName"/> (<xsl:value-of select="$currentIndicatorUUID"/>).</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:if>
+            </xsl:for-each>
+
+        </xsl:for-each>
+    </xsl:template>
+
+
+    <!-- check presence of LCI indicators -->
+    <xsl:template name="checkLCIIndicatorPresence">
       <xsl:call-template name="checkLCIIndicator">
          <xsl:with-param name="uuid" select="'20f32be5-0398-4288-9b6d-accddd195317'"/>
          <xsl:with-param name="name" select="'PERE'"/>
@@ -226,90 +324,6 @@
          <xsl:with-param name="name" select="'EET'"/>
          <xsl:with-param name="negativeAllowed" select="true()"/>
       </xsl:call-template>
-
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b5c611c6-def3-11e6-bf01-fe55135034f3'"/>
-         <xsl:with-param name="name" select="'AP'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'6a37f984-a4b3-458a-a20a-64418c145fa2'"/>
-         <xsl:with-param name="name" select="'GWP-total'"/>
-         <xsl:with-param name="negativeAllowed" select="true()"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'2356e1ab-0185-4db5-86e5-16de51c7485c'"/>
-         <xsl:with-param name="name" select="'GWP-b'"/>
-         <xsl:with-param name="negativeAllowed" select="true()"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'5f635281-343e-44fb-83df-1971b155e6b6'"/>
-         <xsl:with-param name="name" select="'GWP-f'"/>
-      </xsl:call-template>
-      <!-- may be omitted acc. to standard -->
-<!--      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'4331bbdb-978a-490d-8707-eeb047f01a55'"/>
-         <xsl:with-param name="name" select="'GWP-luluc'"/>
-      </xsl:call-template>-->
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b5c619fa-def3-11e6-bf01-fe55135034f3'"/>
-         <xsl:with-param name="name" select="'EP-m'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b5c614d2-def3-11e6-bf01-fe55135034f3'"/>
-         <xsl:with-param name="name" select="'EP-T'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b53ec18f-7377-4ad3-86eb-cc3f4f276b2b'"/>
-         <xsl:with-param name="name" select="'EP-fw'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b5c629d6-def3-11e6-bf01-fe55135034f3'"/>
-         <xsl:with-param name="name" select="'ODP'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b5c610fe-def3-11e6-bf01-fe55135034f3'"/>
-         <xsl:with-param name="name" select="'POCP'"/>
-         <xsl:with-param name="negativeAllowed" select="true()"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b2ad6110-c78d-11e6-9d9d-cec0c932ce01'"/>
-         <xsl:with-param name="name" select="'ADP-f'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b2ad6494-c78d-11e6-9d9d-cec0c932ce01'"/>
-         <xsl:with-param name="name" select="'ADP-mm'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b2ad66ce-c78d-11e6-9d9d-cec0c932ce01'"/>
-         <xsl:with-param name="name" select="'WDP'"/>
-      </xsl:call-template>
-
-      <!-- these are optional, will not be checked -->
-<!--  <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'ee1082d1-b0f7-43ca-a1f0-21e2a4a74511'"/>
-         <xsl:with-param name="name" select="'ETP-fw'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b5c602c6-def3-11e6-bf01-fe55135034f3'"/>
-         <xsl:with-param name="name" select="'PM'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b5c632be-def3-11e6-bf01-fe55135034f3'"/>
-         <xsl:with-param name="name" select="'IR'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'2299222a-bbd8-474f-9d4f-4dd1f18aea7c'"/>
-         <xsl:with-param name="name" select="'HTP-c'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'3af763a5-b7a1-48c9-9cee-1f223481fcef'"/>
-         <xsl:with-param name="name" select="'HTP-nc'"/>
-      </xsl:call-template>
-      <xsl:call-template name="checkLCIAIndicator">
-         <xsl:with-param name="uuid" select="'b2ad6890-c78d-11e6-9d9d-cec0c932ce01'"/>
-         <xsl:with-param name="name" select="'SQP'"/>
-      </xsl:call-template>
--->   
    </xsl:template>
 
     <xsl:template name="checkLCIIndicator">
@@ -318,34 +332,15 @@
         <xsl:param name="negativeAllowed" select="'false'"/>
         <xsl:if test="count(process:exchanges/process:exchange/process:referenceToFlowDataSet[@refObjectId = $uuid]) = 0">
             <xsl:call-template name="validationEvent">
-                <xsl:with-param name="message">LCI indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>) is not declared.</xsl:with-param>
-            </xsl:call-template>               
+                <xsl:with-param name="message">Mandatory LCI indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>) is not declared.</xsl:with-param>
+            </xsl:call-template>
         </xsl:if>
         <xsl:for-each select="process:exchanges/process:exchange[process:referenceToFlowDataSet/@refObjectId = $uuid]/common:other/epd:amount[@epd:module='A1' or @epd:module='A2' or @epd:module='A3' or @epd:module='A1-A3']">
             <xsl:if test="$negativeAllowed!='true' and starts-with(., '-')">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="type" select="'warning'"/>
                     <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCI indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>).</xsl:with-param>
-                </xsl:call-template>               
-            </xsl:if>
-        </xsl:for-each>
-    </xsl:template>
-
-    <xsl:template name="checkLCIAIndicator">
-        <xsl:param name="uuid"/>
-        <xsl:param name="name"/>
-        <xsl:param name="negativeAllowed" select="false()"/>
-        <xsl:if test="count(process:LCIAResults/process:LCIAResult/process:referenceToLCIAMethodDataSet[@refObjectId = $uuid]) = 0">
-            <xsl:call-template name="validationEvent">
-                <xsl:with-param name="message">LCIA indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>) is not declared.</xsl:with-param>
-            </xsl:call-template>               
-        </xsl:if>
-        <xsl:for-each select="process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId = $uuid]/common:other/epd:amount[@epd:module='A1' or @epd:module='A2' or @epd:module='A3' or @epd:module='A1-A3']">
-            <xsl:if test="$negativeAllowed!='true' and starts-with(., '-')">
-                <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="type" select="'warning'"/>
-                    <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCIA indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>).</xsl:with-param>
-                </xsl:call-template>               
+                </xsl:call-template>
             </xsl:if>
         </xsl:for-each>
     </xsl:template>
