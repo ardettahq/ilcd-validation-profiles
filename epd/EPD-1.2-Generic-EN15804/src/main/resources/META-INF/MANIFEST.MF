@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+Created-By: generate-profile 1.0-SNAPSHOT
+
+Name: ILCD-Validator-Profile
+Profile-Name: EPD 1.2 Generic EN15804
+Profile-Version: ${project.version}
+Profile-ILCD-Validation-Version: 1.7
+Profile-Description: ILCD+EPD 1.2 Schemas, basic rules and indicators according to EN15804+A1/+A2 (EF3.0/3.1)
+Profile-ActiveAspects: Links,XML Schema Validity,Profile Specific Rules
+Profile-SupportedAspects: Links,Orphaned Items,XML Schema Validity,Profile Specific Rules
+Profile-Include-1-Jar: EPD-1.2-Generic.jar
+Profile-Include-1-Select: XML Schema Validity,Profile Specific Rules,Reference Objects
+Profile-Include-2-Jar: EPD-1.2-EN15804.jar
+Profile-Include-2-Select: Profile Specific Rules

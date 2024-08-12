@@ -1,0 +1,5 @@
+## 2.0.0
+
+**This release replaces both EPD-1.2-Generic-EN15804_A1 and EPD-1.2-Generic-EN15804_A2.**
+
+- Automatically distinguish between EN15804+A1, +A2 (EF 3.0) and +A2 (EF 3.1).
