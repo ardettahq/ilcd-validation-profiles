@@ -1,3 +1,8 @@
+## 3.0.0
+
+- Universal profile now includes EN15804+A1 and EN15804+A2 (EF 3.0/3.1).
+
+
 ## 2.0.0
 
 - Support new EF 3.1 LCIA methods (with automatic differentiation between EF 3.0 and 3.1).

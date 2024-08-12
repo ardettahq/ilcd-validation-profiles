@@ -15,5 +15,5 @@ Profile-Changelog-Semantic: doc/Changes_Rules.md
 Profile-Changelog-Technical: doc/Changes_Technical.md
 Profile-Include-1-Jar: EPD-1.2-Generic.jar
 Profile-Include-1-Select: XML Schema Validity,Profile Specific Rules,Reference Objects
-Profile-Include-2-Jar: EPD-1.2-EN15804_A2.jar
+Profile-Include-2-Jar: EPD-1.2-EN15804.jar
 Profile-Include-2-Select: Profile Specific Rules
