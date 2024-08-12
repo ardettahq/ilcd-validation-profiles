@@ -22,6 +22,7 @@
         <module>EPD-1.2-Generic</module>
         <module>EPD-1.2-EN15804_A1</module>
         <module>EPD-1.2-EN15804_A2</module>
+        <module>EPD-1.2-EN15804</module>
         <module>EPD-1.2-Generic-15804_A1</module>
         <module>EPD-1.2-Generic-15804_A2</module>
         <module>EPD-1.2-OEKOBAUDAT</module>

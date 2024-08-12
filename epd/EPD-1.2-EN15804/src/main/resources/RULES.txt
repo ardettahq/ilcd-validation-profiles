@@ -1,0 +1,15 @@
+3.0.0
+
+- Indicators according to EN15804+A1, EN15804+A2 (EF 3.0) or EN15804+A2 (EF 3.1) must be present with correct units.
+
+
+1.0.2
+
+- GWP-total, GWP-b, POCP may be negative
+
+
+1.0.0
+
+- all indicators according to EN15804+A2 must be present
+- compliance to 15804+A2 compliance system must be declared
+- mandatory modules A1-A3, C and D must be declared

@@ -1,0 +1,30 @@
+3.0.0
+
+**This release replaces both EPD-1.2-EN15804_A1 and EPD-1.2-EN15804_A2.**
+
+- Automatically distinguish between A1, A2 (EF 3.0) and A2 (EF 3.1).
+
+
+2.0.0
+
+- Add distinction between EN15804+A2 (EF3.0) and EN15804+A2 (EF3.1).
+
+
+1.0.4
+
+- Adjust internal POM inheritance.
+
+
+1.0.2
+
+- allow negative values on GWP-total, GWP-b, POCP indicators
+
+
+1.0.1
+
+- do not falsely report incorrect unit UUIDs on invalid indicators
+
+
+1.0.0
+
+- initial version
