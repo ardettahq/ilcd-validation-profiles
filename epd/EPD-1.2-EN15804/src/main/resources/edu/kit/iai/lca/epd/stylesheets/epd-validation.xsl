@@ -73,7 +73,7 @@
     </xsl:variable>
 
     <xsl:variable name="A1LCIAIndicators"
-                  select="document('')//xsl:variable[@name='A1LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
+                  select="document('')//xsl:variable[@name='A1LCIAIndicatorsLiteral']/*" />
 
     <xsl:variable name="A2EF30LCIAIndicators"
                   select="document('')//xsl:variable[@name='A2EF30LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
@@ -106,7 +106,7 @@
             <xsl:call-template name="checkMandatoryModules">
                 <xsl:with-param name="originalDocument" select="/"/>
                 <xsl:with-param name="indicatorsList" select="$A1LCIAIndicators"/>
-                <xsl:with-param name="isA1" select="true()"/>
+                <xsl:with-param name="isA1" select="'true'"/>
             </xsl:call-template>
 
         </xsl:if>
@@ -163,7 +163,7 @@
     <xsl:template name="checkMandatoryModules">
         <xsl:param name="originalDocument" />
         <xsl:param name="indicatorsList" />
-        <xsl:param name="isA1" select="false()" />
+        <xsl:param name="isA1" select="'false'" />
 
         <xsl:for-each select="$indicatorsList">
             <xsl:variable name="currentIndicatorUUID" select="./@uuid"/>
@@ -215,12 +215,12 @@
                     <xsl:with-param name="message">Mandatory module A1-A3 (or A1, A2, A3) is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
-            <xsl:if test="$isA1='true' or $makeException='false' and ($countC1 + $countC2 + $countC3 + $countC4 = 0)">
+            <xsl:if test="$isA1!='true' and $makeException='false' and ($countC1 + $countC2 + $countC3 + $countC4 = 0)">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Mandatory module C is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
-            <xsl:if test="$isA1='true' or $makeException='false' and $countD=0">
+            <xsl:if test="$isA1!='true' and $makeException='false' and $countD=0">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Mandatory module D is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
                 </xsl:call-template>
