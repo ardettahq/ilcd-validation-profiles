@@ -1,3 +1,8 @@
+## 2.0.0
+
+- Support new EF 3.1 LCIA methods (with automatic differentiation between EF 3.0 and 3.1).
+
+
 ## 1.12.0
 
 - Update ÖKOBAUDAT categories.
