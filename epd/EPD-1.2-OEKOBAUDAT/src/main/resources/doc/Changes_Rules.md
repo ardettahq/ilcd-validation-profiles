@@ -1,6 +1,11 @@
+## 3.1.0
+
+- If for a product flow no material properties have been declared and the reference flow property is "number of items", emit a warning instead of an error.
+
+
 ## 3.0.2
 
-- Fix issue with reference ojects.
+- Fix issue with reference objects.
 
 
 ## 3.0.1

@@ -25,12 +25,18 @@
 
   		  <xsl:variable name="refFP" select="/flow:flowDataSet/flow:flowProperties/flow:flowProperty[@dataSetInternalID=/flow:flowDataSet/flow:flowInformation/flow:quantitativeReference/flow:referenceToReferenceFlowProperty]/flow:referenceToFlowPropertyDataSet/@refObjectId" />
         
-        <!-- any material properties declared? -->
+        <!-- any material properties declared? if reference flow property is "number of items", emit a warning, otherwise an error -->
         <xsl:choose>
-            <xsl:when test="$numberOfDeclaredProperties=0">
+            <xsl:when test="$numberOfDeclaredProperties=0 and $refFP!='01846770-4cfe-4a25-8ad9-919d8d378345'">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">No material properties are declared.</xsl:with-param>
-                </xsl:call-template>                              
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:when test="$numberOfDeclaredProperties=0 and $refFP='01846770-4cfe-4a25-8ad9-919d8d378345'">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">No material properties are declared.</xsl:with-param>
+                    <xsl:with-param name="type" select="'warning'"/>
+                </xsl:call-template>
             </xsl:when>
         </xsl:choose>
 
