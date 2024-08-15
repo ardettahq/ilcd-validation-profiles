@@ -20,56 +20,56 @@
 
     <xsl:variable name="A1LCIAIndicatorsLiteral">
         <LCIAIndicator name="AP" uuid="b4274add-93b7-4905-a5e4-2e878c4e4216" version="" unit="bc50c624-a9bc-45b1-a9b0-e6b10d00476f"/>
-        <LCIAIndicator name="GWP" uuid="77e416eb-a363-4258-a04e-171d843a6460" version="" unit="77e416eb-a363-4258-a04e-171d843a6460" negativeAllowed="true"></LCIAIndicator>
-        <LCIAIndicator name="EP" uuid="f58827d0-b407-4ec6-be75-8b69efb98a0f" version="" unit="f58827d0-b407-4ec6-be75-8b69efb98a0f"></LCIAIndicator>
-        <LCIAIndicator name="ODP" uuid="06dcd26f-025f-401a-a7c1-5e457eb54637" version="" unit="06dcd26f-025f-401a-a7c1-5e457eb54637"></LCIAIndicator>
-        <LCIAIndicator name="POCP" uuid="f58827d0-b407-4ec6-be75-8b69efb98a0f" version="" unit="f58827d0-b407-4ec6-be75-8b69efb98a0f" negativeAllowed="true"></LCIAIndicator>
-        <LCIAIndicator name="ADPE" uuid="f7c73bb9-ab1a-4249-9c6d-379a0de6f67e" version="" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"></LCIAIndicator>
-        <LCIAIndicator name="ADPF" uuid="804ebcdf-309d-4098-8ed8-fdaf2f389981" version="" unit="93a60a57-a3c8-11da-a746-0800200c9a66"></LCIAIndicator>
+        <LCIAIndicator name="GWP" uuid="77e416eb-a363-4258-a04e-171d843a6460" version="" unit="77e416eb-a363-4258-a04e-171d843a6460" negativeAllowed="true"/>
+        <LCIAIndicator name="EP" uuid="f58827d0-b407-4ec6-be75-8b69efb98a0f" version="" unit="f58827d0-b407-4ec6-be75-8b69efb98a0f"/>
+        <LCIAIndicator name="ODP" uuid="06dcd26f-025f-401a-a7c1-5e457eb54637" version="" unit="06dcd26f-025f-401a-a7c1-5e457eb54637"/>
+        <LCIAIndicator name="POCP" uuid="f58827d0-b407-4ec6-be75-8b69efb98a0f" version="" unit="f58827d0-b407-4ec6-be75-8b69efb98a0f" negativeAllowed="true"/>
+        <LCIAIndicator name="ADPE" uuid="f7c73bb9-ab1a-4249-9c6d-379a0de6f67e" version="" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"/>
+        <LCIAIndicator name="ADPF" uuid="804ebcdf-309d-4098-8ed8-fdaf2f389981" version="" unit="93a60a57-a3c8-11da-a746-0800200c9a66"/>
     </xsl:variable>
 
     <xsl:variable name="A2EF30LCIAIndicatorsLiteral">
         <LCIAIndicator name="AP" uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.03.009" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"/>
-        <LCIAIndicator name="GWP-total" uuid="6a37f984-a4b3-458a-a20a-64418c145fa2" version="04.00.016" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" negativeAllowed="true"></LCIAIndicator>
-        <LCIAIndicator name="GWP-biogenic" uuid="2356e1ab-0185-4db5-86e5-16de51c7485c" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" negativeAllowed="true"></LCIAIndicator>
-        <LCIAIndicator name="GWP-fossil" uuid="5f635281-343e-44fb-83df-1971b155e6b6" version="01.00.008" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"></LCIAIndicator>
-        <LCIAIndicator name="GWP-luluc" uuid="4331bbdb-978a-490d-8707-eeb047f01a55" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="ETP-fw" uuid="ee1082d1-b0f7-43ca-a1f0-21e2a4a74511" version="01.00.002" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="PM" uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"></LCIAIndicator>
-        <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"></LCIAIndicator>
-        <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"></LCIAIndicator>
-        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="01.00.003" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="HTP-nc" uuid="3af763a5-b7a1-48c9-9cee-1f223481fcef" version="01.00.002" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"></LCIAIndicator>
-        <LCIAIndicator name="POCP" uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.00.013" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6" negativeAllowed="true"></LCIAIndicator>
-        <LCIAIndicator name="ADP-f" uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"></LCIAIndicator>
-        <LCIAIndicator name="ADP-mm" uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"></LCIAIndicator>
-        <LCIAIndicator name="WDP" uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"></LCIAIndicator>
+        <LCIAIndicator name="GWP-total" uuid="6a37f984-a4b3-458a-a20a-64418c145fa2" version="04.00.016" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" negativeAllowed="true"/>
+        <LCIAIndicator name="GWP-biogenic" uuid="2356e1ab-0185-4db5-86e5-16de51c7485c" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" negativeAllowed="true"/>
+        <LCIAIndicator name="GWP-fossil" uuid="5f635281-343e-44fb-83df-1971b155e6b6" version="01.00.008" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
+        <LCIAIndicator name="GWP-luluc" uuid="4331bbdb-978a-490d-8707-eeb047f01a55" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true"/>
+        <LCIAIndicator name="ETP-fw" uuid="ee1082d1-b0f7-43ca-a1f0-21e2a4a74511" version="01.00.002" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true"/>
+        <LCIAIndicator name="PM" uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true"/>
+        <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"/>
+        <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"/>
+        <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"/>
+        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="01.00.003" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
+        <LCIAIndicator name="HTP-nc" uuid="3af763a5-b7a1-48c9-9cee-1f223481fcef" version="01.00.002" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
+        <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"/>
+        <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"/>
+        <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"/>
+        <LCIAIndicator name="POCP" uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.00.013" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6" negativeAllowed="true"/>
+        <LCIAIndicator name="ADP-f" uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"/>
+        <LCIAIndicator name="ADP-mm" uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"/>
+        <LCIAIndicator name="WDP" uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"/>
     </xsl:variable>
 
     <xsl:variable name="A2EF31LCIAIndicatorsLiteral">
         <LCIAIndicator name="AP" uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.04.000" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"/>
-        <LCIAIndicator name="GWP-total" uuid="a7ea142a-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"></LCIAIndicator>
-        <LCIAIndicator name="GWP-biogenic" uuid="a7ea186c-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"></LCIAIndicator>
-        <LCIAIndicator name="GWP-fossil" uuid="a7ea19c0-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"></LCIAIndicator>
-        <LCIAIndicator name="GWP-luluc" uuid="a7ea1ae2-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="ETP-fw" uuid="05316e7a-b254-4bea-9cf0-6bf33eb5c630" version="01.00.000" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="PM" uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"></LCIAIndicator>
-        <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"></LCIAIndicator>
-        <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"></LCIAIndicator>
-        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="HTP-nc" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"></LCIAIndicator>
-        <LCIAIndicator name="POCP" uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.01.000" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6"></LCIAIndicator>
-        <LCIAIndicator name="ADP-f" uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"></LCIAIndicator>
-        <LCIAIndicator name="ADP-mm" uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"></LCIAIndicator>
-        <LCIAIndicator name="WDP" uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"></LCIAIndicator>
+        <LCIAIndicator name="GWP-total" uuid="a7ea142a-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
+        <LCIAIndicator name="GWP-biogenic" uuid="a7ea186c-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
+        <LCIAIndicator name="GWP-fossil" uuid="a7ea19c0-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
+        <LCIAIndicator name="GWP-luluc" uuid="a7ea1ae2-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true"/>
+        <LCIAIndicator name="ETP-fw" uuid="05316e7a-b254-4bea-9cf0-6bf33eb5c630" version="01.00.000" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true"/>
+        <LCIAIndicator name="PM" uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true"/>
+        <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"/>
+        <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"/>
+        <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"/>
+        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
+        <LCIAIndicator name="HTP-nc" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
+        <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"/>
+        <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"/>
+        <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"/>
+        <LCIAIndicator name="POCP" uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.01.000" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6"/>
+        <LCIAIndicator name="ADP-f" uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"/>
+        <LCIAIndicator name="ADP-mm" uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"/>
+        <LCIAIndicator name="WDP" uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"/>
     </xsl:variable>
 
     <xsl:variable name="A1LCIAIndicators"
@@ -108,7 +108,6 @@
                 <xsl:with-param name="indicatorsList" select="$A1LCIAIndicators"/>
                 <xsl:with-param name="isA1" select="'true'"/>
             </xsl:call-template>
-
         </xsl:if>
 
         <!-- EN 15804+A2 (EF 3.0) -->
@@ -339,27 +338,27 @@
       <xsl:call-template name="checkLCIIndicator">
          <xsl:with-param name="uuid" select="'a2b32f97-3fc7-4af2-b209-525bc6426f33'"/>
          <xsl:with-param name="name" select="'CRU'"/>
-         <xsl:with-param name="negativeAllowed" select="true()"/>
+         <xsl:with-param name="negativeAllowed" select="'true'"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIIndicator">
          <xsl:with-param name="uuid" select="'d7fe48a5-4103-49c8-9aae-b0b5dfdbd6ae'"/>
          <xsl:with-param name="name" select="'MFR'"/>
-         <xsl:with-param name="negativeAllowed" select="true()"/>
+         <xsl:with-param name="negativeAllowed" select="'true'"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIIndicator">
          <xsl:with-param name="uuid" select="'59a9181c-3aaf-46ee-8b13-2b3723b6e447'"/>
          <xsl:with-param name="name" select="'MER'"/>
-         <xsl:with-param name="negativeAllowed" select="true()"/>
+         <xsl:with-param name="negativeAllowed" select="'true'"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIIndicator">
          <xsl:with-param name="uuid" select="'4da0c987-2b76-40d6-9e9e-82a017aaaf29'"/>
          <xsl:with-param name="name" select="'EEE'"/>
-         <xsl:with-param name="negativeAllowed" select="true()"/>
+         <xsl:with-param name="negativeAllowed" select="'true'"/>
       </xsl:call-template>
       <xsl:call-template name="checkLCIIndicator">
          <xsl:with-param name="uuid" select="'98daf38a-7a79-46d3-9a37-2b7bd0955810'"/>
          <xsl:with-param name="name" select="'EET'"/>
-         <xsl:with-param name="negativeAllowed" select="true()"/>
+         <xsl:with-param name="negativeAllowed" select="'true'"/>
       </xsl:call-template>
    </xsl:template>
 
