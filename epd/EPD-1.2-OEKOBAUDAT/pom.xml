@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <artifactId>EPD-1.2-OEKOBAUDAT</artifactId>
-    <version>3.1.1</version>
+    <version>3.1.2-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <parent>
@@ -72,6 +72,6 @@
         <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
         <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
         <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
-        <tag>EPD-1.2-OEKOBAUDAT-3.1.1</tag>
+        <tag>EPD-1.2-OEKOBAUDAT-1.7.1</tag>
     </scm>
 </project>
