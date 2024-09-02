@@ -101,12 +101,14 @@
             <xsl:call-template name="checkMandatoryLCIAIndicators">
                 <xsl:with-param name="originalDocument" select="/"/>
                 <xsl:with-param name="indicatorsList" select="$A1LCIAIndicators"/>
+                <xsl:with-param name="checkingFor" select="'EN15804+A1'"/>
             </xsl:call-template>
 
             <xsl:call-template name="checkMandatoryModules">
                 <xsl:with-param name="originalDocument" select="/"/>
                 <xsl:with-param name="indicatorsList" select="$A1LCIAIndicators"/>
                 <xsl:with-param name="isA1" select="'true'"/>
+                <xsl:with-param name="checkingFor" select="'EN15804+A1'"/>
             </xsl:call-template>
         </xsl:if>
 
@@ -115,16 +117,19 @@
             <xsl:call-template name="checkMandatoryLCIAIndicators">
                 <xsl:with-param name="originalDocument" select="/"/>
                 <xsl:with-param name="indicatorsList" select="$A2EF30LCIAIndicators"/>
+                <xsl:with-param name="checkingFor" select="'EN15804+A2 EF3.0'"/>
             </xsl:call-template>
 
             <xsl:call-template name="checkMandatoryModules">
                 <xsl:with-param name="originalDocument" select="/"/>
                 <xsl:with-param name="indicatorsList" select="$A2EF30LCIAIndicators"/>
+                <xsl:with-param name="checkingFor" select="'EN15804+A2 EF3.0'"/>
             </xsl:call-template>
 
             <xsl:call-template name="checkLCIAIndicatorUnits">
                 <xsl:with-param name="originalDocument" select="/"/>
                 <xsl:with-param name="indicatorsList" select="$A2EF30LCIAIndicatorsInclOptional"/>
+                <xsl:with-param name="checkingFor" select="'EN15804+A2 EF3.0'"/>
             </xsl:call-template>
         </xsl:if>
 
@@ -133,16 +138,19 @@
             <xsl:call-template name="checkMandatoryLCIAIndicators">
                 <xsl:with-param name="originalDocument" select="/"/>
                 <xsl:with-param name="indicatorsList" select="$A2EF31LCIAIndicators"/>
+                <xsl:with-param name="checkingFor" select="'EN15804+A2 EF3.1'"/>
             </xsl:call-template>
 
             <xsl:call-template name="checkMandatoryModules">
                 <xsl:with-param name="originalDocument" select="/"/>
                 <xsl:with-param name="indicatorsList" select="$A2EF31LCIAIndicators"/>
+                <xsl:with-param name="checkingFor" select="'EN15804+A2 EF3.1'"/>
             </xsl:call-template>
 
             <xsl:call-template name="checkLCIAIndicatorUnits">
                 <xsl:with-param name="originalDocument" select="/"/>
                 <xsl:with-param name="indicatorsList" select="$A2EF31LCIAIndicatorsInclOptional"/>
+                <xsl:with-param name="checkingFor" select="'EN15804+A2 EF3.1'"/>
             </xsl:call-template>
         </xsl:if>
 
@@ -163,6 +171,7 @@
         <xsl:param name="originalDocument" />
         <xsl:param name="indicatorsList" />
         <xsl:param name="isA1" select="'false'" />
+        <xsl:param name="checkingFor"/>
 
         <xsl:for-each select="$indicatorsList">
             <xsl:variable name="currentIndicatorUUID" select="./@uuid"/>
@@ -211,17 +220,17 @@
 
             <xsl:if test="$makeException='false' and $countA1toA3=0 and ($countA1 + $countA2 + $countA3 != 3)">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">Mandatory module A1-A3 (or A1, A2, A3) is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
+                    <xsl:with-param name="message">Mandatory module A1-A3 (or A1, A2, A3) is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
             <xsl:if test="$isA1!='true' and $makeException='false' and ($countC1 + $countC2 + $countC3 + $countC4 = 0)">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">Mandatory module C is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
+                    <xsl:with-param name="message">Mandatory module C is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
             <xsl:if test="$isA1!='true' and $makeException='false' and $countD=0">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">Mandatory module D is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
+                    <xsl:with-param name="message">Mandatory module D is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
         </xsl:for-each>
@@ -233,6 +242,7 @@
     <xsl:template name="checkLCIAIndicatorUnits">
         <xsl:param name="originalDocument" />
         <xsl:param name="indicatorsList" /> <!-- including optional ones -->
+        <xsl:param name="checkingFor" />
 
         <xsl:for-each select="$originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult">
             <xsl:variable name="currentIndicatorUUID" select="process:referenceToLCIAMethodDataSet/@refObjectId"/>
@@ -244,7 +254,7 @@
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Found unit group UUID <xsl:value-of select="$currentIndicatorUnit"/> on indicator <xsl:value-of
                             select="$expectedIndicatorName"/> <xsl:text> </xsl:text> <xsl:value-of
-                            select="$currentIndicatorUUID"/> but expected <xsl:value-of select="$expectedIndicatorUnit"/>.</xsl:with-param>
+                            select="$currentIndicatorUUID"/> but expected <xsl:value-of select="$expectedIndicatorUnit"/> (<xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
         </xsl:for-each>
@@ -254,6 +264,7 @@
     <xsl:template name="checkMandatoryLCIAIndicators">
         <xsl:param name="originalDocument" />
         <xsl:param name="indicatorsList" />
+        <xsl:param name="checkingFor" />
 
         <xsl:for-each select="$indicatorsList">
             <xsl:variable name="currentIndicatorUUID" select="./@uuid"/>
@@ -264,7 +275,7 @@
 
             <xsl:if test="$count=0">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">Mandatory LCIA indicator <xsl:value-of select="./@name"/> is not declared.</xsl:with-param>
+                    <xsl:with-param name="message">Mandatory LCIA indicator <xsl:value-of select="./@name"/> is not declared (<xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
 
@@ -272,7 +283,7 @@
                 <xsl:if test="$currentIndicatorNegativeAllowed!='true' and starts-with(., '-')">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="type" select="'warning'"/>
-                        <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCIA indicator <xsl:value-of select="$currentIndicatorName"/> (<xsl:value-of select="$currentIndicatorUUID"/>).</xsl:with-param>
+                        <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCIA indicator <xsl:value-of select="$currentIndicatorName"/> (<xsl:value-of select="$currentIndicatorUUID"/>, <xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                     </xsl:call-template>
                 </xsl:if>
             </xsl:for-each>
