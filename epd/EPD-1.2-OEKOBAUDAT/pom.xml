@@ -63,7 +63,7 @@
 		<dependency>
 			<groupId>com.okworx.ilcd.validation.profiles</groupId>
 			<artifactId>EPD-1.2-EN15804</artifactId>
-			<version>3.0.3</version>
+			<version>3.0.4</version>
 			<scope>provided</scope>
 		</dependency>
 	</dependencies>

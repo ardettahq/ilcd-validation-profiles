@@ -1,3 +1,8 @@
+## 3.1.1
+
+- Add expected indicator UUID to validation messages about missing indicators.
+
+
 ## 3.1.0
 
 - Add output of specific EN15804 version to validation messages about missing modules/indicators.
