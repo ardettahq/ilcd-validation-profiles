@@ -267,23 +267,23 @@
         <xsl:param name="checkingFor" />
 
         <xsl:for-each select="$indicatorsList">
-            <xsl:variable name="currentIndicatorUUID" select="./@uuid"/>
-            <xsl:variable name="currentIndicatorVersion" select="./@version"/>
-            <xsl:variable name="currentIndicatorName" select="./@name"/>
-            <xsl:variable name="currentIndicatorNegativeAllowed" select="./@negativeAllowed"/>
-            <xsl:variable name="count" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[string-length(text())!=0])"/>
+            <xsl:variable name="expectedIndicatorUUID" select="./@uuid"/>
+            <xsl:variable name="expectedIndicatorVersion" select="./@version"/>
+            <xsl:variable name="expectedIndicatorName" select="./@name"/>
+            <xsl:variable name="expectedIndicatorNegativeAllowed" select="./@negativeAllowed"/>
+            <xsl:variable name="count" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$expectedIndicatorUUID]/common:other/epd:amount[string-length(text())!=0])"/>
 
             <xsl:if test="$count=0">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">Mandatory LCIA indicator <xsl:value-of select="./@name"/> is not declared (<xsl:value-of select="$checkingFor"/>).</xsl:with-param>
+                    <xsl:with-param name="message">Mandatory LCIA indicator <xsl:value-of select="$expectedIndicatorName"/> is not declared (<xsl:value-of select="$expectedIndicatorUUID"/>, <xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
 
-            <xsl:for-each select="process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId = $currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1' or @epd:module='A2' or @epd:module='A3' or @epd:module='A1-A3']">
-                <xsl:if test="$currentIndicatorNegativeAllowed!='true' and starts-with(., '-')">
+            <xsl:for-each select="process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId = $expectedIndicatorUUID]/common:other/epd:amount[@epd:module='A1' or @epd:module='A2' or @epd:module='A3' or @epd:module='A1-A3']">
+                <xsl:if test="$expectedIndicatorNegativeAllowed!='true' and starts-with(., '-')">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="type" select="'warning'"/>
-                        <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCIA indicator <xsl:value-of select="$currentIndicatorName"/> (<xsl:value-of select="$currentIndicatorUUID"/>, <xsl:value-of select="$checkingFor"/>).</xsl:with-param>
+                        <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCIA indicator <xsl:value-of select="$expectedIndicatorName"/> (<xsl:value-of select="$expectedIndicatorUUID"/>, <xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                     </xsl:call-template>
                 </xsl:if>
             </xsl:for-each>
