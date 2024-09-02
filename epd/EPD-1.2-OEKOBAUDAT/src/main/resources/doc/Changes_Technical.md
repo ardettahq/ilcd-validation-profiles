@@ -1,3 +1,8 @@
+## 3.1.0
+
+- Add output of specific EN15804 version to validation messages about missing modules/indicators.
+
+
 ## 1.11.1
 
 - Adjust internal POM inheritance.

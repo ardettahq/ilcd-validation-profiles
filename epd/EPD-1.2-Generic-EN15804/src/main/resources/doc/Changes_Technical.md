@@ -1,3 +1,8 @@
+## 2.0.4
+
+- Add output of specific EN15804 version to validation messages about missing modules/indicators.
+
+
 ## 2.0.3
 
 - Add changelogs.
