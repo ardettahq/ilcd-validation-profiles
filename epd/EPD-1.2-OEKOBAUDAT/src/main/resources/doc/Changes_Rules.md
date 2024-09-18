@@ -1,3 +1,8 @@
+## 3.3.0
+
+- Require material property "weight per piece" for flow property "Number of items".
+
+
 ## 3.2.0
 
 - Rename OEKOBAUDAT category 2.25.01 to "Tragende Wärmedämmelemente".

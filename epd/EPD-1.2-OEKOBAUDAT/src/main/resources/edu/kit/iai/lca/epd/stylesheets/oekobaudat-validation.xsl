@@ -75,16 +75,26 @@
                     </xsl:call-template>                                                  
                 </xsl:if>
 			</xsl:when>
-			<!-- Mass -->
-			<xsl:when test="$refFP='93a60a56-a3c8-11da-a746-0800200b9a66'">
-				<!-- require gross density -->
+            <!-- Mass -->
+            <xsl:when test="$refFP='93a60a56-a3c8-11da-a746-0800200b9a66'">
+                <!-- require gross density -->
                 <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="type" select="'warning'"/>
                         <xsl:with-param name="message">Reference flow property is 'Mass', but required material property 'gross density' is not declared.</xsl:with-param>
-                    </xsl:call-template>                                                  
+                    </xsl:call-template>
                 </xsl:if>
-			</xsl:when>
+            </xsl:when>
+            <!-- Number of items -->
+            <xsl:when test="$refFP='01846770-4cfe-4a25-8ad9-919d8d378345'">
+                <!-- require weight per piece -->
+                <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='weight per piece'])=0">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="type" select="'warning'"/>
+                        <xsl:with-param name="message">Reference flow property is 'Number of items', but required material property 'weight per piece' is not declared.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:if>
+            </xsl:when>
 			<!-- other -->
 			<xsl:otherwise>
 				<!-- require gross density -->
