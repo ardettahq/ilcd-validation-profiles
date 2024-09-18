@@ -159,7 +159,7 @@
                 <ns2:category id="2.24.02" name="Hydrophobe Platten"/>
             </ns2:category>
             <ns2:category id="2.25" name="Dämmelemente">
-                <ns2:category id="2.25.01" name="Isokörbe"/>
+                <ns2:category id="2.25.01" name="Tragende Wärmedämmelemente"/>
             </ns2:category>
             <ns2:category id="2.26" name="Ortschaum">
                 <ns2:category id="2.26.01" name="Mineralisch"/>
@@ -699,7 +699,7 @@
                 <ns2:category id="2.24.02" name="Hydrophobe Platten"/>
             </ns2:category>
             <ns2:category id="2.25" name="Dämmelemente">
-                <ns2:category id="2.25.01" name="Isokörbe"/>
+                <ns2:category id="2.25.01" name="Tragende Wärmedämmelemente"/>
             </ns2:category>
             <ns2:category id="2.26" name="Ortschaum">
                 <ns2:category id="2.26.01" name="Mineralisch"/>
