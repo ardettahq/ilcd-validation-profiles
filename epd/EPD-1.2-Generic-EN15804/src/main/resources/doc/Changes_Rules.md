@@ -1,3 +1,8 @@
+## 2.1.0
+
+- Add support for material property "weight per piece" (kg).
+
+
 ## 2.0.2
  
 - Fix issue with reference ojects.
