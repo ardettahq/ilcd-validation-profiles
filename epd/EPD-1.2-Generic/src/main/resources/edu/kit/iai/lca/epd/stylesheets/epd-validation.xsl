@@ -86,6 +86,7 @@
                     <xsl:when test="$name='layer thickness'">m</xsl:when>
                     <xsl:when test="$name='productiveness'">m^2</xsl:when>
                     <xsl:when test="$name='linear density'">kg/m</xsl:when>
+                    <xsl:when test="$name='weight per piece'">kg</xsl:when>
                     <xsl:when test="$name='conversion factor to 1 kg'">-</xsl:when>
                     <xsl:otherwise>#unsupported#</xsl:otherwise>
                 </xsl:choose>
@@ -156,6 +157,14 @@
                                       count(matml:Units/matml:Unit)=2 and
                                       matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')] and
                                       matml:Units/matml:Unit[matml:Name/text()='m' and @power='-1']">
+                            <xsl:value-of select="string(true())"/>
+                        </xsl:if>
+                    </xsl:when>
+                    <xsl:when test="$name='weight per piece'">
+                        <!-- kg -->
+                        <xsl:if test="matml:Units/@name=$expectedUnitSimple and
+                                      count(matml:Units/matml:Unit)=1 and
+                                      matml:Units/matml:Unit[matml:Name/text()='kg' and (not(@power) or @power='1')]">
                             <xsl:value-of select="string(true())"/>
                         </xsl:if>
                     </xsl:when>
