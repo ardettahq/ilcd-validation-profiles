@@ -1,6 +1,7 @@
 ## 3.3.0
 
 - Require material property "weight per piece" for flow property "Number of items".
+- Remove redundant OEKOBAUDAT category 10.1.08 "Tragende wärmedämmende Elemente"
 
 
 ## 3.2.0
