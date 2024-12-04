@@ -7,7 +7,7 @@
                 xmlns:common="http://lca.jrc.it/ILCD/Common"
                 xmlns:ext="http://eplca.jrc.ec.europa.eu/ILCD/Extensions/2017">
 
-    <xsl:import href="common-1.1.xsl"/>
+    <xsl:import href="common-1.6.xsl"/>
     
     <xsl:param name="regionalizationLocations">
         <xsl:copy-of select="document('EF_Regionalization_Locations_Reference.xml')"/>

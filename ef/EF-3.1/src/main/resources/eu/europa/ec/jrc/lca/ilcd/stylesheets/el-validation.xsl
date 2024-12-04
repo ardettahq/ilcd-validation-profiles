@@ -6,7 +6,7 @@
     xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
     xmlns:common="http://lca.jrc.it/ILCD/Common">
 
-    <xsl:import href="common-1.1.xsl"/>
+    <xsl:import href="common-1.6.xsl"/>
     
      <xsl:template name="checkFieldsProcessEL">
         
@@ -68,7 +68,7 @@
 		<xsl:if test="not(process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = '2f8a3ebd-befc-4ea9-a6de-34bb6d426d2f'])">
 	        <xsl:call-template name="checkPresence">
 	            <xsl:with-param name="element" select="process:modellingAndValidation/process:validation/process:review[@type='Accredited third party review' or @type='Independent external review' or @type='Independent review panel']/common:referenceToCompleteReviewReport"/>
-	            <xsl:with-param name="elementDesc" select="'Review report'"/>
+	            <xsl:with-param name="elementDesc" select="'Rxeview report'"/>
 	            <xsl:with-param name="suppressDefaultPrefix" select="'true'"/>
 	        </xsl:call-template>
 	    </xsl:if>

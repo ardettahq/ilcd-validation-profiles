@@ -6,15 +6,15 @@
     xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
     xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:lcm="http://eplca.jrc.ec.europa.eu/ILCD/LifeCycleModel/2017">
 
-    <xsl:include href="validate-common-1.1.xsl"/>
+    <xsl:include href="validate-common-1.6.xsl"/>
     
-    <xsl:include href="validate-references-1.1.xsl"/>
+    <xsl:include href="validate-references-1.6.xsl"/>
     
     <xsl:include href="el-validation.xsl"/>
     
     <xsl:include href="ef-validation.xsl"/>
 
-    <xsl:include href="validate-ef-common-1.4.xsl"/>
+    <xsl:include href="validate-ef-common-1.5.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 

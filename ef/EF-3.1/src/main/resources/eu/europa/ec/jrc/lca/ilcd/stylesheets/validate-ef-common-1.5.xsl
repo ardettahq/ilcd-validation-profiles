@@ -6,6 +6,9 @@
 
     <!-- Changelog
 
+    1.5
+        - bump common to 1.6
+
     1.4
         - add UUIDs for required documents acc. to EF 3.1
         - drop outdated UUIDs for EF 3.0
@@ -21,7 +24,7 @@
 
     -->
 
-    <xsl:import href="common-1.1.xsl"/>
+    <xsl:import href="common-1.6.xsl"/>
 
     <xsl:output method="text" omit-xml-declaration="yes" indent="no"/>
 
