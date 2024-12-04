@@ -7,7 +7,8 @@
     <!-- Changelog
 
     1.4
-        - bump common to 1.6
+        - add UUIDs for required documents acc. to EF 3.1
+        - drop outdated UUIDs for EF 3.0
 
     1.3
         - add EF 3.1
@@ -20,24 +21,29 @@
 
     -->
 
-    <xsl:import href="common-1.6.xsl"/>
+    <xsl:import href="common-1.1.xsl"/>
 
     <xsl:output method="text" omit-xml-declaration="yes" indent="no"/>
 
     <xsl:variable name="debug_local" select="false()"/>
 
-    <xsl:variable name="PEFCR_guidance_6_3_UUID" select="'e2ecfeb8-078c-4cee-9885-7135d35e4f10'"/>
-    <xsl:variable name="PEFCR_guidance_6_3_Name" select="'PEFCR guidance 6.3'"/>
-    <xsl:variable name="PEFCR_guidance_6_3_Name_and_UUID" select="concat('&quot;', $PEFCR_guidance_6_3_Name, '&quot; (', $PEFCR_guidance_6_3_UUID, ')')"/>
-    <xsl:variable name="OEFCR_guidance_6_3_UUID" select="'bb3e3630-543f-4210-97b0-2a239e40c0c0'"/>
-    <xsl:variable name="OEFCR_guidance_6_3_Name" select="'OEFSR guidance 6.3'"/>
-    <xsl:variable name="OEFCR_guidance_6_3_Name_and_UUID" select="concat('&quot;', $OEFCR_guidance_6_3_Name, '&quot; (', $OEFCR_guidance_6_3_UUID, ')')"/>
-    <xsl:variable name="PEF_suggestions_2019_UUID" select="'afc1ce43-e800-494b-aad4-46b9e8ea74da'"/>
-    <xsl:variable name="PEF_suggestions_2019_Name" select="'Suggestions for updating the PEF method 2019'"/>
-    <xsl:variable name="PEF_suggestions_2019_Name_and_UUID" select="concat('&quot;', $PEF_suggestions_2019_Name, '&quot; (', $PEF_suggestions_2019_UUID, ')')"/>
-    <xsl:variable name="OEF_suggestions_2019_UUID" select="'37d1d84f-0d67-4386-b1d1-a096eecb3274'"/>
-    <xsl:variable name="OEF_suggestions_2019_Name" select="'Suggestions for updating the OEF method 2019'"/>
-    <xsl:variable name="OEF_suggestions_2019_Name_and_UUID" select="concat('&quot;', $OEF_suggestions_2019_Name, '&quot; (', $OEF_suggestions_2019_UUID, ')')"/>
+
+    <xsl:variable name="Req_PEFCRs_PEF_UUID" select="'909ae358-42e0-4365-8767-22b92c3229f4'"/>
+    <xsl:variable name="Req_PEFCRs_PEF_Name" select="'COM Recommendation (EU) 2021/2279 Annex II Part A. Requirements to develop PEFCRs and perform PEF studies in compliance with an existing PEFCR'"/>
+    <xsl:variable name="Req_PEFCRs_PEF_Name_and_UUID" select="concat('&quot;', $Req_PEFCRs_PEF_Name, '&quot; (', $Req_PEFCRs_PEF_UUID, ')')"/>
+
+    <xsl:variable name="Req_OEFSRs_OEF_UUID" select="'cec792b1-58ce-4310-bc09-6612256633b8'"/>
+    <xsl:variable name="Req_OEFSRs_OEF_Name" select="'COM Recommendation (EU) 2021/2279 Annex IV Part A. Requirements to develop OEFSRs and perform OEF studies in compliance with an existing OEFSR'"/>
+    <xsl:variable name="Req_OEFSRs_OEF_Name_and_UUID" select="concat('&quot;', $Req_OEFSRs_OEF_Name, '&quot; (', $Req_OEFSRs_OEF_UUID, ')')"/>
+
+    <xsl:variable name="PEF_Method_UUID" select="'779fb9ea-de54-4707-b7fc-6154661552b5'"/>
+    <xsl:variable name="PEF_Method_Name" select="'COM Recommendation (EU) 2021/2279 Annex I. PEF Method'"/>
+    <xsl:variable name="PEF_Method_Name_and_UUID" select="concat('&quot;', $PEF_Method_Name, '&quot; (', $PEF_Method_UUID, ')')"/>
+
+    <xsl:variable name="OEF_Method_UUID" select="'cbeab91f-74a4-4b5a-84dc-69915a22dc71'"/>
+    <xsl:variable name="OEF_Method_Name" select="'COM Recommendation (EU) 2021/2279 Annex III. OEF Method'"/>
+    <xsl:variable name="OEF_Method_Name_and_UUID" select="concat('&quot;', $OEF_Method_Name, '&quot; (', $OEF_Method_UUID, ')')"/>
+
     <xsl:variable name="EF_supporting_dataset_UUID" select="'2f8a3ebd-befc-4ea9-a6de-34bb6d426d2f'"/>
     <xsl:variable name="EF_supporting_dataset_Name" select="'Environmental Footprint non-primary supporting data sets'"/>
     <xsl:variable name="EF_supporting_dataset_Name_and_UUID" select="concat('&quot;', $EF_supporting_dataset_Name, '&quot; (', $EF_supporting_dataset_UUID, ')')"/>
@@ -211,35 +217,35 @@
             </xsl:call-template>
         </xsl:if>
 
-        <xsl:variable name="has_PEFCR_Guidance">
+        <xsl:variable name="has_PEFCR_Requirements">
             <xsl:call-template name="hasComplianceDeclaration">
                 <xsl:with-param name="complianceSection" select="$complianceSection"/>
-                <xsl:with-param name="complianceSystemUUID" select="$PEFCR_guidance_6_3_UUID"/>
+                <xsl:with-param name="complianceSystemUUID" select="$Req_PEFCRs_PEF_UUID"/>
             </xsl:call-template>
         </xsl:variable>
 
-        <xsl:variable name="has_OEFCR_Guidance">
+        <xsl:variable name="has_OEFCR_Requirements">
             <xsl:call-template name="hasComplianceDeclaration">
                 <xsl:with-param name="complianceSection" select="$complianceSection"/>
-                <xsl:with-param name="complianceSystemUUID" select="$OEFCR_guidance_6_3_UUID"/>
+                <xsl:with-param name="complianceSystemUUID" select="$Req_OEFSRs_OEF_UUID"/>
             </xsl:call-template>
         </xsl:variable>
 
-        <xsl:variable name="has_SuggestionsPEF">
+        <xsl:variable name="has_PEF_Method">
             <xsl:call-template name="hasComplianceDeclaration">
                 <xsl:with-param name="complianceSection" select="$complianceSection"/>
-                <xsl:with-param name="complianceSystemUUID" select="$PEF_suggestions_2019_UUID"/>
+                <xsl:with-param name="complianceSystemUUID" select="$PEF_Method_UUID"/>
             </xsl:call-template>
         </xsl:variable>
 
-        <xsl:variable name="has_SuggestionsOEF">
+        <xsl:variable name="has_OEF_Method">
             <xsl:call-template name="hasComplianceDeclaration">
                 <xsl:with-param name="complianceSection" select="$complianceSection"/>
-                <xsl:with-param name="complianceSystemUUID" select="$OEF_suggestions_2019_UUID"/>
+                <xsl:with-param name="complianceSystemUUID" select="$OEF_Method_UUID"/>
             </xsl:call-template>
         </xsl:variable>
 
-        <xsl:variable name="poss" select="concat($has_PEFCR_Guidance, $has_OEFCR_Guidance, $has_SuggestionsPEF, $has_SuggestionsOEF)"/>
+        <xsl:variable name="poss" select="concat($has_PEFCR_Requirements, $has_OEFCR_Requirements, $has_PEF_Method, $has_OEF_Method)"/>
         <xsl:variable name="poss_true_count">
             <xsl:call-template name="substring-count">
                 <xsl:with-param name="string" select="$poss"/>
@@ -248,10 +254,10 @@
         </xsl:variable>
 
         <xsl:if test="$debug_local">
-            <xsl:message><xsl:value-of select="$has_PEFCR_Guidance"/> # <xsl:value-of select="string(contains($poss, 'true'))"/>  </xsl:message>
-            <xsl:message><xsl:value-of select="$has_OEFCR_Guidance"/> # <xsl:value-of select="string(contains($poss, 'true'))"/>  </xsl:message>
-            <xsl:message><xsl:value-of select="$has_SuggestionsPEF"/> # <xsl:value-of select="string(contains($poss, 'true'))"/>  </xsl:message>
-            <xsl:message><xsl:value-of select="$has_SuggestionsOEF"/> # <xsl:value-of select="string(contains($poss, 'true'))"/>  </xsl:message>
+            <xsl:message><xsl:value-of select="$has_PEFCR_Requirements"/> # <xsl:value-of select="string(contains($poss, 'true'))"/>  </xsl:message>
+            <xsl:message><xsl:value-of select="$has_OEFCR_Requirements"/> # <xsl:value-of select="string(contains($poss, 'true'))"/>  </xsl:message>
+            <xsl:message><xsl:value-of select="$has_PEF_Method"/> # <xsl:value-of select="string(contains($poss, 'true'))"/>  </xsl:message>
+            <xsl:message><xsl:value-of select="$has_OEF_Method"/> # <xsl:value-of select="string(contains($poss, 'true'))"/>  </xsl:message>
 
             <xsl:call-template name="validationEvent">
                 <xsl:with-param name="message">DEBUG <xsl:value-of select="$poss"/> # <xsl:value-of select="$poss_true_count"/></xsl:with-param>
@@ -263,7 +269,7 @@
             <xsl:when test="$poss_true_count=0">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Declaration of one of the compliance systems <xsl:value-of
-                            select="concat($PEFCR_guidance_6_3_Name_and_UUID, ', ', $OEFCR_guidance_6_3_Name_and_UUID, ', ', $PEF_suggestions_2019_Name_and_UUID, ', ', $OEF_suggestions_2019_Name_and_UUID)"/> is required
+                            select="concat($Req_PEFCRs_PEF_Name_and_UUID, ', ', $Req_OEFSRs_OEF_Name_and_UUID, ', ', $PEF_Method_Name_and_UUID, ', ', $OEF_Method_Name_and_UUID)"/> is required
                         but was not found.
                     </xsl:with-param>
                 </xsl:call-template>
@@ -272,7 +278,7 @@
             <xsl:when test="$poss_true_count &gt; 1">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Exactly one of the compliance systems <xsl:value-of
-                            select="concat($PEFCR_guidance_6_3_Name_and_UUID, ', ', $OEFCR_guidance_6_3_Name_and_UUID, ', ', $PEF_suggestions_2019_Name_and_UUID, ', ', $OEF_suggestions_2019_Name_and_UUID)"/> may be declared
+                            select="concat($Req_PEFCRs_PEF_Name_and_UUID, ', ', $Req_OEFSRs_OEF_Name_and_UUID, ', ', $PEF_Method_Name_and_UUID, ', ', $OEF_Method_Name_and_UUID)"/> may be declared
                         but multiple were found.
                     </xsl:with-param>
                 </xsl:call-template>
