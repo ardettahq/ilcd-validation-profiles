@@ -24,6 +24,8 @@
 
     <xsl:param name="noEmptyClassification" select="false()"/>
 
+    <xsl:variable name="checkCategoryIds" select="false()"/>
+
     <xsl:param name="locationsFile" select="'EFLocations_Reference'"/>
 
     <xsl:param name="validLocations">

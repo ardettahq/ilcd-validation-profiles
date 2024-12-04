@@ -8,6 +8,7 @@
 
     1.6
         - refactor checkPresence template to emit only one error when missing declaration and nonEmpty is true
+        - add variable checkCategoryIds to control checking of category IDs
 
     1.5
         - add parameter nonEmptyStrict for checkPresence template to detect values like "-"
@@ -58,6 +59,7 @@
     <xsl:variable name="defaultLCIAMethodologiesFile" select="'ILCDLCIAMethodologies.xml'"/>
     <xsl:variable name="referenceLCIAMethodologiesFile" select="'ILCDLCIAMethodologies_Reference.xml'"/>
 
+    <xsl:variable name="checkCategoryIds" select="true()"/>
 
     <!-- Checks if an element matching the expression in $dependsOn is present, and outputs an appropriate message otherwise.  -->
     <xsl:template name="checkDependency">
@@ -261,7 +263,7 @@
                 </xsl:choose>
 
                 <!-- check whether declared category ID is correct -->
-                <xsl:if test="$catId!='' and string($categoryFromId)!=string($category_list)">
+                <xsl:if test="$checkCategoryIds='true' and $catId!='' and string($categoryFromId)!=string($category_list)">
                     <xsl:message>
                         <xsl:if test="$messagePrefix">
                             <xsl:value-of select="$messagePrefix"/>
