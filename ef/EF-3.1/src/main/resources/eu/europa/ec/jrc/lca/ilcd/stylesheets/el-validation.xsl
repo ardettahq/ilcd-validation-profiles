@@ -68,7 +68,7 @@
 		<xsl:if test="not(process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = '2f8a3ebd-befc-4ea9-a6de-34bb6d426d2f'])">
 	        <xsl:call-template name="checkPresence">
 	            <xsl:with-param name="element" select="process:modellingAndValidation/process:validation/process:review[@type='Accredited third party review' or @type='Independent external review' or @type='Independent review panel']/common:referenceToCompleteReviewReport"/>
-	            <xsl:with-param name="elementDesc" select="'Rxeview report'"/>
+	            <xsl:with-param name="elementDesc" select="'Review report in one of (Accredited third party review, Independent external review or Independent review panel)'"/>
 	            <xsl:with-param name="suppressDefaultPrefix" select="'true'"/>
 	        </xsl:call-template>
 	    </xsl:if>
