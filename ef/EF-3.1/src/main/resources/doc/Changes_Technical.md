@@ -1,3 +1,8 @@
+## 3.2.5
+
+- Make missing review message more precise by including types of required review.
+
+
 ## 3.2.4
 
 - Technical adjustments on build process and dependencies.
