@@ -1,3 +1,8 @@
+## 3.4.0
+
+- Check against list of allowed EPD Program Operators.
+
+
 ## 3.3.0
 
 - Require material property "weight per piece" for flow property "Number of items".

@@ -10,13 +10,75 @@
         <xsl:apply-templates/>
     </xsl:template>
 
+
     <xsl:template match="process:processDataSet">
         <xsl:call-template name="checkFieldsPresence"/>
+        <xsl:apply-templates/>
     </xsl:template>
+
 
     <xsl:template match="flow:flowDataSet">
         <xsl:call-template name="checkFlowMaterialProperties"/>
     </xsl:template>
+
+
+    <xsl:variable name="allowedPOsLiteral">
+        <po uuid="42398bec-0af8-444e-9221-d40be4c4f553" name="Bau EPD GmbH"/>
+        <po uuid="04139674-a3dc-4670-a7e1-c3ca48dd13d9" name="Dachverband Lehm e.V."/>
+        <po uuid="d274cff2-5fbd-11db-b0de-0800200c9a66" name="European Aluminium Association"/>
+        <po uuid="bdf65bd4-c474-4c23-8269-124ba43fa2b9" name="ift Rosenheim"/>
+        <po uuid="d111dbec-b024-4be5-86c5-752d6eb2cf95" name="Institut Bauen und Umwelt e.V."/>
+        <po uuid="eb52a9a8-9d0f-40ce-a5c9-7b78f5615e5a" name="Kiwa-Ecobility Experts"/>
+        <po uuid="623edf96-39d1-4e6f-9892-674c7228546b" name="Sphera Solutions GmbH"/>
+        <po uuid="7ac81002-181b-4302-827e-7ccc1a3730f0" name="Thünen-Institut für Holzforschung"/>
+    </xsl:variable>
+
+    <xsl:variable name="allowedPOsUUIDs" select="document('')//xsl:variable[@name='allowedPOsLiteral']/*" />
+
+
+    <xsl:template match="common:referenceToRegistrationAuthority">
+
+        <xsl:variable name="validOptions">
+            <xsl:for-each select="$allowedPOsUUIDs">
+                <xsl:variable name="currentPOUUID" select="./@uuid"/>
+                <xsl:variable name="currentPOName" select="./@name"/>
+                <xsl:text>
+</xsl:text><xsl:value-of select="$currentPOName"/><xsl:text> (</xsl:text><xsl:value-of select="$currentPOUUID"/><xsl:text>)</xsl:text>
+            </xsl:for-each>
+        </xsl:variable>
+
+        <xsl:variable name="isValid">
+            <xsl:call-template name="checkReferenceAuthority">
+                <xsl:with-param name="uuid" select="@refObjectId"/>
+            </xsl:call-template>
+        </xsl:variable>
+
+<!--        <xsl:message>isvalid: <xsl:value-of select="$isValid"/></xsl:message>-->
+
+        <xsl:if test="$isValid!='true'">
+            <xsl:call-template name="validationEvent">
+                <xsl:with-param name="message">Invalid EPD Program Operator '<xsl:value-of select="common:shortDescription[1]/text()"/> (<xsl:value-of select="@refObjectId"/>)' specified under registrationAuthority. Valid options are <xsl:value-of
+                        select="$validOptions"/>.</xsl:with-param>
+            </xsl:call-template>
+        </xsl:if>
+    </xsl:template>
+
+    <!-- arguments: uuid - the UUID to check
+         returns:   'true' if UUID is in allow-list, empty string if not  -->
+    <xsl:template name="checkReferenceAuthority">
+        <xsl:param name="uuid"/>
+
+<!--        <xsl:message>checking: <xsl:value-of select="$uuid"/></xsl:message>-->
+
+        <xsl:for-each select="$allowedPOsUUIDs">
+            <xsl:variable name="currentPOUUID" select="./@uuid"/>
+            <xsl:if test="$currentPOUUID=$uuid">
+                <xsl:text>true</xsl:text>
+<!--                <xsl:message>it's valid</xsl:message>-->
+            </xsl:if>
+        </xsl:for-each>
+    </xsl:template>
+
 
     <xsl:template name="checkFlowMaterialProperties">
         <xsl:variable name="matMLContent" select="/flow:flowDataSet/flow:flowInformation/flow:dataSetInformation/common:other/matml:MatML_Doc"/>
