@@ -1,3 +1,8 @@
+## 2.2.0
+
+- Update reference data (ecoinvent 3.11, EN 15804+A2 (EF3.1) compliance system, GWP-IOBC methods).
+
+
 ## 2.1.0
 
 - Add support for material property "weight per piece" (kg).
