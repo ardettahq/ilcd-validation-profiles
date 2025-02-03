@@ -1,3 +1,8 @@
+## 3.5.0
+
+- Update reference data (ecoinvent 3.11, EN 15804+A2 (EF3.1) compliance system, GWP-IOBC methods).
+
+
 ## 3.4.0
 
 - Check against list of allowed EPD Program Operators.
