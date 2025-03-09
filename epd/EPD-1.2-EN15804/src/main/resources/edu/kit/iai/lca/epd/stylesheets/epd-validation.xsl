@@ -279,6 +279,7 @@
                 </xsl:call-template>
             </xsl:if>
 
+            <!-- this check will be suspended until a set of commonly agreed rules what may be negative is agreed upon
             <xsl:for-each select="process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId = $expectedIndicatorUUID]/common:other/epd:amount[@epd:module='A1' or @epd:module='A2' or @epd:module='A3' or @epd:module='A1-A3']">
                 <xsl:if test="$expectedIndicatorNegativeAllowed!='true' and starts-with(., '-')">
                     <xsl:call-template name="validationEvent">
@@ -287,6 +288,7 @@
                     </xsl:call-template>
                 </xsl:if>
             </xsl:for-each>
+            -->
 
         </xsl:for-each>
     </xsl:template>
