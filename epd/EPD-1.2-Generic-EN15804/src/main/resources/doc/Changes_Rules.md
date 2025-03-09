@@ -1,3 +1,8 @@
+## 2.3.0
+
+- Remove checks for negative values as these would sometimes cause false positives and need to be revised.
+
+
 ## 2.2.0
 
 - Update reference data (ecoinvent 3.11, EN 15804+A2 (EF3.1) compliance system, GWP-IOBC methods).
