@@ -1,3 +1,8 @@
+1.0.20
+
+- Update reference objects - add One Click LCA database.
+
+
 1.0.19
 
 - Update reference objects - add ecoinvent 3.11 and GWP-IOBC methods.
