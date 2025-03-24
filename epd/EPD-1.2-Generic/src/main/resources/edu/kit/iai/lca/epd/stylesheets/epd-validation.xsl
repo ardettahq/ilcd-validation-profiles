@@ -335,9 +335,9 @@
     </xsl:template>
     
     <xsl:template name="checkBackgroundData">
-        <xsl:if test="count(/process:processDataSet/process:modellingAndValidation/process:dataSourcesTreatmentAndRepresentativeness/process:referenceToDataSource[@refObjectId='28d74cc0-db8b-4d7e-bc44-5f6d56ce0c4a' or @refObjectId='b497a91f-e14b-4b69-8f28-f50eb1576766'])=0">
+        <xsl:if test="count(/process:processDataSet/process:modellingAndValidation/process:dataSourcesTreatmentAndRepresentativeness/process:referenceToDataSource[@refObjectId='28d74cc0-db8b-4d7e-bc44-5f6d56ce0c4a' or @refObjectId='b497a91f-e14b-4b69-8f28-f50eb1576766' or @refObjectId='f3b3b3b4-4b3b-4b3b-4b3b-4b3b4b334b3b'])=0">
             <xsl:call-template name="validationEvent">
-                <xsl:with-param name="message">No mandatory background database (GaBi, ecoinvent) has been declared under datasources.</xsl:with-param>                            
+                <xsl:with-param name="message">No mandatory background database (e.g. GaBi, ecoinvent, etc.) has been declared under datasources.</xsl:with-param>
             </xsl:call-template>
         </xsl:if>
     </xsl:template>
