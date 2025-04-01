@@ -1,3 +1,8 @@
+## 3.6.1
+
+- Fix checking for exactly one default scenario.
+
+
 ## 3.6.0
 
 - Fix incomplete checking for C1-C4, now these are individually checked.

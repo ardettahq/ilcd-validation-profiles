@@ -1,3 +1,8 @@
+## 2.5.1
+
+- Fix checking for exactly one default scenario.
+
+
 ## 2.5.0
 
 - Update reference data (MLC 2025.1).
