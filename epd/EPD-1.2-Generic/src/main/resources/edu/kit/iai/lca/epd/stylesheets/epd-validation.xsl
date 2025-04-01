@@ -384,7 +384,7 @@
         <xsl:for-each select="exslt:node-set($declaredScenarios)/epd:scenario/@epd:group">
 <!--            <xsl:message>DEBUG checking scenario group <xsl:value-of select="."/></xsl:message>-->
             <xsl:variable name="declaredGroup" select="."/>
-            <xsl:variable name="defaultCount" select="count(exslt:node-set($declaredScenarios)/epd:scenario[@epd:group=$declaredGroup and @epd:default=true()])"/>
+            <xsl:variable name="defaultCount" select="count(exslt:node-set($declaredScenarios)/epd:scenario[@epd:group=$declaredGroup and @epd:default='true'])"/>
             <xsl:choose>
                 <xsl:when test="$defaultCount = 0">
                     <xsl:call-template name="validationEvent">
@@ -402,7 +402,7 @@
         <xsl:for-each select="exslt:node-set($declaredScenarios)/epd:scenario[not(@epd:group)]">
             <xsl:variable name="scenarioName" select="@epd:name"/>
 <!--            <xsl:message>DEBUG checking default scenario group for <xsl:value-of select="$scenarioName"/></xsl:message>-->
-            <xsl:variable name="defaultCount" select="count(exslt:node-set($declaredScenarios)/epd:scenario[not(@epd:group) and @epd:default=true()])"/>
+            <xsl:variable name="defaultCount" select="count(exslt:node-set($declaredScenarios)/epd:scenario[not(@epd:group) and @epd:default='true'])"/>
             <xsl:choose>
                 <xsl:when test="$defaultCount = 0">
                     <xsl:call-template name="validationEvent">
