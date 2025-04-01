@@ -223,9 +223,24 @@
                     <xsl:with-param name="message">Mandatory module A1-A3 (or A1, A2, A3) is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
-            <xsl:if test="$isA1!='true' and $makeException='false' and ($countC1 + $countC2 + $countC3 + $countC4 = 0)">
+            <xsl:if test="$makeException='false' and ($countC1 = 0)">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">Mandatory module C is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>).</xsl:with-param>
+                    <xsl:with-param name="message">Mandatory module C1 is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+            <xsl:if test="$makeException='false' and ($countC2 = 0)">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">Mandatory module C2 is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+            <xsl:if test="$makeException='false' and ($countC3 = 0)">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">Mandatory module C3 is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+            <xsl:if test="$makeException='false' and ($countC4 = 0)">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">Mandatory module C4 is not declared for indicator <xsl:value-of select="./@name"/>.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
             <xsl:if test="$isA1!='true' and $makeException='false' and $countD=0">
