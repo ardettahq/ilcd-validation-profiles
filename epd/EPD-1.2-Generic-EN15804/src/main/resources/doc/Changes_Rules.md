@@ -1,6 +1,7 @@
 ## 2.5.0
 
 - Update reference data (MLC 2025.1).
+- Fix incomplete checking for C1-C4, now these are individually checked.
 
 
 ## 2.4.0
