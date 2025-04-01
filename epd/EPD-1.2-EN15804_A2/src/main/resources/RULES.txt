@@ -7,4 +7,4 @@
 
 - all indicators according to EN15804+A2 must be present
 - compliance to 15804+A2 compliance system must be declared
-- mandatory modules A1-A3, C and D must be declared
+- mandatory modules A1-A3, C1-C4 and D must be declared
