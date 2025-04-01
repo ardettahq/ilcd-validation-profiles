@@ -1,3 +1,8 @@
+## 3.6.0
+
+- Checks for negative values has been moved to this profile from the parent EN15804 one as they have been suspended there because they would sometimes cause false positives and need to be revised.
+
+
 ## 3.1.1
 
 - Add expected indicator UUID to validation messages about missing indicators.
