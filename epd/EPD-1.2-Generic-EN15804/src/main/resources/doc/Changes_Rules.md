@@ -1,3 +1,8 @@
+## 2.5.0
+
+- Update reference data (MLC 2025.1).
+
+
 ## 2.4.0
 
 - Background database may also be One Click LCA database. Update reference data (One Click LCA database).

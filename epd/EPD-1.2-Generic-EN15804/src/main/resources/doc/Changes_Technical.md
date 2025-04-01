@@ -1,3 +1,8 @@
+## 2.5.0
+
+- Fix incomplete checking for C1-C4, now these are individually checked.
+
+
 ## 2.0.5
 
 - Add expected indicator UUID to validation messages about missing indicators.
