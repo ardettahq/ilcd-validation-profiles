@@ -1,3 +1,8 @@
+2.0.1
+
+- Fix incomplete checking for C1-C4, now these are individually checked.
+
+
 2.0.0
 
 - Add distinction between EN15804+A2 (EF3.0) and EN15804+A2 (EF3.1).

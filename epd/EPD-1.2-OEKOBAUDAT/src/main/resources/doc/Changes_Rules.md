@@ -1,3 +1,14 @@
+## 3.6.1
+
+- Fix checking for exactly one default scenario.
+
+
+## 3.6.0
+
+- Fix incomplete checking for C1-C4, now these are individually checked.
+- Update reference data (MLC 2025.1).
+
+
 ## 3.5.0
 
 - Update reference data (ecoinvent 3.11, EN 15804+A2 (EF3.1) compliance system, GWP-IOBC methods).

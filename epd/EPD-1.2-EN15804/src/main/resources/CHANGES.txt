@@ -1,3 +1,8 @@
+3.1.1
+
+- Fix incomplete checking for C1-C4, now these are individually checked.
+
+
 3.1.0
 
 - Remove checks for negative values as these would sometimes cause false positives and need to be revised.

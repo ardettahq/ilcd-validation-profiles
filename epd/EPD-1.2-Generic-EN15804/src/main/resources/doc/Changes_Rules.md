@@ -1,3 +1,19 @@
+## 2.5.1
+
+- Fix checking for exactly one default scenario.
+
+
+## 2.5.0
+
+- Update reference data (MLC 2025.1).
+- Fix incomplete checking for C1-C4, now these are individually checked.
+
+
+## 2.4.0
+
+- Background database may also be One Click LCA database. Update reference data (One Click LCA database).
+
+
 ## 2.3.0
 
 - Remove checks for negative values as these would sometimes cause false positives and need to be revised.
