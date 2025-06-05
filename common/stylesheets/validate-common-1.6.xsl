@@ -5,7 +5,7 @@
 
     <!-- Changes:
 
-    1.5
+    1.6
         - bump common to 1.6
 
     1.5
