@@ -11,7 +11,7 @@
 @startuml
 object "ECO PLATFORM DDR1.1 1.2" as DDR11 {
 - ECO Platform specific rules from
-  Digital Data Requirements (DDR) v1.1 
+  Digital Data Requirements (DDR) v1.1
 }
 
 object "ÖKOBAUDAT 1.2" as OBD12 {
@@ -29,11 +29,10 @@ object "EPD Generic 1.2" as Gen12 {
 }
 
 object "EN 15804" as EN {
-- mandatory indicators 
-  for EN15804+A1/A2
-
-- declaration of 
-  EN15804+A1/A2 compliance
+- mandatory indicators for
+  EN15804+A1/A2 (EF3.0/EF3.1)
+- declaration of EN15804+A1/A2
+  compliance
 }
 
 object "EPD Generic 1.2 EN15804" as Gen12EN {
