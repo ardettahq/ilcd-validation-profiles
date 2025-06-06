@@ -1,3 +1,8 @@
+## 3.6.2
+
+- Validation messages for missing C1-C4 now include the compliance system they are being checked against.
+
+
 ## 3.6.0
 
 - Checks for negative values has been moved to this profile from the parent EN15804 one as they have been suspended there because they would sometimes cause false positives and need to be revised.
