@@ -153,6 +153,7 @@
             <ns2:category id="2.23" name="Stroh">
                 <ns2:category id="2.23.01" name="Strohballen"/>
                 <ns2:category id="2.23.02" name="Strohplatten"/>
+                <ns2:category id="2.23.03" name="Strohfasern"/>
             </ns2:category>
             <ns2:category id="2.24" name="Siliziumdioxid-basiert">
                 <ns2:category id="2.24.01" name="Vakuumisolationspaneele"/>
@@ -692,6 +693,7 @@
             <ns2:category id="2.23" name="Stroh">
                 <ns2:category id="2.23.01" name="Strohballen"/>
                 <ns2:category id="2.23.02" name="Strohplatten"/>
+                <ns2:category id="2.23.03" name="Strohfasern"/>
             </ns2:category>
             <ns2:category id="2.24" name="Siliziumdioxid-basiert">
                 <ns2:category id="2.24.01" name="Vakuumisolationspaneele"/>

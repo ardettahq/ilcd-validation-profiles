@@ -1,3 +1,8 @@
+## 3.6.3
+
+- Update ÖKOBAUDAT categories: add 2.23.03 Strohfasern
+
+
 ## 3.6.1
 
 - Fix checking for exactly one default scenario.
