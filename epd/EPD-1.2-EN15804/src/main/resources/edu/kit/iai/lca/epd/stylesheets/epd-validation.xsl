@@ -399,6 +399,7 @@
                 <xsl:with-param name="message">Mandatory LCI indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>) is not declared.</xsl:with-param>
             </xsl:call-template>
         </xsl:if>
+        <!-- this check will be suspended until a set of commonly agreed rules what may be negative is agreed upon
         <xsl:for-each select="process:exchanges/process:exchange[process:referenceToFlowDataSet/@refObjectId = $uuid]/common:other/epd:amount[@epd:module='A1' or @epd:module='A2' or @epd:module='A3' or @epd:module='A1-A3']">
             <xsl:if test="$negativeAllowed!='true' and starts-with(., '-')">
                 <xsl:call-template name="validationEvent">
@@ -406,7 +407,7 @@
                     <xsl:with-param name="message">A forbidden negative value (<xsl:value-of select="."/>) is declared for module <xsl:value-of select="./@epd:module"/> for LCI indicator <xsl:value-of select="$name"/> (<xsl:value-of select="$uuid"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
-        </xsl:for-each>
-    </xsl:template>
+        </xsl:for-each> -->
+</xsl:template>
 
 </xsl:stylesheet>
