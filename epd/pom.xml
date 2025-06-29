@@ -30,6 +30,7 @@
         <module>EPD-1.2-OEKOBAUDAT_A1</module>
         <module>EPD-1.2-EPDNorway_A1</module>
         <module>EPD-1.2-ECOPLATFORM_DDR_1.1</module>
+        <module>EPD-1.2-ECOPLATFORM_Baseline</module>
   </modules>
 
     <scm>
