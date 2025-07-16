@@ -39,8 +39,12 @@ To release only the parent POM, use the `-N` option:
 `mvn -N release:perform -P release-parent-only`
 
 and then set the parent version in all profile modules with
+
 `mvn versions:update-parent -DparentVersion=1.0.4`
 
+from the project root and validate with
+
+`mvn validate`
 
 ## Dependency updates
 
