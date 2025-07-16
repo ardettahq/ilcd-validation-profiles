@@ -64,6 +64,12 @@
             <xsl:call-template name="checkFlowInvalidFlowProperties"/>
     	</xsl:if>
         <xsl:call-template name="checkMaterialProperties"/>
+
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="/flow:flowDataSet/flow:administrativeInformation/flow:publicationAndOwnership/common:dataSetVersion"/>
+            <xsl:with-param name="elementDesc" select="'dataSetVersion'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
     </xsl:template>
 
 
