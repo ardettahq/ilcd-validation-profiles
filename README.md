@@ -31,6 +31,11 @@ Note: the credentials for the Bitbucket repo need to be stored in the ~/.m2/sett
 </settings>
 ```
 
+## Releasing a parent POM
+
+To release only the parent POM, use the `-N` option:
+
+`mvn -N clean release:prepare release:perform`
 
 ## Dependency updates
 
