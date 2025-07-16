@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.okworx.ilcd.validation.profiles</groupId>
     <artifactId>validation-profiles</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.0.3</version>
     <packaging>pom</packaging>
 
     <name>ILCD validation profiles</name>
@@ -29,7 +29,7 @@
         <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
         <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
         <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
-        <tag>validation-profiles-1.0.0</tag>
+        <tag>validation-profiles-1.0.3</tag>
     </scm>
 
     <properties>
