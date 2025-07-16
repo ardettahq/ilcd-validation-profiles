@@ -4,6 +4,8 @@
     <version>3.2.1-SNAPSHOT</version>
     <packaging>jar</packaging>
 
+    <name>${project.groupId}:${project.artifactId}</name>
+
     <parent>
         <groupId>com.okworx.ilcd.validation.profiles</groupId>
         <artifactId>validation-profiles</artifactId>
