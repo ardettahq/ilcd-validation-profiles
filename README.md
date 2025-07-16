@@ -36,7 +36,7 @@ Note: the credentials for the Bitbucket repo need to be stored in the ~/.m2/sett
 To release only the parent POM, use the `-N` option:
 
 `mvn -N clean release:prepare`
-`mvn -N release:perform`
+`mvn -N release:perform -P release-parent-only`
 
 and then set the parent version in all profile modules with
 `mvn versions:update-parent -DparentVersion=1.0.4`

@@ -56,8 +56,6 @@
                 <version>3.1.1</version>
                 <configuration>
                     <releaseProfiles>release</releaseProfiles>
-                    <goals>deploy -N</goals>
-                    <arguments>-N</arguments>
                 </configuration>
             </plugin>
         </plugins>
@@ -213,6 +211,22 @@
                                 </goals>
                             </execution>
                         </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>release-parent-only</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-release-plugin</artifactId>
+                        <version>3.1.1</version>
+                        <configuration>
+                            <goals>deploy -N</goals>
+                            <arguments>-N</arguments>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>

@@ -1,3 +1,8 @@
+## 3.6.4
+
+- Add check for version number in flow datasets (via EPD-1.2-Generic profile).
+
+
 ## 3.6.3
 
 - Update ÖKOBAUDAT categories: add 2.23.03 Strohfasern
