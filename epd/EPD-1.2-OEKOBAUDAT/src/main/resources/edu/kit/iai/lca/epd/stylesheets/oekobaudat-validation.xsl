@@ -134,6 +134,7 @@
         <po uuid="eb52a9a8-9d0f-40ce-a5c9-7b78f5615e5a" name="Kiwa-Ecobility Experts"/>
         <po uuid="d7fa0337-f279-430d-becf-7f3111a85010" name="Sphera Solutions GmbH"/>
         <po uuid="7ac81002-181b-4302-827e-7ccc1a3730f0" name="Thünen-Institut für Holzforschung"/>
+        <po uuid="0a7b3509-8397-416e-80a6-67049070195f" name="SURAP GmbH"/>
     </xsl:variable>
 
     <xsl:variable name="allowedPOsUUIDs" select="document('')//xsl:variable[@name='allowedPOsLiteral']/*" />
