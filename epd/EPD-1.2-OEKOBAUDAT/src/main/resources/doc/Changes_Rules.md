@@ -1,3 +1,8 @@
+## 3.6.5
+
+- Add RMI/TMR total and subtotal indicators (via EPD-1.2-Generic profile).
+
+
 ## 3.6.4
 
 - Add check for version number in flow datasets (via EPD-1.2-Generic profile).
