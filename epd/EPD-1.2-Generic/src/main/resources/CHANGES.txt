@@ -1,3 +1,8 @@
+1.0.24
+
+- Update reference objects - add RMI/TMR total and subtotal indicators.
+
+
 1.0.23
 
 - Check for version number in flow datasets.
