@@ -41,6 +41,7 @@
                 <ns2:category id="1.3.18" name="Brandschutzplatten"/>
                 <ns2:category id="1.3.19" name="Substrate"/>
                 <ns2:category id="1.3.20" name="Kunststein"/>
+                <ns2:category id="1.3.21" name="Lehmplatten"/>
             </ns2:category>
             <ns2:category id="1.4" name="Mörtel und Beton">
                 <ns2:category id="1.4.01" name="Beton"/>
@@ -441,12 +442,15 @@
                 <ns2:category id="8.1.01" name="Wärmeerzeuger"/>
                 <ns2:category id="8.1.02" name="Wärmeverteilung und Abgabe"/>
                 <ns2:category id="8.1.03" name="Speicher"/>
+                <ns2:category id="8.1.04" name="Wärmeübertragung"/>
+                <ns2:category id="8.1.05" name="Regelung und Hydraulik"/>
             </ns2:category>
             <ns2:category id="8.2" name="Klimatisierung und Lüftung">
                 <ns2:category id="8.2.01" name="Lüftungsanlagen"/>
                 <ns2:category id="8.2.02" name="Klimatisierung/Kältemaschinen"/>
                 <ns2:category id="8.2.03" name="Zubehör"/>
                 <ns2:category id="8.2.04" name="Kältemittel"/>
+                <ns2:category id="8.2.05" name="Wärmeabführung"/>
             </ns2:category>
             <ns2:category id="8.3" name="Sanitär">
                 <ns2:category id="8.3.01" name="Sanitärkeramik"/>
@@ -581,6 +585,7 @@
                 <ns2:category id="1.3.18" name="Brandschutzplatten"/>
                 <ns2:category id="1.3.19" name="Substrate"/>
                 <ns2:category id="1.3.20" name="Kunststein"/>
+                <ns2:category id="1.3.21" name="Lehmplatten"/>
             </ns2:category>
             <ns2:category id="1.4" name="Mörtel und Beton">
                 <ns2:category id="1.4.01" name="Beton"/>
@@ -981,12 +986,15 @@
                 <ns2:category id="8.1.01" name="Wärmeerzeuger"/>
                 <ns2:category id="8.1.02" name="Wärmeverteilung und Abgabe"/>
                 <ns2:category id="8.1.03" name="Speicher"/>
+                <ns2:category id="8.1.04" name="Wärmeübertragung"/>
+                <ns2:category id="8.1.05" name="Regelung und Hydraulik"/>
             </ns2:category>
             <ns2:category id="8.2" name="Klimatisierung und Lüftung">
                 <ns2:category id="8.2.01" name="Lüftungsanlagen"/>
                 <ns2:category id="8.2.02" name="Klimatisierung/Kältemaschinen"/>
                 <ns2:category id="8.2.03" name="Zubehör"/>
                 <ns2:category id="8.2.04" name="Kältemittel"/>
+                <ns2:category id="8.2.05" name="Wärmeabführung"/>
             </ns2:category>
             <ns2:category id="8.3" name="Sanitär">
                 <ns2:category id="8.3.01" name="Sanitärkeramik"/>

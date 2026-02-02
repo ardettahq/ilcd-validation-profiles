@@ -1,3 +1,9 @@
+## 3.6.6
+
+- Update ÖKOBAUDAT categories: add 1.3.21 Lehmplatten
+- Update ÖKOBAUDAT categories: add missing flow categories 8.1.04, 8.1.05, 8.2.05 from previous update
+
+
 ## 3.6.5
 
 - Add RMI/TMR total and subtotal indicators (via EPD-1.2-Generic profile).
