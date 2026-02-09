@@ -1,3 +1,8 @@
+## 3.6.7
+
+- Add check for amount on reference flow(s) in process datasets (via EPD-1.2-Generic profile).
+
+
 ## 3.6.6
 
 - Update ÖKOBAUDAT categories: add 1.3.21 Lehmplatten
