@@ -441,7 +441,38 @@
             <xsl:with-param name="nonEmptyStrict" select="'true'"/>
         </xsl:call-template>
 
-       <xsl:call-template name="checkPresence">
+        <xsl:call-template name="checkPresence">
+            <xsl:with-param name="element" select="process:processInformation/process:quantitativeReference/process:referenceToReferenceFlow"/>
+            <xsl:with-param name="elementDesc" select="'reference to reference flow in section quantitative reference'"/>
+            <xsl:with-param name="messagePrefix"/>
+        </xsl:call-template>
+
+        <!-- check for presence of amount on ref flow -->
+        <xsl:for-each select="process:processInformation/process:quantitativeReference/process:referenceToReferenceFlow">
+
+            <xsl:variable name="refFlowID" select="number(.)"/>
+            <xsl:variable name="meanAmount" select="/process:processDataSet/process:exchanges/process:exchange[@dataSetInternalID=$refFlowID]/process:meanAmount"/>
+
+            <xsl:choose>
+                <xsl:when test="not($meanAmount)">
+                    <!-- error, not existing -->
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="message">No amount declared for reference product with dataSetInternalID '<xsl:value-of select="$refFlowID"/>'.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:when>
+                <xsl:when test="number($meanAmount) = number($meanAmount)">
+                    <!-- we're good -->
+                </xsl:when>
+                <xsl:otherwise>
+                    <!-- error, not a valid number -->
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="message">Value '<xsl:value-of select="$meanAmount"/>' declared for amount on reference product with dataSetInternalID '<xsl:value-of select="$refFlowID"/>' is not a valid number.</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:otherwise>
+            </xsl:choose>
+        </xsl:for-each>
+
+        <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:processInformation/process:quantitativeReference/process:referenceToReferenceFlow"/>
             <xsl:with-param name="elementDesc" select="'reference to reference flow in section quantitative reference'"/>
             <xsl:with-param name="messagePrefix"/>

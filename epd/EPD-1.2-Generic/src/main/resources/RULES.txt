@@ -1,3 +1,8 @@
+1.0.25
+
+- Check for valid amount on reference flow(s) in process datasets.
+
+
 1.0.23
 
 - Check for version number in flow datasets.
