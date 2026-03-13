@@ -1,3 +1,10 @@
+## 2.6.0
+
+- Downgrade checks for missing C1-C4 and D to warnings (via EPD-1.2-15804 profile).
+- Remove checks for negative values also for LCI indicators as they would sometimes cause false positives and need to be revised (via EPD-1.2-15804 profile).
+- Validation messages for missing C1-C4 now include the compliance system they are being checked against (via EPD-1.2-15804 profile).
+
+
 ## 2.5.1
 
 - Fix checking for exactly one default scenario.
