@@ -1,3 +1,8 @@
+3.3.0
+
+- Downgrade checks for missing C1-C4 and D to warnings.
+
+
 3.2.0
 
 - Remove checks for negative values also for LCI indicators as they would sometimes cause false positives and need to be revised.
