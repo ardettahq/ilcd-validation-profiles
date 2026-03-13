@@ -218,47 +218,83 @@
                 </xsl:choose>
             </xsl:variable>
 
-            <xsl:variable name="missing_C_or_D_note" select="'This module is mandatory unless the applicable PCR explicitly permits its omission.'"/>
-
+            <!-- A1-A3: error (no type param), with custom composite count check -->
             <xsl:if test="$makeException='false' and $countA1toA3=0 and ($countA1 + $countA2 + $countA3 != 3)">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">Mandatory module A1-A3 (or A1, A2, A3) is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>). <xsl:value-of select="$missing_C_or_D_note"/></xsl:with-param>
+                    <xsl:with-param name="message">
+                        <xsl:text>Mandatory module A1-A3 (or A1, A2, A3) is not declared for indicator </xsl:text>
+                        <xsl:value-of select="./@name"/>
+                        <xsl:text> (</xsl:text>
+                        <xsl:value-of select="$checkingFor"/>
+                        <xsl:text>).</xsl:text>
+                    </xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
-            <xsl:if test="$makeException='false' and ($countC1 = 0)">
-                <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="type" select="'warning'"/>
-                    <xsl:with-param name="message">Module C1 is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>). <xsl:value-of select="$missing_C_or_D_note"/></xsl:with-param>
+
+            <!-- C1 through C4: warnings -->
+            <xsl:if test="$makeException='false'">
+                <xsl:call-template name="checkMissingModule">
+                    <xsl:with-param name="moduleName" select="'C1'"/>
+                    <xsl:with-param name="count" select="$countC1"/>
+                    <xsl:with-param name="indicatorName" select="./@name"/>
+                    <xsl:with-param name="checkingFor" select="$checkingFor"/>
                 </xsl:call-template>
-            </xsl:if>
-            <xsl:if test="$makeException='false' and ($countC2 = 0)">
-                <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="type" select="'warning'"/>
-                    <xsl:with-param name="message">Module C2 is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>). <xsl:value-of select="$missing_C_or_D_note"/></xsl:with-param>
+                <xsl:call-template name="checkMissingModule">
+                    <xsl:with-param name="moduleName" select="'C2'"/>
+                    <xsl:with-param name="count" select="$countC2"/>
+                    <xsl:with-param name="indicatorName" select="./@name"/>
+                    <xsl:with-param name="checkingFor" select="$checkingFor"/>
                 </xsl:call-template>
-            </xsl:if>
-            <xsl:if test="$makeException='false' and ($countC3 = 0)">
-                <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="type" select="'warning'"/>
-                    <xsl:with-param name="message">Module C3 is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>). <xsl:value-of select="$missing_C_or_D_note"/></xsl:with-param>
+                <xsl:call-template name="checkMissingModule">
+                    <xsl:with-param name="moduleName" select="'C3'"/>
+                    <xsl:with-param name="count" select="$countC3"/>
+                    <xsl:with-param name="indicatorName" select="./@name"/>
+                    <xsl:with-param name="checkingFor" select="$checkingFor"/>
                 </xsl:call-template>
-            </xsl:if>
-            <xsl:if test="$makeException='false' and ($countC4 = 0)">
-                <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="type" select="'warning'"/>
-                    <xsl:with-param name="message">Module C4 is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>). <xsl:value-of select="$missing_C_or_D_note"/></xsl:with-param>
+                <xsl:call-template name="checkMissingModule">
+                    <xsl:with-param name="moduleName" select="'C4'"/>
+                    <xsl:with-param name="count" select="$countC4"/>
+                    <xsl:with-param name="indicatorName" select="./@name"/>
+                    <xsl:with-param name="checkingFor" select="$checkingFor"/>
                 </xsl:call-template>
-            </xsl:if>
-            <xsl:if test="$isA1!='true' and $makeException='false' and $countD=0">
-                <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="type" select="'warning'"/>
-                    <xsl:with-param name="message">Module D is not declared for indicator <xsl:value-of select="./@name"/> (<xsl:value-of select="$checkingFor"/>). <xsl:value-of select="$missing_C_or_D_note"/></xsl:with-param>
+
+                <!-- D: warning with extra condition -->
+                <xsl:call-template name="checkMissingModule">
+                    <xsl:with-param name="moduleName" select="'D'"/>
+                    <xsl:with-param name="count" select="$countD"/>
+                    <xsl:with-param name="indicatorName" select="./@name"/>
+                    <xsl:with-param name="checkingFor" select="$checkingFor"/>
+                    <xsl:with-param name="extraCondition" select="$isA1 != 'true'"/>
                 </xsl:call-template>
             </xsl:if>
         </xsl:for-each>
 
     </xsl:template>
 
+    <!-- construct missing-module warnings -->
+    <xsl:template name="checkMissingModule">
+        <xsl:param name="moduleName"/>
+        <xsl:param name="count"/>
+        <xsl:param name="type" select="'warning'"/>
+        <xsl:param name="indicatorName"/>
+        <xsl:param name="checkingFor"/>
+        <xsl:param name="extraCondition" select="true()"/>
+
+        <xsl:if test="$extraCondition and $count = 0">
+            <xsl:call-template name="validationEvent">
+                <xsl:with-param name="type" select="$type"/>
+                <xsl:with-param name="message">
+                    <xsl:text>Module </xsl:text>
+                    <xsl:value-of select="$moduleName"/>
+                    <xsl:text> is not declared for indicator </xsl:text>
+                    <xsl:value-of select="$indicatorName"/>
+                    <xsl:text> (</xsl:text>
+                    <xsl:value-of select="$checkingFor"/>
+                    <xsl:text>). This module is mandatory unless the applicable PCR explicitly permits its omission.</xsl:text>
+                </xsl:with-param>
+            </xsl:call-template>
+        </xsl:if>
+    </xsl:template>
 
     <!-- check correct units for LCIA indicators -->
     <xsl:template name="checkLCIAIndicatorUnits">
