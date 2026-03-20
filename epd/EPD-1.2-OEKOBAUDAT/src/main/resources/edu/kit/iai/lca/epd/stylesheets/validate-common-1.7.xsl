@@ -5,6 +5,12 @@
 
     <!-- Changes:
 
+    1.7
+        - bump common to 1.7
+
+    1.6
+        - bump common to 1.6
+
     1.5
         - bump common to 1.5
 
@@ -19,8 +25,7 @@
 
     -->
 
-
-    <xsl:import href="common-1.5.xsl"/>
+    <xsl:import href="common-1.7.xsl"/>
 
      <xsl:param name="pathPrefix">
         <xsl:choose>
