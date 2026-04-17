@@ -1,3 +1,12 @@
+## 3.8.0
+
+- Update ÖKOBAUDAT categories: add 1.3.22 Hanfsteine
+- Update ÖKOBAUDAT categories: add 2.13.2 Hanfdämmmatten
+- Update ÖKOBAUDAT categories: add 2.13.3 Hanfdämmplatten
+- Update ÖKOBAUDAT categories: add 2.15.1 Schafwollvlies
+- Update ÖKOBAUDAT categories: add 2.15.2 Schafwolldämmmatten
+
+
 ## 3.7.0
 
 - Downgrade checks for missing C1-C4 and D to warnings (via EPD-1.2-15804 profile).
