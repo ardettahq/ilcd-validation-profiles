@@ -42,6 +42,7 @@
                 <ns2:category id="1.3.19" name="Substrate"/>
                 <ns2:category id="1.3.20" name="Kunststein"/>
                 <ns2:category id="1.3.21" name="Lehmplatten"/>
+                <ns2:category id="1.3.22" name="Hanfsteine"/>
             </ns2:category>
             <ns2:category id="1.4" name="Mörtel und Beton">
                 <ns2:category id="1.4.01" name="Beton"/>
@@ -115,12 +116,17 @@
             </ns2:category>
             <ns2:category id="2.13" name="Hanffaser">
                 <ns2:category id="2.13.01" name="Vlies"/>
+                <ns2:category id="2.13.02" name="Hanfdämmmatten"/>
+                <ns2:category id="2.13.03" name="Hanfdämmplatten"/>
             </ns2:category>
             <ns2:category id="2.14" name="Baumwolle">
                 <ns2:category id="2.14.01" name="Baumwolle konventionell"/>
                 <ns2:category id="2.14.02" name="Baumwolle ökologisch"/>
             </ns2:category>
-            <ns2:category id="2.15" name="Schafswolle"/>
+            <ns2:category id="2.15" name="Schafswolle">
+                <ns2:category id="2.15.01" name="Schafwollvlies "/>
+                <ns2:category id="2.15.02" name="Schafwolldämmmatten"/>
+            </ns2:category>
             <ns2:category id="2.16" name="Harnstoff-Formaldehydharz">
                 <ns2:category id="2.16.01" name="Ortschaum"/>
             </ns2:category>
@@ -586,6 +592,7 @@
                 <ns2:category id="1.3.19" name="Substrate"/>
                 <ns2:category id="1.3.20" name="Kunststein"/>
                 <ns2:category id="1.3.21" name="Lehmplatten"/>
+                <ns2:category id="1.3.22" name="Hanfsteine"/>
             </ns2:category>
             <ns2:category id="1.4" name="Mörtel und Beton">
                 <ns2:category id="1.4.01" name="Beton"/>
@@ -659,12 +666,17 @@
             </ns2:category>
             <ns2:category id="2.13" name="Hanffaser">
                 <ns2:category id="2.13.01" name="Vlies"/>
+                <ns2:category id="2.13.02" name="Hanfdämmmatten"/>
+                <ns2:category id="2.13.03" name="Hanfdämmplatten"/>
             </ns2:category>
             <ns2:category id="2.14" name="Baumwolle">
                 <ns2:category id="2.14.01" name="Baumwolle konventionell"/>
                 <ns2:category id="2.14.02" name="Baumwolle ökologisch"/>
             </ns2:category>
-            <ns2:category id="2.15" name="Schafswolle"/>
+            <ns2:category id="2.15" name="Schafswolle">
+                <ns2:category id="2.15.01" name="Schafwollvlies "/>
+                <ns2:category id="2.15.02" name="Schafwolldämmmatten"/>
+            </ns2:category>
             <ns2:category id="2.16" name="Harnstoff-Formaldehydharz">
                 <ns2:category id="2.16.01" name="Ortschaum"/>
             </ns2:category>
