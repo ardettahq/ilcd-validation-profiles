@@ -329,9 +329,16 @@
                         </xsl:call-template>
                     </xsl:if>
                 </xsl:otherwise>
-            </xsl:choose>            
+            </xsl:choose>
+
+            <!-- the value must either be a number or empty -->
+            <xsl:if test="normalize-space(text())!='' and string(number(text()))='NaN'">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">Value '<xsl:value-of select="text()"/>' declared for module '<xsl:value-of select="@epd:module"/>' is not a valid number.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
         </xsl:for-each>
-        
+
         <!-- if D is declared, also C must be declared -->
         <xsl:if test="count(//common:other//epd:amount[@epd:module='D' and count(preceding-sibling::epd:amount[starts-with(@epd:module,'C')])=0 and count(following-sibling::epd:amount[starts-with(@epd:module,'C')])=0])!=0">
             <xsl:call-template name="validationEvent">
