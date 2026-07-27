@@ -1,3 +1,11 @@
+## 2.7.0
+
+- Check for valid amount on results in process datasets (via EPD-1.2-Generic profile).
+- Check for valid amount on reference flow(s) in process datasets (via EPD-1.2-Generic profile).
+- Update reference objects - add RMI/TMR total and subtotal indicators (via EPD-1.2-Generic profile).
+- Check for version number in flow datasets (via EPD-1.2-Generic profile).
+
+
 ## 2.6.0
 
 - Downgrade checks for missing C1-C4 and D to warnings (via EPD-1.2-15804 profile).
