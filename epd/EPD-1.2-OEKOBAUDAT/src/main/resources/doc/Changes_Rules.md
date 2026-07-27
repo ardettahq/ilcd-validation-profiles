@@ -1,3 +1,8 @@
+## 3.9.0
+
+- Add check for valid amount on results in process datasets (via EPD-1.2-Generic profile).
+
+
 ## 3.8.0
 
 - Update ÖKOBAUDAT categories: add 1.3.22 Hanfsteine
