@@ -219,6 +219,17 @@
         <!-- conversion factor to 1 kg value (empty string if not declared) -->
         <xsl:variable name="convfactor" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='conversion factor to 1 kg']]/@id]/matml:Data/text()"/>
 
+        <!-- Bezugsgröße: declared mean value of the reference flow property (e.g. 1 for 1 kg, 1000 for 1000 kg) -->
+        <xsl:variable name="bezugsgroesse" select="/flow:flowDataSet/flow:flowProperties/flow:flowProperty[@dataSetInternalID=/flow:flowDataSet/flow:flowInformation/flow:quantitativeReference/flow:referenceToReferenceFlowProperty]/flow:meanValue"/>
+
+        <!-- warn if Bezugsgröße is neither 1 nor 1000 -->
+        <xsl:if test="$bezugsgroesse!='' and number($bezugsgroesse)!=1 and number($bezugsgroesse)!=1000">
+            <xsl:call-template name="validationEvent">
+                <xsl:with-param name="type" select="'warning'"/>
+                <xsl:with-param name="message">The declared reference quantity (Bezugsgröße) is <xsl:value-of select="$bezugsgroesse"/>, but expected values are 1 (e.g. 1 kg, 1 m³, 1 m²) or 1000 (e.g. 1000 kg).</xsl:with-param>
+            </xsl:call-template>
+        </xsl:if>
+
         <!-- any material properties declared? if reference flow property is "number of items", emit a warning, otherwise an error -->
         <xsl:choose>
             <xsl:when test="$numberOfDeclaredProperties=0 and $refFP!='01846770-4cfe-4a25-8ad9-919d8d378345'">
