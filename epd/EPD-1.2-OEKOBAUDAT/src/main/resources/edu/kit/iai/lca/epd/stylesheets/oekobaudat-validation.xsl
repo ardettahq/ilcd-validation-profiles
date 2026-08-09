@@ -115,6 +115,21 @@
             </xsl:call-template>
         </xsl:if>
 
+        <!-- EF 3.0: if A1-A3 GWP-biogenic != 0, warn about missing carbon content (product) -->
+        <xsl:if test="$complianceA2_EF30_declared!=0">
+            <xsl:call-template name="checkGWPBiogenicCarbonContent">
+                <xsl:with-param name="gwpBiogenicUUID" select="'2356e1ab-0185-4db5-86e5-16de51c7485c'"/>
+                <xsl:with-param name="complianceLabel" select="'EN15804+A2 EF3.0'"/>
+            </xsl:call-template>
+        </xsl:if>
+
+        <!-- EF 3.1: if A1-A3 GWP-biogenic != 0, warn about missing carbon content (product) -->
+        <xsl:if test="$complianceA2_EF31_declared!=0">
+            <xsl:call-template name="checkGWPBiogenicCarbonContent">
+                <xsl:with-param name="gwpBiogenicUUID" select="'a7ea186c-9749-11ed-a8fc-0242ac120002'"/>
+                <xsl:with-param name="complianceLabel" select="'EN15804+A2 EF3.1'"/>
+            </xsl:call-template>
+        </xsl:if>
 
         <xsl:apply-templates/>
     </xsl:template>
@@ -301,7 +316,7 @@
                     </xsl:call-template>
                 </xsl:if>
             </xsl:when>
-            <!-- Mass (1 kg): conversion factor must be 1 -->
+            <!-- Mass: check conversion factor based on Bezugsgröße (1 kg vs. 1000 kg / 1 t) -->
             <xsl:when test="$refFP='93a60a56-a3c8-11da-a746-0800200b9a66'">
                 <!-- require gross density -->
                 <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
@@ -310,28 +325,30 @@
                         <xsl:with-param name="message">Reference flow property is 'Mass', but required material property 'gross density' is not declared.</xsl:with-param>
                     </xsl:call-template>
                 </xsl:if>
-                <!-- if conversion factor is given, it must be 1 -->
-                <xsl:if test="$convfactor!='' and $convfactor!='1'">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Reference flow property is 'Mass' (1 kg), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must be 1.</xsl:with-param>
-                    </xsl:call-template>
-                </xsl:if>
+                <xsl:choose>
+                    <!-- Bezugsgröße = 1000 kg (1 t): conversion factor is mandatory and must be 0.001 -->
+                    <xsl:when test="number($bezugsgroesse)=1000">
+                        <xsl:if test="$convfactor=''">
+                            <xsl:call-template name="validationEvent">
+                                <xsl:with-param name="message">Reference flow property is 'Mass' (1000 kg / 1 t), but the mandatory material property 'conversion factor to 1 kg' is not declared.</xsl:with-param>
+                            </xsl:call-template>
+                        </xsl:if>
+                        <xsl:if test="$convfactor!='' and number($convfactor)!=0.001">
+                            <xsl:call-template name="validationEvent">
+                                <xsl:with-param name="message">Reference flow property is 'Mass' (1000 kg / 1 t), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must be 0.001.</xsl:with-param>
+                            </xsl:call-template>
+                        </xsl:if>
+                    </xsl:when>
+                    <!-- Bezugsgröße = 1 kg: if conversion factor is given, it must be 1 -->
+                    <xsl:when test="number($bezugsgroesse)=1">
+                        <xsl:if test="$convfactor!='' and $convfactor!='1'">
+                            <xsl:call-template name="validationEvent">
+                                <xsl:with-param name="message">Reference flow property is 'Mass' (1 kg), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must be 1.</xsl:with-param>
+                            </xsl:call-template>
+                        </xsl:if>
+                    </xsl:when>
+                </xsl:choose>
             </xsl:when>
-            <!-- TODO: Mass (1000 kg): conversion factor is mandatory and must be 0.001
-                 Add the UUID for the '1000 kg' reference flow property below once known.
-            <xsl:when test="$refFP='???-UUID-FOR-1000KG-???'">
-                <xsl:if test="$convfactor=''">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Reference flow property is 'Mass' (1000 kg), but the mandatory material property 'conversion factor to 1 kg' is not declared.</xsl:with-param>
-                    </xsl:call-template>
-                </xsl:if>
-                <xsl:if test="$convfactor!='' and $convfactor!='0.001'">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Reference flow property is 'Mass' (1000 kg), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must be 0.001.</xsl:with-param>
-                    </xsl:call-template>
-                </xsl:if>
-            </xsl:when>
-            -->
             <!-- Number of items -->
             <xsl:when test="$refFP='01846770-4cfe-4a25-8ad9-919d8d378345'">
                 <!-- require weight per piece -->
@@ -461,5 +478,18 @@
     </xsl:template>
 
     <xsl:template match="*[local-name()='classificationInformation']" priority="1000"/>
+
+
+    <xsl:template name="checkGWPBiogenicCarbonContent">
+        <xsl:param name="gwpBiogenicUUID"/>
+        <xsl:param name="complianceLabel"/>
+
+        <xsl:if test="count(/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$gwpBiogenicUUID]/common:other/epd:amount[(@epd:module='A1-A3' or @epd:module='A1' or @epd:module='A2' or @epd:module='A3') and string-length(text())!=0 and number(text())!=0]) &gt; 0">
+            <xsl:call-template name="validationEvent">
+                <xsl:with-param name="type" select="'warning'"/>
+                <xsl:with-param name="message">A1-A3 GWP-biogenic is declared as non-zero (<xsl:value-of select="$complianceLabel"/>), but no carbon content (product) has been declared in the product flow dataset. Declare the material property 'carbon content (product)' in the associated product flow.</xsl:with-param>
+            </xsl:call-template>
+        </xsl:if>
+    </xsl:template>
 
 </xsl:stylesheet>
