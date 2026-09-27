@@ -23,20 +23,23 @@
   - These values are compared numerically, with a relative tolerance of 0.1 %, so notation differences such as
     '2400' vs. '2400.0' and values rounded within the tolerance are not reported as mismatches.
   - The mean value of the reference flow property must be a valid number (error).
-- Add a check for the reference quantity (Bezugsgröße) in process datasets. The reference quantity is the amount of
-  the reference flow multiplied by the mean value of the reference flow property of the product flow, which is looked
-  up by UUID and version among the datasets validated together with the process, or in its latest version there if
-  the referenced version is not available (requires ilcd-validation 3.0.1 or later):
-  - If the reference quantity is neither 1 nor 1000, a warning is issued.
-  - If the reference flow property of the product flow is 'Mass', its material property 'conversion factor to 1 kg',
-    if declared, must be 1 divided by the reference quantity, e.g. 0.001 for 1000 kg (error, relative tolerance 0.1 %).
-  - If the product flow is not available in any version, e.g. when a single process is validated, an error is issued
-    saying that the associated reference flow cannot be resolved.
-  - With older versions of ilcd-validation, the reference quantity can't be determined, so only the mean value of the
-    reference flow property is checked for 1 or 1000 (warning), and 'conversion factor to 1 kg' is not checked for
-    'Mass'.
   - If the reference flow property is 'Volume', a missing material property 'gross density' is now an error
     instead of a warning, as documented for version 1.0.29.
+- Add cross-checks between a process and its product flow. The product flow is looked up by UUID and version among
+  the datasets validated together with the process, or in its latest version there if the referenced version is not
+  available (requires ilcd-validation 3.1.0 or later):
+  - The reference quantity (Bezugsgröße) is the amount of the reference flow multiplied by the mean value of the
+    reference flow property of the product flow. If it is neither 1 nor 1000, a warning is issued.
+  - If the reference flow property of the product flow is 'Mass', its material property 'conversion factor to 1 kg',
+    if declared, must be 1 divided by the reference quantity, e.g. 0.001 for 1000 kg (error, relative tolerance 0.1 %).
+  - If A1-A3 GWP-biogenic (EN15804+A2, EF 3.0 or EF 3.1) is a number other than 0, the product flow must declare the
+    flow property 'Carbon content (biogenic)'. Otherwise a warning is issued, which points out that it may only be
+    omitted if the mass of biogenic-carbon-containing materials in the product is less than 5 % of the mass of the
+    product (EN 15804+A2, 7.2.4). Amounts that are not numbers, e.g. 'ND', don't count as non-zero.
+  - If the product flow is not available in any version, e.g. when a single process is validated, an error is issued
+    saying that the associated reference flow cannot be resolved.
+  - With older versions of ilcd-validation, these cross-checks are skipped. Only the mean value of the reference flow
+    property is checked for 1 or 1000 (warning), and 'conversion factor to 1 kg' is not checked for 'Mass'.
 
 
 

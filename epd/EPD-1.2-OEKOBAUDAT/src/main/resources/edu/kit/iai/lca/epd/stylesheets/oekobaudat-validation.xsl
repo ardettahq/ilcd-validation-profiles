@@ -119,29 +119,44 @@
             </xsl:call-template>
         </xsl:if>
 
-        <!-- GWP-biogenic / carbon content cross-check disabled (OKW-206): without access to the product flow, the
-             warning would appear regardless of whether 'Carbon content (biogenic)' is declared there. Re-enable once
-             the flow can be looked up safely from the process.
-
-        EF 3.0: if A1-A3 GWP-biogenic != 0, warn about missing carbon content (product)
-        <xsl:if test="$complianceA2_EF30_declared!=0">
-            <xsl:call-template name="checkGWPBiogenicCarbonContent">
-                <xsl:with-param name="gwpBiogenicUUID" select="'2356e1ab-0185-4db5-86e5-16de51c7485c'"/>
-                <xsl:with-param name="complianceLabel" select="'EN15804+A2 EF3.0'"/>
-            </xsl:call-template>
-        </xsl:if>
-
-        EF 3.1: if A1-A3 GWP-biogenic != 0, warn about missing carbon content (product)
-        <xsl:if test="$complianceA2_EF31_declared!=0">
-            <xsl:call-template name="checkGWPBiogenicCarbonContent">
-                <xsl:with-param name="gwpBiogenicUUID" select="'a7ea186c-9749-11ed-a8fc-0242ac120002'"/>
-                <xsl:with-param name="complianceLabel" select="'EN15804+A2 EF3.1'"/>
-            </xsl:call-template>
-        </xsl:if>
-        -->
-
+        <!-- cross-checks with the product flow, which is looked up by UUID and version in the same validation run,
+             falling back to its latest version (requires ilcd-validation 3.1.0 or later) -->
         <xsl:if test="$datasetLookupAvailable">
-            <xsl:call-template name="checkReferenceQuantity"/>
+            <xsl:variable name="refExchange" select="/process:processDataSet/process:exchanges/process:exchange[@dataSetInternalID=/process:processDataSet/process:processInformation/process:quantitativeReference/process:referenceToReferenceFlow[1]]"/>
+            <xsl:variable name="refFlowReference" select="$refExchange/process:referenceToFlowDataSet"/>
+            <xsl:variable name="flow" select="document(concat('ilcd-dataset:flow/', $refFlowReference/@refObjectId, '/', $refFlowReference/@version))/flow:flowDataSet"/>
+
+            <!-- the flow is not available at all, e.g. when a single process is validated -->
+            <xsl:if test="not($flow) and string-length($refFlowReference/@refObjectId)!=0">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">The associated reference flow (UUID <xsl:value-of select="$refFlowReference/@refObjectId"/><xsl:if test="string-length($refFlowReference/@version)!=0">, version <xsl:value-of select="$refFlowReference/@version"/></xsl:if>) cannot be resolved, so the reference quantity (Bezugsgröße) and the biogenic carbon content cannot be checked.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+
+            <xsl:if test="$flow">
+                <xsl:call-template name="checkReferenceQuantity">
+                    <xsl:with-param name="refExchange" select="$refExchange"/>
+                    <xsl:with-param name="flow" select="$flow"/>
+                </xsl:call-template>
+
+                <!-- EF 3.0: if A1-A3 GWP-biogenic != 0, the product flow must declare its biogenic carbon content -->
+                <xsl:if test="$complianceA2_EF30_declared!=0">
+                    <xsl:call-template name="checkGWPBiogenicCarbonContent">
+                        <xsl:with-param name="gwpBiogenicUUID" select="'2356e1ab-0185-4db5-86e5-16de51c7485c'"/>
+                        <xsl:with-param name="complianceLabel" select="'EN15804+A2 EF3.0'"/>
+                        <xsl:with-param name="flow" select="$flow"/>
+                    </xsl:call-template>
+                </xsl:if>
+
+                <!-- EF 3.1: if A1-A3 GWP-biogenic != 0, the product flow must declare its biogenic carbon content -->
+                <xsl:if test="$complianceA2_EF31_declared!=0">
+                    <xsl:call-template name="checkGWPBiogenicCarbonContent">
+                        <xsl:with-param name="gwpBiogenicUUID" select="'a7ea186c-9749-11ed-a8fc-0242ac120002'"/>
+                        <xsl:with-param name="complianceLabel" select="'EN15804+A2 EF3.1'"/>
+                        <xsl:with-param name="flow" select="$flow"/>
+                    </xsl:call-template>
+                </xsl:if>
+            </xsl:if>
         </xsl:if>
 
         <xsl:apply-templates/>
@@ -258,19 +273,12 @@
 
 
     <!-- checks the reference quantity (Bezugsgröße) of a process: the product of the amount of the reference exchange
-         and the mean value of the reference flow property of the product flow. The product flow is looked up by UUID
-         and version in the same validation run, falling back to its latest version; if it is not available at all
-         (e.g. when a single process is validated), an error is raised. -->
+         and the mean value of the reference flow property of the product flow
+         arguments: refExchange - the reference exchange of the process
+                    flow        - the product flow dataset -->
     <xsl:template name="checkReferenceQuantity">
-        <xsl:variable name="refExchange" select="/process:processDataSet/process:exchanges/process:exchange[@dataSetInternalID=/process:processDataSet/process:processInformation/process:quantitativeReference/process:referenceToReferenceFlow[1]]"/>
-        <xsl:variable name="refFlowReference" select="$refExchange/process:referenceToFlowDataSet"/>
-        <xsl:variable name="flow" select="document(concat('ilcd-dataset:flow/', $refFlowReference/@refObjectId, '/', $refFlowReference/@version))/flow:flowDataSet"/>
-
-        <xsl:if test="not($flow) and string-length($refFlowReference/@refObjectId)!=0">
-            <xsl:call-template name="validationEvent">
-                <xsl:with-param name="message">The associated reference flow (UUID <xsl:value-of select="$refFlowReference/@refObjectId"/><xsl:if test="string-length($refFlowReference/@version)!=0">, version <xsl:value-of select="$refFlowReference/@version"/></xsl:if>) cannot be resolved, so the reference quantity (Bezugsgröße) cannot be checked.</xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
+        <xsl:param name="refExchange"/>
+        <xsl:param name="flow"/>
 
         <xsl:if test="$flow">
             <xsl:variable name="flowName" select="$flow/flow:flowInformation/flow:dataSetInformation/flow:name/flow:baseName[1]"/>
@@ -581,14 +589,23 @@
     <xsl:template match="*[local-name()='classificationInformation']" priority="1000"/>
 
 
+    <!-- warns if A1-A3 GWP-biogenic is a number other than 0 but the product flow doesn't declare the flow property
+         'Carbon content (biogenic)'
+         arguments: gwpBiogenicUUID - UUID of the GWP-biogenic indicator
+                    complianceLabel - compliance system, for the message
+                    flow            - the product flow dataset -->
     <xsl:template name="checkGWPBiogenicCarbonContent">
         <xsl:param name="gwpBiogenicUUID"/>
         <xsl:param name="complianceLabel"/>
+        <xsl:param name="flow"/>
 
-        <xsl:if test="count(/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$gwpBiogenicUUID]/common:other/epd:amount[(@epd:module='A1-A3' or @epd:module='A1' or @epd:module='A2' or @epd:module='A3') and string-length(text())!=0 and number(text())!=0]) &gt; 0">
+        <!-- only amounts that are numbers count, so e.g. 'ND' is ignored; NaN fails the self-equality test -->
+        <xsl:variable name="nonZeroAmounts" select="/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$gwpBiogenicUUID]/common:other/epd:amount[(@epd:module='A1-A3' or @epd:module='A1' or @epd:module='A2' or @epd:module='A3') and number(text())=number(text()) and number(text())!=0]"/>
+
+        <xsl:if test="$nonZeroAmounts and not($flow/flow:flowProperties/flow:flowProperty/flow:referenceToFlowPropertyDataSet[@refObjectId='62e503ce-544a-4599-b2ad-bcea15a7bf20'])">
             <xsl:call-template name="validationEvent">
                 <xsl:with-param name="type" select="'warning'"/>
-                <xsl:with-param name="message">A1-A3 GWP-biogenic is declared as non-zero (<xsl:value-of select="$complianceLabel"/>), but no carbon content (product) has been declared in the product flow dataset. Declare the material property 'carbon content (product)' in the associated product flow.</xsl:with-param>
+                <xsl:with-param name="message">A1-A3 GWP-biogenic is declared as non-zero (<xsl:value-of select="$complianceLabel"/>), but the product flow '<xsl:value-of select="$flow/flow:flowInformation/flow:dataSetInformation/flow:name/flow:baseName[1]"/>' does not declare the flow property 'Carbon content (biogenic)'. It may only be omitted if the mass of biogenic-carbon-containing materials in the product is less than 5 % of the mass of the product (EN 15804+A2, 7.2.4).</xsl:with-param>
             </xsl:call-template>
         </xsl:if>
     </xsl:template>
