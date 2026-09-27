@@ -5,6 +5,19 @@
                 xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:categories="http://lca.jrc.it/ILCD/Categories">
 
     <!-- Changes:
+    1.8
+        - route checkValue, checkDependency, check_hierarchy and determineReferenceType through the
+          validationEvent template, their messages previously lacked the "Validation error: " prefix
+          that every other check emits
+        - NOTE when migrating a profile to 1.8: check_hierarchy now supplies that prefix itself, so
+          drop the literal "Validation error: " from the messagePrefix passed in validate-categories.xsl
+
+    1.7
+        - add parameter 'messageSuffix' to checkPresence template
+
+    1.6
+        - refactor checkPresence template to emit only one error when missing declaration and nonEmpty is true
+        - add variable checkCategoryIds to control checking of category IDs
 
     1.5
         - add parameter nonEmptyStrict for checkPresence template to detect values like "-"
@@ -17,6 +30,11 @@
 
     1.2
         - add empty defaults for optional valueX parameters in checkValue template
+        - fix misc. warnings
+
+    1.1
+        - add 'nonEmpty' parameter to checkPresence template
+        - add template for checking LCIA results
         - fix misc. warnings
 
     -->
@@ -50,6 +68,7 @@
     <xsl:variable name="defaultLCIAMethodologiesFile" select="'ILCDLCIAMethodologies.xml'"/>
     <xsl:variable name="referenceLCIAMethodologiesFile" select="'ILCDLCIAMethodologies_Reference.xml'"/>
 
+    <xsl:variable name="checkCategoryIds" select="true()"/>
 
     <!-- Checks if an element matching the expression in $dependsOn is present, and outputs an appropriate message otherwise.  -->
     <xsl:template name="checkDependency">
@@ -58,10 +77,13 @@
         <xsl:param name="dependsOnDesc" select="local-name($dependsOn)"/>
         <xsl:param name="messagePrefix"/>
         <xsl:if test="count($dependsOn)=0">
-            <xsl:message><xsl:if test="$messagePrefix">
+            <xsl:call-template name="validationEvent">
+                <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
+                <xsl:with-param name="message"><xsl:if test="$messagePrefix">
                 <xsl:value-of select="$messagePrefix"/>
                 <xsl:text>: </xsl:text>
-            </xsl:if>If <xsl:value-of select="$elementDesc"/> is present, <xsl:value-of select="$dependsOnDesc"/> must be specified.</xsl:message>
+            </xsl:if>If <xsl:value-of select="$elementDesc"/> is present, <xsl:value-of select="$dependsOnDesc"/> must be specified.</xsl:with-param>
+            </xsl:call-template>
         </xsl:if>
     </xsl:template>
 
@@ -70,36 +92,41 @@
         <xsl:param name="element"/>
         <xsl:param name="elementDesc" select="local-name($element)"/>
         <xsl:param name="messagePrefix" select="''"/>
+        <xsl:param name="messageSuffix" select="''"/>
         <xsl:param name="suppressDefaultPrefix" select="'false'"/>
         <xsl:param name="nonEmpty" select="'false'"/>
         <xsl:param name="nonEmptyStrict" select="'false'"/>
         <xsl:param name="eventType" select="'error'"/>
 
-        <xsl:if test="$nonEmpty='true'">
-            <xsl:if test="string-length(normalize-space(string($element)))=0">
+        <xsl:choose>
+            <xsl:when test="count($element)=0">
                 <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="type" select="$eventType"/>
                     <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
-                    <xsl:with-param name="message"><xsl:if test="$suppressDefaultPrefix='false'">Element '</xsl:if> <xsl:value-of select="$elementDesc"/><xsl:if test="$suppressDefaultPrefix='false'">'</xsl:if> must be non-empty.</xsl:with-param>
+                    <xsl:with-param name="message"><xsl:if test="$suppressDefaultPrefix='false'">Element '</xsl:if> <xsl:value-of select="$elementDesc"/><xsl:if test="$suppressDefaultPrefix='false'">'</xsl:if> must be present.<xsl:value-of select="$messageSuffix"/></xsl:with-param>
                 </xsl:call-template>
-            </xsl:if>
-        </xsl:if>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:if test="$nonEmpty='true'">
+                    <xsl:if test="string-length(normalize-space(string($element)))=0">
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
+                            <xsl:with-param name="message"><xsl:if test="$suppressDefaultPrefix='false'">Element '</xsl:if> <xsl:value-of select="$elementDesc"/><xsl:if test="$suppressDefaultPrefix='false'">'</xsl:if> must be non-empty.</xsl:with-param>
+                        </xsl:call-template>
+                    </xsl:if>
+                </xsl:if>
 
-        <xsl:if test="$nonEmptyStrict='true'">
-            <xsl:if test="string-length(normalize-space(translate(string($element), '-_.,;:#+*!§$%/()=?', '')))=0">
-                <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
-                    <xsl:with-param name="message"><xsl:if test="$suppressDefaultPrefix='false'">Element '</xsl:if> <xsl:value-of select="$elementDesc"/><xsl:if test="$suppressDefaultPrefix='false'">'</xsl:if> must be non-empty.</xsl:with-param>
-                </xsl:call-template>
-            </xsl:if>
-        </xsl:if>
+                <xsl:if test="$nonEmptyStrict='true'">
+                    <xsl:if test="string-length(normalize-space(translate(string($element), '-_.,;:#+*!§$%/()=?', '')))=0">
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
+                            <xsl:with-param name="message"><xsl:if test="$suppressDefaultPrefix='false'">Element '</xsl:if> <xsl:value-of select="$elementDesc"/><xsl:if test="$suppressDefaultPrefix='false'">'</xsl:if> must be non-empty.</xsl:with-param>
+                        </xsl:call-template>
+                    </xsl:if>
+                </xsl:if>
+            </xsl:otherwise>
+        </xsl:choose>
 
-        <xsl:if test="count($element)=0">
-            <xsl:call-template name="validationEvent">
-                <xsl:with-param name="type" select="$eventType"/>
-                <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
-                <xsl:with-param name="message"><xsl:if test="$suppressDefaultPrefix='false'">Element '</xsl:if> <xsl:value-of select="$elementDesc"/><xsl:if test="$suppressDefaultPrefix='false'">'</xsl:if> must be present.</xsl:with-param>
-            </xsl:call-template>
-        </xsl:if>
     </xsl:template>
 
 
@@ -131,13 +158,16 @@
         <xsl:param name="elementDesc" select="local-name($element)"/>
         <xsl:param name="messagePrefix"/>
         <xsl:if test="not($element=$value1) and not($element=$value2) and not($element=$value3) and not($element=$value4) and not($element=$value5)">
-            <xsl:message><xsl:if test="$messagePrefix">
+            <xsl:call-template name="validationEvent">
+                <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
+                <xsl:with-param name="message"><xsl:if test="$messagePrefix">
                 <xsl:value-of select="$messagePrefix"/>
                 <xsl:text>: </xsl:text>
             </xsl:if>Value of <xsl:value-of select="$elementDesc"/> must be "<xsl:value-of select="$value1"/>"<xsl:if test="not($value2='')"> or "<xsl:value-of select="$value2"
             />"</xsl:if><xsl:if test="not($value3='')"> or "<xsl:value-of select="$value3"/>"</xsl:if><xsl:if test="not($value4='')"> or "<xsl:value-of select="$value4"
             />"</xsl:if><xsl:if test="not($value5='')"> or "<xsl:value-of select="$value5"
-            />"</xsl:if>.</xsl:message>
+            />"</xsl:if>.</xsl:with-param>
+            </xsl:call-template>
         </xsl:if>
     </xsl:template>
 
@@ -219,7 +249,9 @@
             <xsl:when test="count($category_list) &gt; 0">
                 <xsl:choose>
                     <xsl:when test="count($first)=0">
-                        <xsl:message><xsl:if test="$messagePrefix">
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
+                            <xsl:with-param name="message"><xsl:if test="$messagePrefix">
                             <xsl:value-of select="$messagePrefix"/>
                             <xsl:text>: </xsl:text>
                         </xsl:if>Attribute 'level' has wrong value (expected: level=<xsl:value-of select="$level"/>, found level=<xsl:value-of select="$category_list[1]/@level"
@@ -228,12 +260,14 @@
                                 <xsl:text>(</xsl:text>
                                 <xsl:value-of select="$messageSuffix"/>
                                 <xsl:text>)</xsl:text>
-                            </xsl:if></xsl:message>
+                            </xsl:if></xsl:with-param>
+                        </xsl:call-template>
                     </xsl:when>
 
                     <xsl:when test="count($tree_node)=0">
-                        <xsl:message>
-                            <xsl:if test="$messagePrefix">
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
+                            <xsl:with-param name="message"><xsl:if test="$messagePrefix">
                                 <xsl:value-of select="$messagePrefix"/>
                                 <xsl:text>: </xsl:text>
                             </xsl:if>
@@ -244,14 +278,16 @@
                             <xsl:if test="$messageSuffix">
                                 <xsl:value-of select="$messageSuffix"/>
                             </xsl:if>
-                        </xsl:message>
+                        </xsl:with-param>
+                        </xsl:call-template>
                     </xsl:when>
                 </xsl:choose>
 
                 <!-- check whether declared category ID is correct -->
-                <xsl:if test="$catId!='' and string($categoryFromId)!=string($category_list)">
-                    <xsl:message>
-                        <xsl:if test="$messagePrefix">
+                <xsl:if test="$checkCategoryIds='true' and $catId!='' and string($categoryFromId)!=string($category_list)">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
+                        <xsl:with-param name="message"><xsl:if test="$messagePrefix">
                             <xsl:value-of select="$messagePrefix"/>
                             <xsl:text>: </xsl:text>
                         </xsl:if>
@@ -259,7 +295,8 @@
                         <xsl:if test="$messageSuffix">
                             <xsl:value-of select="$messageSuffix"/>
                         </xsl:if>
-                    </xsl:message>
+                    </xsl:with-param>
+                    </xsl:call-template>
                 </xsl:if>
 
                 <xsl:call-template name="check_hierarchy">
@@ -347,7 +384,10 @@
                         </xsl:call-template>
                     </xsl:when>
                     <xsl:otherwise>
-                        <xsl:message>ERROR: Could not determine dataset type for document with root element <xsl:value-of select="local-name(/*)"/></xsl:message>
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="fancyMessages" select="string($fancyMessages)"/>
+                            <xsl:with-param name="message">Could not determine dataset type for document with root element <xsl:value-of select="local-name(/*)"/></xsl:with-param>
+                        </xsl:call-template>
                     </xsl:otherwise>
                 </xsl:choose>
             </xsl:otherwise>

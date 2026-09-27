@@ -104,8 +104,8 @@
         <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"></LCIAIndicator>
         <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"></LCIAIndicator>
         <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"></LCIAIndicator>
-        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
-        <LCIAIndicator name="HTP-nc" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="01.01.000" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
+        <LCIAIndicator name="HTP-nc" uuid="7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8" version="01.00.000" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"></LCIAIndicator>
         <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"></LCIAIndicator>
         <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"></LCIAIndicator>
         <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"></LCIAIndicator>

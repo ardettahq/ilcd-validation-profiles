@@ -20,10 +20,10 @@
 
     <xsl:variable name="A1LCIAIndicatorsLiteral">
         <LCIAIndicator name="AP" uuid="b4274add-93b7-4905-a5e4-2e878c4e4216" version="" unit="bc50c624-a9bc-45b1-a9b0-e6b10d00476f"/>
-        <LCIAIndicator name="GWP" uuid="77e416eb-a363-4258-a04e-171d843a6460" version="" unit="77e416eb-a363-4258-a04e-171d843a6460" negativeAllowed="true"/>
-        <LCIAIndicator name="EP" uuid="f58827d0-b407-4ec6-be75-8b69efb98a0f" version="" unit="f58827d0-b407-4ec6-be75-8b69efb98a0f"/>
-        <LCIAIndicator name="ODP" uuid="06dcd26f-025f-401a-a7c1-5e457eb54637" version="" unit="06dcd26f-025f-401a-a7c1-5e457eb54637"/>
-        <LCIAIndicator name="POCP" uuid="f58827d0-b407-4ec6-be75-8b69efb98a0f" version="" unit="f58827d0-b407-4ec6-be75-8b69efb98a0f" negativeAllowed="true"/>
+        <LCIAIndicator name="GWP" uuid="77e416eb-a363-4258-a04e-171d843a6460" version="" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" negativeAllowed="true"/>
+        <LCIAIndicator name="EP" uuid="f58827d0-b407-4ec6-be75-8b69efb98a0f" version="" unit="67b5401d-873c-485f-bcf3-6ae83b918822"/>
+        <LCIAIndicator name="ODP" uuid="06dcd26f-025f-401a-a7c1-5e457eb54637" version="" unit="88054749-b0a6-47ea-a82b-dc5b29326512"/>
+        <LCIAIndicator name="POCP" uuid="1e84a202-dae6-42aa-9e9d-71ea48b8be00" version="" unit="01c26c17-9a76-406e-8295-f17b55fd909e" negativeAllowed="true"/>
         <LCIAIndicator name="ADPE" uuid="f7c73bb9-ab1a-4249-9c6d-379a0de6f67e" version="" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"/>
         <LCIAIndicator name="ADPF" uuid="804ebcdf-309d-4098-8ed8-fdaf2f389981" version="" unit="93a60a57-a3c8-11da-a746-0800200c9a66"/>
     </xsl:variable>
@@ -61,8 +61,8 @@
         <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"/>
         <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"/>
         <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"/>
-        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
-        <LCIAIndicator name="HTP-nc" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
+        <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="01.01.000" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
+        <LCIAIndicator name="HTP-nc" uuid="7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8" version="01.00.000" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
         <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"/>
         <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"/>
         <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"/>
@@ -175,15 +175,20 @@
 
         <xsl:for-each select="$indicatorsList">
             <xsl:variable name="currentIndicatorUUID" select="./@uuid"/>
-            <xsl:variable name="countA1toA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1-A3' and string-length(text())!=0])"/>
-            <xsl:variable name="countA1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1' and string-length(text())!=0])"/>
-            <xsl:variable name="countA2" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A2' and string-length(text())!=0])"/>
-            <xsl:variable name="countA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A3' and string-length(text())!=0])"/>
-            <xsl:variable name="countC1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C1' and string-length(text())!=0])"/>
-            <xsl:variable name="countC2" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C2' and string-length(text())!=0])"/>
-            <xsl:variable name="countC3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C3' and string-length(text())!=0])"/>
-            <xsl:variable name="countC4" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C4' and string-length(text())!=0])"/>
-            <xsl:variable name="countD" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='D' and string-length(text())!=0])"/>
+            <!-- collect this indicator's amounts once, the per-module counts then filter that node-set -->
+            <!-- a module counts as declared only if it carries a usable value, i.e. one that parses as a number;
+                 number(x)=number(x) is false for NaN and thus covers empty and whitespace-only amounts as well.
+                 whether an amount is well-formed at all is not checked here, that is the generic profile's rule -->
+            <xsl:variable name="amounts" select="$originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount"/>
+            <xsl:variable name="countA1toA3" select="count($amounts[@epd:module='A1-A3' and number(text())=number(text())])"/>
+            <xsl:variable name="countA1" select="count($amounts[@epd:module='A1' and number(text())=number(text())])"/>
+            <xsl:variable name="countA2" select="count($amounts[@epd:module='A2' and number(text())=number(text())])"/>
+            <xsl:variable name="countA3" select="count($amounts[@epd:module='A3' and number(text())=number(text())])"/>
+            <xsl:variable name="countC1" select="count($amounts[@epd:module='C1' and number(text())=number(text())])"/>
+            <xsl:variable name="countC2" select="count($amounts[@epd:module='C2' and number(text())=number(text())])"/>
+            <xsl:variable name="countC3" select="count($amounts[@epd:module='C3' and number(text())=number(text())])"/>
+            <xsl:variable name="countC4" select="count($amounts[@epd:module='C4' and number(text())=number(text())])"/>
+            <xsl:variable name="countD" select="count($amounts[@epd:module='D' and number(text())=number(text())])"/>
 
             <!-- make an exception for generic datasets in specific OEKOBAUDAT categories that only model usage, EoL, energy&transport services
                  as well as EN15804+A1 -->
@@ -222,7 +227,7 @@
             <xsl:if test="$makeException='false' and $countA1toA3=0 and ($countA1 + $countA2 + $countA3 != 3)">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">
-                        <xsl:text>Mandatory module A1-A3 (or A1, A2, A3) is not declared for indicator </xsl:text>
+                        <xsl:text>No usable value is declared for mandatory module A1-A3 (or A1, A2, A3) for indicator </xsl:text>
                         <xsl:value-of select="./@name"/>
                         <xsl:text> (</xsl:text>
                         <xsl:value-of select="$checkingFor"/>
@@ -284,9 +289,9 @@
             <xsl:call-template name="validationEvent">
                 <xsl:with-param name="type" select="$type"/>
                 <xsl:with-param name="message">
-                    <xsl:text>Module </xsl:text>
+                    <xsl:text>No usable value is declared for module </xsl:text>
                     <xsl:value-of select="$moduleName"/>
-                    <xsl:text> is not declared for indicator </xsl:text>
+                    <xsl:text> for indicator </xsl:text>
                     <xsl:value-of select="$indicatorName"/>
                     <xsl:text> (</xsl:text>
                     <xsl:value-of select="$checkingFor"/>
@@ -329,11 +334,12 @@
             <xsl:variable name="expectedIndicatorVersion" select="./@version"/>
             <xsl:variable name="expectedIndicatorName" select="./@name"/>
             <xsl:variable name="expectedIndicatorNegativeAllowed" select="./@negativeAllowed"/>
-            <xsl:variable name="count" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$expectedIndicatorUUID]/common:other/epd:amount[string-length(text())!=0])"/>
+            <!-- an indicator counts as declared only if at least one of its amounts carries a usable value -->
+            <xsl:variable name="count" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$expectedIndicatorUUID]/common:other/epd:amount[number(text())=number(text())])"/>
 
             <xsl:if test="$count=0">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">Mandatory LCIA indicator <xsl:value-of select="$expectedIndicatorName"/> is not declared (<xsl:value-of select="$expectedIndicatorUUID"/>, <xsl:value-of select="$checkingFor"/>).</xsl:with-param>
+                    <xsl:with-param name="message">No usable value is declared for mandatory LCIA indicator <xsl:value-of select="$expectedIndicatorName"/> (<xsl:value-of select="$expectedIndicatorUUID"/>, <xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
 

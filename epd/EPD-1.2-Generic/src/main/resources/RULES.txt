@@ -1,3 +1,13 @@
+1.2.0
+
+- The presence of the reference flow in section quantitative reference is no longer reported twice.
+- A wrong value for the subtype of a dataset is now reported as "subtype of dataset" instead of "type of dataset".
+- A missing declaration is no longer reported both as missing and as empty, through the upgrade to common-1.8.
+- A wrong value reported by checkValue now carries the same "Validation error: " prefix as every other check.
+- Check that meanAmount, resultingAmount, minimumAmount and maximumAmount on exchanges and meanAmount
+  on LCIA results hold a parseable number, previously only the amount on the reference flow was checked.
+
+
 1.1.0
 
 - Check for valid amount on results in process datasets.

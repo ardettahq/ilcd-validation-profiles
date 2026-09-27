@@ -6,6 +6,15 @@
 
     <!-- Changes:
 
+    1.7
+        - import common-1.7
+        - split the reference match pattern across three templates, the single pattern used 121 XPath
+          operators and exceeded the limit of 100 imposed by FEATURE_SECURE_PROCESSING on recent JDKs
+        - remove duplicate entry for referenceToPrecedingDataSetVersion
+
+    1.6
+        - import common-1.6
+
     1.5
         - import common-1.5
 
@@ -18,11 +27,14 @@
 
     -->
 
-    <xsl:import href="common-1.5.xsl"/>
+    <xsl:import href="common-1.7.xsl"/>
 
     <xsl:variable name="referenceTypes" select="document('reference_types-1.0.xml')/referenceTypes"/>
 
     <!-- check references -->
+    <!-- the element names are spread over three templates on purpose, all delegating to checkReference.
+         one combined pattern exceeds the XPath operator limit enforced by FEATURE_SECURE_PROCESSING,
+         so keep any newly added name in whichever group is smallest rather than growing a single pattern -->
     <xsl:template
             match="*[local-name()='referenceToCommissioner'
         or local-name()='referenceToComplementingProcess'
@@ -36,8 +48,13 @@
         or local-name()='referenceToDataSource'
         or local-name()='referenceToDiagram'
         or local-name()='referenceToEntitiesWithExclusiveAccess'
-        or local-name()='referenceToExternalDocumentation'
-        or local-name()='referenceToFlowDataSet'
+        or local-name()='referenceToExternalDocumentation']">
+
+        <xsl:call-template name="checkReference"/>
+    </xsl:template>
+
+    <xsl:template
+            match="*[local-name()='referenceToFlowDataSet'
         or local-name()='referenceToFlowPropertyDataSet'
         or local-name()='referenceToIncludedProcesses'
         or local-name()='referenceToIncludedSubMethods'
@@ -49,9 +66,13 @@
         or local-name()='referenceToOwnershipOfDataSet'
         or local-name()='referenceToPersonOrEntityEnteringTheData'
         or local-name()='referenceToPersonOrEntityGeneratingTheDataSet'
-        or local-name()='referenceToPrecedingDataSetVersion'
-        or local-name()='referenceToPrecedingDataSetVersion'
-        or local-name()='referenceToProcess'
+        or local-name()='referenceToPrecedingDataSetVersion']">
+
+        <xsl:call-template name="checkReference"/>
+    </xsl:template>
+
+    <xsl:template
+            match="*[local-name()='referenceToProcess'
         or local-name()='referenceToPublisher'
         or local-name()='referenceToReferenceUnitGroup'
         or local-name()='referenceToRegistrationAuthority'
