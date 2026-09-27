@@ -3,6 +3,8 @@
 - A mandatory module or indicator counts as declared only if its amount holds a value that parses as a number.
   Empty, whitespace-only and unparseable amounts (e.g. "ND") no longer satisfy it. Whether an amount is well-formed
   at all remains a rule of the generic profile.
+- Under EN15804+A1, POCP (1e84a202-dae6-42aa-9e9d-71ea48b8be00) is now actually required. Previously the check
+  looked for EP instead, so a missing POCP was not reported.
 
 
 3.0.0

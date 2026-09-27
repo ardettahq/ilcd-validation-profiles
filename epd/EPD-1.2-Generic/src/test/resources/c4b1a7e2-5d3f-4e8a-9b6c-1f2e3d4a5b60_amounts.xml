@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Test dataset for checkNumericAmounts (EPD-1.2-Generic 1.2.0).
+
+    Every amount typed as common:Real must hold a parseable number. The dataset is otherwise complete, so
+    only the following messages are expected:
+
+    Validation error: Value 'ND' declared for meanAmount in exchange with dataSetInternalID '1' is not a valid number.
+    Validation error: Value '' declared for resultingAmount in exchange with dataSetInternalID '1' is not a valid number.
+    Validation error: Value 'INF' declared for maximumAmount in exchange with dataSetInternalID '1' is not a valid number.
+    Validation error: Value 'abc' declared for meanAmount in LCIA result for indicator '77e416eb-a363-4258-a04e-171d843a6460' is not a valid number.
+
+    Must NOT be reported:
+    - meanAmount '1' on the reference flow (exchange 0), which also must not trigger the reference flow presence check
+    - minimumAmount '1.2E-9' in exchange 1 (exponent notation)
+    - meanAmount '-3e5' in exchange 2 and ' 2 ' (surrounding whitespace) in exchange 3
+    - exchange 3 has no resultingAmount at all, absent elements are not an error
+    - meanAmount '4.5E-7' on the LCIA result for ODP
+
+    This dataset is deliberately not schema-valid, the amounts above are typed as xs:double in the schema.
+-->
+<processDataSet xmlns="http://lca.jrc.it/ILCD/Process" xmlns:common="http://lca.jrc.it/ILCD/Common"
+                xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019"
+                version="1.1" epd2:epd-version="1.2">
+    <processInformation>
+        <dataSetInformation>
+            <common:UUID>c4b1a7e2-5d3f-4e8a-9b6c-1f2e3d4a5b60</common:UUID>
+            <name>
+                <baseName xml:lang="en">Amount validation test product</baseName>
+            </name>
+        </dataSetInformation>
+        <quantitativeReference type="Reference flow(s)">
+            <referenceToReferenceFlow>0</referenceToReferenceFlow>
+        </quantitativeReference>
+        <time>
+            <common:referenceYear>2026</common:referenceYear>
+            <common:dataSetValidUntil>2031</common:dataSetValidUntil>
+        </time>
+        <geography>
+            <locationOfOperationSupplyOrProduction location="DE"/>
+        </geography>
+    </processInformation>
+    <modellingAndValidation>
+        <LCIMethodAndAllocation>
+            <typeOfDataSet>EPD</typeOfDataSet>
+            <common:other>
+                <epd:subType>generic dataset</epd:subType>
+            </common:other>
+        </LCIMethodAndAllocation>
+        <dataSourcesTreatmentAndRepresentativeness>
+            <referenceToDataSource type="source data set" refObjectId="28d74cc0-db8b-4d7e-bc44-5f6d56ce0c4a" version="01.00.000" uri="../sources/28d74cc0-db8b-4d7e-bc44-5f6d56ce0c4a.xml">
+                <common:shortDescription xml:lang="en">background database</common:shortDescription>
+            </referenceToDataSource>
+        </dataSourcesTreatmentAndRepresentativeness>
+        <validation>
+            <review type="Independent external review">
+                <common:referenceToNameOfReviewerAndInstitution type="contact data set" refObjectId="bf6d4f3a-0f56-4f0e-9d4e-7a1f0a1a6f10" version="01.00.000" uri="../contacts/bf6d4f3a-0f56-4f0e-9d4e-7a1f0a1a6f10.xml">
+                    <common:shortDescription xml:lang="en">reviewer</common:shortDescription>
+                </common:referenceToNameOfReviewerAndInstitution>
+            </review>
+        </validation>
+    </modellingAndValidation>
+    <administrativeInformation>
+        <dataEntryBy>
+            <common:referenceToDataSetFormat type="source data set" refObjectId="a97a0155-0234-4b87-b4ce-a45da52f2a40" version="03.00.003" uri="../sources/a97a0155-0234-4b87-b4ce-a45da52f2a40.xml">
+                <common:shortDescription xml:lang="en">ILCD format</common:shortDescription>
+            </common:referenceToDataSetFormat>
+            <common:referenceToDataSetFormat type="source data set" refObjectId="a29449fd-aa2f-4de8-b5d7-4b06b43c6fde" version="01.00.000" uri="../sources/a29449fd-aa2f-4de8-b5d7-4b06b43c6fde.xml">
+                <common:shortDescription xml:lang="en">EPD Data Format Extensions v1.2</common:shortDescription>
+            </common:referenceToDataSetFormat>
+        </dataEntryBy>
+        <publicationAndOwnership>
+            <common:dataSetVersion>00.01.000</common:dataSetVersion>
+            <common:referenceToRegistrationAuthority type="contact data set" refObjectId="bf6d4f3a-0f56-4f0e-9d4e-7a1f0a1a6f10" version="01.00.000" uri="../contacts/bf6d4f3a-0f56-4f0e-9d4e-7a1f0a1a6f10.xml">
+                <common:shortDescription xml:lang="en">program operator</common:shortDescription>
+            </common:referenceToRegistrationAuthority>
+            <common:referenceToOwnershipOfDataSet type="contact data set" refObjectId="bf6d4f3a-0f56-4f0e-9d4e-7a1f0a1a6f10" version="01.00.000" uri="../contacts/bf6d4f3a-0f56-4f0e-9d4e-7a1f0a1a6f10.xml">
+                <common:shortDescription xml:lang="en">owner</common:shortDescription>
+            </common:referenceToOwnershipOfDataSet>
+        </publicationAndOwnership>
+    </administrativeInformation>
+    <exchanges>
+        <!-- reference flow, valid -->
+        <exchange dataSetInternalID="0">
+            <referenceToFlowDataSet type="flow data set" refObjectId="5c0b1f5e-3b9d-4c7e-8a7a-0d1f6c3e2b10" version="01.00.000" uri="../flows/5c0b1f5e-3b9d-4c7e-8a7a-0d1f6c3e2b10.xml">
+                <common:shortDescription xml:lang="en">test product</common:shortDescription>
+            </referenceToFlowDataSet>
+            <exchangeDirection>Output</exchangeDirection>
+            <meanAmount>1</meanAmount>
+            <resultingAmount>1</resultingAmount>
+        </exchange>
+        <!-- 'ND', '' and 'INF' are errors, '1.2E-9' is fine -->
+        <exchange dataSetInternalID="1">
+            <referenceToFlowDataSet type="flow data set" refObjectId="20f32be5-0398-4288-9b6d-accddd195317" version="01.00.000" uri="../flows/20f32be5-0398-4288-9b6d-accddd195317.xml">
+                <common:shortDescription xml:lang="en">PERE</common:shortDescription>
+            </referenceToFlowDataSet>
+            <exchangeDirection>Input</exchangeDirection>
+            <meanAmount>ND</meanAmount>
+            <resultingAmount></resultingAmount>
+            <minimumAmount>1.2E-9</minimumAmount>
+            <maximumAmount>INF</maximumAmount>
+            <common:other>
+                <epd:amount epd:module="A1-A3">1.5</epd:amount>
+            </common:other>
+        </exchange>
+        <!-- negative number in exponent notation, fine -->
+        <exchange dataSetInternalID="2">
+            <referenceToFlowDataSet type="flow data set" refObjectId="fb3ec0de-548d-4508-aea5-00b73bf6f702" version="01.00.000" uri="../flows/fb3ec0de-548d-4508-aea5-00b73bf6f702.xml">
+                <common:shortDescription xml:lang="en">PERM</common:shortDescription>
+            </referenceToFlowDataSet>
+            <exchangeDirection>Input</exchangeDirection>
+            <meanAmount>-3e5</meanAmount>
+            <resultingAmount>-3e5</resultingAmount>
+        </exchange>
+        <!-- surrounding whitespace, fine; resultingAmount absent, fine -->
+        <exchange dataSetInternalID="3">
+            <referenceToFlowDataSet type="flow data set" refObjectId="53f97275-fa8a-4cdd-9024-65936002acd0" version="01.00.000" uri="../flows/53f97275-fa8a-4cdd-9024-65936002acd0.xml">
+                <common:shortDescription xml:lang="en">PERT</common:shortDescription>
+            </referenceToFlowDataSet>
+            <exchangeDirection>Input</exchangeDirection>
+            <meanAmount> 2 </meanAmount>
+        </exchange>
+    </exchanges>
+    <LCIAResults>
+        <!-- 'abc' is an error -->
+        <LCIAResult>
+            <referenceToLCIAMethodDataSet type="LCIA method data set" refObjectId="77e416eb-a363-4258-a04e-171d843a6460" version="01.00.000" uri="../lciamethods/77e416eb-a363-4258-a04e-171d843a6460.xml">
+                <common:shortDescription xml:lang="en">GWP</common:shortDescription>
+            </referenceToLCIAMethodDataSet>
+            <meanAmount>abc</meanAmount>
+            <common:other>
+                <epd:amount epd:module="A1-A3">1.0</epd:amount>
+            </common:other>
+        </LCIAResult>
+        <!-- exponent notation, fine -->
+        <LCIAResult>
+            <referenceToLCIAMethodDataSet type="LCIA method data set" refObjectId="06dcd26f-025f-401a-a7c1-5e457eb54637" version="01.00.000" uri="../lciamethods/06dcd26f-025f-401a-a7c1-5e457eb54637.xml">
+                <common:shortDescription xml:lang="en">ODP</common:shortDescription>
+            </referenceToLCIAMethodDataSet>
+            <meanAmount>4.5E-7</meanAmount>
+            <common:other>
+                <epd:amount epd:module="A1-A3">4.5E-7</epd:amount>
+            </common:other>
+        </LCIAResult>
+    </LCIAResults>
+</processDataSet>
