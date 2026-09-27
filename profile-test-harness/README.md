@@ -15,7 +15,7 @@ it:
 
 ```xml
 <properties>
-    <ilcd-validation.version>3.1.0-SNAPSHOT</ilcd-validation.version>
+    <ilcd-validation.version>3.1.0</ilcd-validation.version>
 </properties>
 ```
 
