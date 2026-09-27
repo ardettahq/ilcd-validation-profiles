@@ -1,3 +1,9 @@
+## Tests
+
+Profile modules inheriting from `validation-profiles` 1.0.6 or later run tests against their built profile jar with
+ilcd-validation during `mvn verify` / `mvn install`: tests for all modules, and scenarios (datasets with the expected
+messages in their header) in each module's `src/test/resources`. See `profile-test-harness/README.md`.
+
 ## Release
 
 To release a new version of a profile, change directory to the profile project.
@@ -38,7 +44,11 @@ To release only the parent POM, use the `-N` option:
 `mvn -N clean release:prepare`
 `mvn -N release:perform -P release-parent-only`
 
-and then set the parent version in all profile modules with
+If the parent refers to a snapshot of `profile-test-harness` (property `profile-test-harness.version`), release the
+harness first (`mvn release:prepare` and `mvn release:perform` in `profile-test-harness`), set the property to the
+released version, and then release the parent.
+
+Then set the parent version in all profile modules with
 
 `mvn versions:update-parent -DparentVersion=1.0.4`
 

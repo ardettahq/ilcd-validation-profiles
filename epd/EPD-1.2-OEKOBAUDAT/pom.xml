@@ -9,9 +9,14 @@
     <parent>
         <groupId>com.okworx.ilcd.validation.profiles</groupId>
         <artifactId>validation-profiles</artifactId>
-        <version>1.0.5</version>
+        <version>1.0.6-SNAPSHOT</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
+
+    <properties>
+        <!-- the process / product flow cross-checks need the dataset lookup -->
+        <ilcd-validation.version>3.1.0-SNAPSHOT</ilcd-validation.version>
+    </properties>
 
     <build>
         <plugins>
