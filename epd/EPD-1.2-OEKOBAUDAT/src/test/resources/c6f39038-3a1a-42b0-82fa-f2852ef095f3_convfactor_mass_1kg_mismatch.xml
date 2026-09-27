@@ -7,7 +7,7 @@
 
     The dataset is otherwise complete, so only the following message is expected:
 
-    Validation error: Reference flow property is 'Mass' (1 kg), so the value of the material property 'conversion factor to 1 kg' (1.01) must be 1.
+    Validation error: Reference flow property is 'Mass' (kg), so the value of the material property 'conversion factor to 1 kg' (1.01) must be 1.
 -->
 <f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">
    <f:flowInformation>
