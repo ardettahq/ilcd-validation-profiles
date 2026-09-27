@@ -1,3 +1,24 @@
+## 3.10.0
+
+- Keep the reference match pattern within the XPath operator limit imposed by FEATURE_SECURE_PROCESSING, so the
+  profile compiles on recent JDKs without raising jdk.xml.xpathExprOpLimit (via EPD-1.2-Generic profile).
+- Check that every amount typed as common:Real holds a parseable number: meanAmount, resultingAmount,
+  minimumAmount and maximumAmount on exchanges, and meanAmount on LCIA results. Previously only the
+  amount on the reference flow was checked. The numeric part of that reference flow check has been
+  removed in favour of the general one, so its value is no longer reported twice, while the
+  requirement that the reference product has an amount at all stays where it was (via EPD-1.2-Generic profile).
+- Remove the duplicated presence check for the reference flow in section quantitative reference,
+  which reported the same error twice (via EPD-1.2-Generic profile).
+- Label the subtype check as "subtype of dataset" rather than "type of dataset" (via EPD-1.2-Generic profile).
+- A mandatory module or indicator counts as declared only if its amount holds a value that parses as a number.
+  Empty, whitespace-only and unparseable amounts (e.g. "ND") no longer satisfy it.
+- Fix the EN15804+A1 indicator list: POCP was declared with the UUID of EP (f58827d0-b407-4ec6-be75-8b69efb98a0f)
+  instead of 1e84a202-dae6-42aa-9e9d-71ea48b8be00 (via EPD-1.2-15804 profile).
+- Fix the EN15804+A2 (EF 3.1) indicator list: HTP-c now has version 01.01.000 instead of its UUID, and HTP-nc
+  now has its own UUID 7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8 (version 01.00.000) instead of the one of HTP-c (via EPD-1.2-15804 profile).
+
+
+
 ## 3.9.0
 
 - Add check for valid amount on results in process datasets (via EPD-1.2-Generic profile).
