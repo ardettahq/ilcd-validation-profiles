@@ -175,15 +175,20 @@
 
         <xsl:for-each select="$indicatorsList">
             <xsl:variable name="currentIndicatorUUID" select="./@uuid"/>
-            <xsl:variable name="countA1toA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1-A3' and string-length(text())!=0])"/>
-            <xsl:variable name="countA1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A1' and string-length(text())!=0])"/>
-            <xsl:variable name="countA2" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A2' and string-length(text())!=0])"/>
-            <xsl:variable name="countA3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='A3' and string-length(text())!=0])"/>
-            <xsl:variable name="countC1" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C1' and string-length(text())!=0])"/>
-            <xsl:variable name="countC2" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C2' and string-length(text())!=0])"/>
-            <xsl:variable name="countC3" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C3' and string-length(text())!=0])"/>
-            <xsl:variable name="countC4" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='C4' and string-length(text())!=0])"/>
-            <xsl:variable name="countD" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount[@epd:module='D' and string-length(text())!=0])"/>
+            <!-- collect this indicator's amounts once, the per-module counts then filter that node-set -->
+            <!-- a module counts as declared only if it carries a usable value, i.e. one that parses as a number;
+                 number(x)=number(x) is false for NaN and thus covers empty and whitespace-only amounts as well.
+                 whether an amount is well-formed at all is not checked here, that is the generic profile's rule -->
+            <xsl:variable name="amounts" select="$originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$currentIndicatorUUID]/common:other/epd:amount"/>
+            <xsl:variable name="countA1toA3" select="count($amounts[@epd:module='A1-A3' and number(text())=number(text())])"/>
+            <xsl:variable name="countA1" select="count($amounts[@epd:module='A1' and number(text())=number(text())])"/>
+            <xsl:variable name="countA2" select="count($amounts[@epd:module='A2' and number(text())=number(text())])"/>
+            <xsl:variable name="countA3" select="count($amounts[@epd:module='A3' and number(text())=number(text())])"/>
+            <xsl:variable name="countC1" select="count($amounts[@epd:module='C1' and number(text())=number(text())])"/>
+            <xsl:variable name="countC2" select="count($amounts[@epd:module='C2' and number(text())=number(text())])"/>
+            <xsl:variable name="countC3" select="count($amounts[@epd:module='C3' and number(text())=number(text())])"/>
+            <xsl:variable name="countC4" select="count($amounts[@epd:module='C4' and number(text())=number(text())])"/>
+            <xsl:variable name="countD" select="count($amounts[@epd:module='D' and number(text())=number(text())])"/>
 
             <!-- make an exception for generic datasets in specific OEKOBAUDAT categories that only model usage, EoL, energy&transport services
                  as well as EN15804+A1 -->
@@ -222,7 +227,7 @@
             <xsl:if test="$makeException='false' and $countA1toA3=0 and ($countA1 + $countA2 + $countA3 != 3)">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">
-                        <xsl:text>Mandatory module A1-A3 (or A1, A2, A3) is not declared for indicator </xsl:text>
+                        <xsl:text>No usable value is declared for mandatory module A1-A3 (or A1, A2, A3) for indicator </xsl:text>
                         <xsl:value-of select="./@name"/>
                         <xsl:text> (</xsl:text>
                         <xsl:value-of select="$checkingFor"/>
@@ -284,9 +289,9 @@
             <xsl:call-template name="validationEvent">
                 <xsl:with-param name="type" select="$type"/>
                 <xsl:with-param name="message">
-                    <xsl:text>Module </xsl:text>
+                    <xsl:text>No usable value is declared for module </xsl:text>
                     <xsl:value-of select="$moduleName"/>
-                    <xsl:text> is not declared for indicator </xsl:text>
+                    <xsl:text> for indicator </xsl:text>
                     <xsl:value-of select="$indicatorName"/>
                     <xsl:text> (</xsl:text>
                     <xsl:value-of select="$checkingFor"/>
@@ -329,11 +334,12 @@
             <xsl:variable name="expectedIndicatorVersion" select="./@version"/>
             <xsl:variable name="expectedIndicatorName" select="./@name"/>
             <xsl:variable name="expectedIndicatorNegativeAllowed" select="./@negativeAllowed"/>
-            <xsl:variable name="count" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$expectedIndicatorUUID]/common:other/epd:amount[string-length(text())!=0])"/>
+            <!-- an indicator counts as declared only if at least one of its amounts carries a usable value -->
+            <xsl:variable name="count" select="count($originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult[process:referenceToLCIAMethodDataSet/@refObjectId=$expectedIndicatorUUID]/common:other/epd:amount[number(text())=number(text())])"/>
 
             <xsl:if test="$count=0">
                 <xsl:call-template name="validationEvent">
-                    <xsl:with-param name="message">Mandatory LCIA indicator <xsl:value-of select="$expectedIndicatorName"/> is not declared (<xsl:value-of select="$expectedIndicatorUUID"/>, <xsl:value-of select="$checkingFor"/>).</xsl:with-param>
+                    <xsl:with-param name="message">No usable value is declared for mandatory LCIA indicator <xsl:value-of select="$expectedIndicatorName"/> (<xsl:value-of select="$expectedIndicatorUUID"/>, <xsl:value-of select="$checkingFor"/>).</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
 

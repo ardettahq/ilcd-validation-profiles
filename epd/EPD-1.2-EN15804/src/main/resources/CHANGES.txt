@@ -1,3 +1,11 @@
+3.4.0
+
+- A mandatory module or indicator counts as declared only if its amount holds a value that parses as a number.
+  Empty, whitespace-only and unparseable amounts (e.g. "ND") no longer satisfy it.
+- Reword the missing module/indicator messages to "No usable value is declared for ..." accordingly.
+- Speed up checkMandatoryModules by collecting each indicator's amounts once instead of per module.
+
+
 3.3.0
 
 - Downgrade checks for missing C1-C4 and D to warnings.

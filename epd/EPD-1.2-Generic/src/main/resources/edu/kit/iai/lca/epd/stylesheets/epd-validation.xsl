@@ -6,8 +6,8 @@
                 xmlns:epd="http://www.iai.kit.edu/EPD/2013" xmlns:epd2="http://www.indata.network/EPD/2019"
                 xmlns:matml="http://www.matml.org/" xmlns:exslt="http://exslt.org/common">
 
-    <xsl:import href="validate-common-1.5.xsl"/>
-    <xsl:import href="validate-references-1.5.xsl"/>
+    <xsl:import href="validate-common-1.8.xsl"/>
+    <xsl:import href="validate-references-1.8.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
@@ -26,6 +26,7 @@
         <xsl:call-template name="checkEPD12Version"/>
         <xsl:call-template name="checkFieldsPresence"/>
         <xsl:call-template name="checkModules"/>
+        <xsl:call-template name="checkNumericAmounts"/>
         <xsl:call-template name="checkScenarios"/>
         <xsl:call-template name="checkBackgroundData"/>
     </xsl:template>
@@ -204,14 +205,17 @@
                 </xsl:otherwise>
             </xsl:choose>
 
+            <!-- the data for this property, looked up once -->
+            <xsl:variable name="propertyData" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]"/>
+
             <!-- make sure a value is declared -->
-            <xsl:if test="count($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index])=0">
+            <xsl:if test="count($propertyData)=0">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="type" select="'error'"/>
                     <xsl:with-param name="message">No value has been declared for material property '<xsl:value-of select="$name"/>'.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
-            <xsl:if test="string(number($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/text()))='NaN'">
+            <xsl:if test="string(number($propertyData/matml:Data/text()))='NaN'">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="type" select="'error'"/>
                     <xsl:with-param name="message">No valid number value has been declared for material property '<xsl:value-of select="$name"/>'.</xsl:with-param>
@@ -219,10 +223,10 @@
             </xsl:if>
 
             <!-- make sure a discrete value is declared -->
-            <xsl:if test="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/@format!='integer' and $matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/@format!='float'">
+            <xsl:if test="$propertyData/matml:Data/@format!='integer' and $propertyData/matml:Data/@format!='float'">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="type" select="'error'"/>
-                    <xsl:with-param name="message">A discrete integer or float value must be declared for material property '<xsl:value-of select="$name"/>', but format <xsl:value-of select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$index]/matml:Data/@format"/> is specified.</xsl:with-param>
+                    <xsl:with-param name="message">A discrete integer or float value must be declared for material property '<xsl:value-of select="$name"/>', but format <xsl:value-of select="$propertyData/matml:Data/@format"/> is specified.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
 
@@ -313,7 +317,10 @@
 
 
     <xsl:template name="checkModules">
-        <xsl:for-each select="//common:other/epd:amount">
+        <!-- every amount in the document, collected once and reused by the checks below -->
+        <xsl:variable name="amounts" select="//common:other/epd:amount"/>
+
+        <xsl:for-each select="$amounts">
             <xsl:variable name="module" select="concat('|', @epd:module, '|')"/>
             <!-- check module name -->
             <xsl:choose>
@@ -340,13 +347,32 @@
         </xsl:for-each>
 
         <!-- if D is declared, also C must be declared -->
-        <xsl:if test="count(//common:other//epd:amount[@epd:module='D' and count(preceding-sibling::epd:amount[starts-with(@epd:module,'C')])=0 and count(following-sibling::epd:amount[starts-with(@epd:module,'C')])=0])!=0">
+        <xsl:if test="count($amounts[@epd:module='D' and count(preceding-sibling::epd:amount[starts-with(@epd:module,'C')])=0 and count(following-sibling::epd:amount[starts-with(@epd:module,'C')])=0])!=0">
             <xsl:call-template name="validationEvent">
                 <xsl:with-param name="message">A value for module D has been declared for at least one indicator without declaring a value for module C, which is required in this case.</xsl:with-param>                            
             </xsl:call-template>
         </xsl:if>
     </xsl:template>
     
+    <!-- every amount typed as common:Real in the schema must hold a parseable number.
+         the schema types these as xs:double already, so this catches them when schema validation is
+         not run, and it also rejects INF and NaN, which are valid xs:double but useless as amounts.
+         an absent element is not an error here, all of them are optional in the schema, the reference
+         product is the one case where an amount is required and that is checked separately -->
+    <xsl:template name="checkNumericAmounts">
+        <xsl:for-each select="process:exchanges/process:exchange/process:meanAmount
+                            | process:exchanges/process:exchange/process:resultingAmount
+                            | process:exchanges/process:exchange/process:minimumAmount
+                            | process:exchanges/process:exchange/process:maximumAmount
+                            | process:LCIAResults/process:LCIAResult/process:meanAmount">
+            <xsl:if test="number(text())!=number(text())">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">Value '<xsl:value-of select="text()"/>' declared for <xsl:value-of select="local-name()"/><xsl:choose><xsl:when test="../@dataSetInternalID"> in exchange with dataSetInternalID '<xsl:value-of select="../@dataSetInternalID"/>'</xsl:when><xsl:when test="../process:referenceToLCIAMethodDataSet/@refObjectId"> in LCIA result for indicator '<xsl:value-of select="../process:referenceToLCIAMethodDataSet/@refObjectId"/>'</xsl:when></xsl:choose> is not a valid number.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:for-each>
+    </xsl:template>
+
     <xsl:template name="checkBackgroundData">
         <xsl:if test="count(/process:processDataSet/process:modellingAndValidation/process:dataSourcesTreatmentAndRepresentativeness/process:referenceToDataSource[@refObjectId='28d74cc0-db8b-4d7e-bc44-5f6d56ce0c4a' or @refObjectId='b497a91f-e14b-4b69-8f28-f50eb1576766' or @refObjectId='f3b3b3b4-4b3b-4b3b-4b3b-4b3b4b334b3b'])=0">
             <xsl:call-template name="validationEvent">
@@ -369,13 +395,13 @@
         <xsl:variable name="usedScenarios" select="process:exchanges/process:exchange/common:other/epd:amount[@epd:scenario]"/>
 
         <!--    1. scenarios declared in metadata section must be referenced in results  -->
-        <xsl:for-each select="exslt:node-set($declaredScenarios)/epd:scenario">
+        <xsl:for-each select="$declaredScenarios/epd:scenario">
             <xsl:variable name="declaredName" select="@epd:name"/>
 
 <!--            <xsl:message>DEBUG declared scenario: <xsl:value-of select="@epd:group"/> # <xsl:value-of select="@epd:name"/></xsl:message>-->
-<!--            <xsl:message>DEBUG <xsl:value-of select="count(exslt:node-set($usedScenarios)[@epd:scenario=$declaredName])"/></xsl:message>-->
+<!--            <xsl:message>DEBUG <xsl:value-of select="count($usedScenarios[@epd:scenario=$declaredName])"/></xsl:message>-->
 
-            <xsl:if test="count(exslt:node-set($usedScenarios)[@epd:scenario=$declaredName])=0">
+            <xsl:if test="count($usedScenarios[@epd:scenario=$declaredName])=0">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Scenario '<xsl:value-of select="$declaredName"/>' has been declared in metadata section but is never referenced.</xsl:with-param>
                 </xsl:call-template>
@@ -383,10 +409,10 @@
         </xsl:for-each>
 
         <!--    1. scenarios referenced results must have been declared in metadata section  -->
-        <xsl:for-each select="exslt:node-set($usedScenarios)">
+        <xsl:for-each select="$usedScenarios">
             <xsl:variable name="referencedName" select="@epd:scenario"/>
 
-            <xsl:if test="count(exslt:node-set($declaredScenarios)/epd:scenario[@epd:name=$referencedName])=0">
+            <xsl:if test="count($declaredScenarios/epd:scenario[@epd:name=$referencedName])=0">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">Scenario '<xsl:value-of select="$referencedName"/>' is referenced in results but has not been declared in metadata section.</xsl:with-param>
                 </xsl:call-template>
@@ -394,10 +420,10 @@
         </xsl:for-each>
 
         <!--    2. exactly one default scenario per group  -->
-        <xsl:for-each select="exslt:node-set($declaredScenarios)/epd:scenario/@epd:group">
+        <xsl:for-each select="$declaredScenarios/epd:scenario/@epd:group">
 <!--            <xsl:message>DEBUG checking scenario group <xsl:value-of select="."/></xsl:message>-->
             <xsl:variable name="declaredGroup" select="."/>
-            <xsl:variable name="defaultCount" select="count(exslt:node-set($declaredScenarios)/epd:scenario[@epd:group=$declaredGroup and @epd:default='true'])"/>
+            <xsl:variable name="defaultCount" select="count($declaredScenarios/epd:scenario[@epd:group=$declaredGroup and @epd:default='true'])"/>
             <xsl:choose>
                 <xsl:when test="$defaultCount = 0">
                     <xsl:call-template name="validationEvent">
@@ -412,10 +438,10 @@
             </xsl:choose>
         </xsl:for-each>
         <!--    2. now check for those w/o group attribute  -->
-        <xsl:for-each select="exslt:node-set($declaredScenarios)/epd:scenario[not(@epd:group)]">
+        <xsl:for-each select="$declaredScenarios/epd:scenario[not(@epd:group)]">
             <xsl:variable name="scenarioName" select="@epd:name"/>
 <!--            <xsl:message>DEBUG checking default scenario group for <xsl:value-of select="$scenarioName"/></xsl:message>-->
-            <xsl:variable name="defaultCount" select="count(exslt:node-set($declaredScenarios)/epd:scenario[not(@epd:group) and @epd:default='true'])"/>
+            <xsl:variable name="defaultCount" select="count($declaredScenarios/epd:scenario[not(@epd:group) and @epd:default='true'])"/>
             <xsl:choose>
                 <xsl:when test="$defaultCount = 0">
                     <xsl:call-template name="validationEvent">
@@ -454,36 +480,20 @@
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 
-        <!-- check for presence of amount on ref flow -->
+        <!-- check for presence of amount on ref flow.
+             whether the value parses as a number is checked for every amount by checkNumericAmounts,
+             so only the presence requirement, which is specific to the reference product, lives here -->
         <xsl:for-each select="process:processInformation/process:quantitativeReference/process:referenceToReferenceFlow">
 
             <xsl:variable name="refFlowID" select="number(.)"/>
             <xsl:variable name="meanAmount" select="/process:processDataSet/process:exchanges/process:exchange[@dataSetInternalID=$refFlowID]/process:meanAmount"/>
 
-            <xsl:choose>
-                <xsl:when test="not($meanAmount)">
-                    <!-- error, not existing -->
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">No amount declared for reference product with dataSetInternalID '<xsl:value-of select="$refFlowID"/>'.</xsl:with-param>
-                    </xsl:call-template>
-                </xsl:when>
-                <xsl:when test="number($meanAmount) = number($meanAmount)">
-                    <!-- we're good -->
-                </xsl:when>
-                <xsl:otherwise>
-                    <!-- error, not a valid number -->
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Value '<xsl:value-of select="$meanAmount"/>' declared for amount on reference product with dataSetInternalID '<xsl:value-of select="$refFlowID"/>' is not a valid number.</xsl:with-param>
-                    </xsl:call-template>
-                </xsl:otherwise>
-            </xsl:choose>
+            <xsl:if test="not($meanAmount)">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">No amount declared for reference product with dataSetInternalID '<xsl:value-of select="$refFlowID"/>'.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:if>
         </xsl:for-each>
-
-        <xsl:call-template name="checkPresence">
-            <xsl:with-param name="element" select="process:processInformation/process:quantitativeReference/process:referenceToReferenceFlow"/>
-            <xsl:with-param name="elementDesc" select="'reference to reference flow in section quantitative reference'"/>
-            <xsl:with-param name="messagePrefix"/>
-        </xsl:call-template>
 
         <xsl:call-template name="checkPresence">
             <xsl:with-param name="element" select="process:processInformation/process:time/common:referenceYear"/>
@@ -523,7 +533,7 @@
             <xsl:with-param name="value3" select="'average dataset'"/>
             <xsl:with-param name="value4" select="'specific dataset'"/>
             <xsl:with-param name="value5" select="'template dataset'"/>
-            <xsl:with-param name="elementDesc" select="'type of dataset'"/>
+            <xsl:with-param name="elementDesc" select="'subtype of dataset'"/>
             <xsl:with-param name="messagePrefix"/>
         </xsl:call-template>
 

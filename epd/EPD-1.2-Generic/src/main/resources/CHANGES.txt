@@ -1,3 +1,24 @@
+1.2.0
+
+- Upgrade to the common-1.8 stylesheet set. A missing declaration is no longer reported both as
+  missing and as empty, the messages of checkValue now carry the "Validation error: " prefix that
+  every other check emits, and validate-references-1.8 keeps the reference match pattern within the
+  XPath operator limit imposed by FEATURE_SECURE_PROCESSING, so the profile compiles on recent JDKs
+  without raising jdk.xml.xpathExprOpLimit.
+- Check that every amount typed as common:Real holds a parseable number: meanAmount, resultingAmount,
+  minimumAmount and maximumAmount on exchanges, and meanAmount on LCIA results. Previously only the
+  amount on the reference flow was checked. The numeric part of that reference flow check has been
+  removed in favour of the general one, so its value is no longer reported twice, while the
+  requirement that the reference product has an amount at all stays where it was.
+- Remove the duplicated presence check for the reference flow in section quantitative reference,
+  which reported the same error twice.
+- Label the subtype check as "subtype of dataset" rather than "type of dataset".
+- Look up the property data once per material property instead of four times.
+- Collect the amounts once in checkModules instead of scanning the document a second time for the
+  D without C check, which also aligns the two selectors that had drifted apart.
+- Drop the redundant exslt:node-set() calls in checkScenarios, both variables are node-sets already.
+
+
 1.1.0
 
 - Check for valid amount on results in process datasets.
