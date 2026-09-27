@@ -6,6 +6,10 @@
 
     <xsl:import href="validate-common-1.8.xsl"/>
 
+    <!-- set to true by ilcd-validation if datasets of the same validation run can be looked up by UUID
+         via document('ilcd-dataset:<type>/<uuid>') -->
+    <xsl:param name="datasetLookupAvailable" select="false()"/>
+
     <xsl:template match="/">
         <xsl:apply-templates/>
     </xsl:template>
@@ -136,6 +140,10 @@
         </xsl:if>
         -->
 
+        <xsl:if test="$datasetLookupAvailable">
+            <xsl:call-template name="checkReferenceQuantity"/>
+        </xsl:if>
+
         <xsl:apply-templates/>
     </xsl:template>
 
@@ -249,6 +257,70 @@
     </xsl:template>
 
 
+    <!-- checks the reference quantity (Bezugsgröße) of a process: the product of the amount of the reference exchange
+         and the mean value of the reference flow property of the product flow. The product flow is looked up by UUID
+         and version in the same validation run, falling back to its latest version; if it is not available at all
+         (e.g. when a single process is validated), an error is raised. -->
+    <xsl:template name="checkReferenceQuantity">
+        <xsl:variable name="refExchange" select="/process:processDataSet/process:exchanges/process:exchange[@dataSetInternalID=/process:processDataSet/process:processInformation/process:quantitativeReference/process:referenceToReferenceFlow[1]]"/>
+        <xsl:variable name="refFlowReference" select="$refExchange/process:referenceToFlowDataSet"/>
+        <xsl:variable name="flow" select="document(concat('ilcd-dataset:flow/', $refFlowReference/@refObjectId, '/', $refFlowReference/@version))/flow:flowDataSet"/>
+
+        <xsl:if test="not($flow) and string-length($refFlowReference/@refObjectId)!=0">
+            <xsl:call-template name="validationEvent">
+                <xsl:with-param name="message">The associated reference flow (UUID <xsl:value-of select="$refFlowReference/@refObjectId"/><xsl:if test="string-length($refFlowReference/@version)!=0">, version <xsl:value-of select="$refFlowReference/@version"/></xsl:if>) cannot be resolved, so the reference quantity (Bezugsgröße) cannot be checked.</xsl:with-param>
+            </xsl:call-template>
+        </xsl:if>
+
+        <xsl:if test="$flow">
+            <xsl:variable name="flowName" select="$flow/flow:flowInformation/flow:dataSetInformation/flow:name/flow:baseName[1]"/>
+            <xsl:variable name="refFlowProperty" select="$flow/flow:flowProperties/flow:flowProperty[@dataSetInternalID=$flow/flow:flowInformation/flow:quantitativeReference/flow:referenceToReferenceFlowProperty]"/>
+            <xsl:variable name="amount" select="number($refExchange/process:meanAmount)"/>
+            <xsl:variable name="meanValue" select="number($refFlowProperty/flow:meanValue)"/>
+            <xsl:variable name="refQuantity" select="$amount * $meanValue"/>
+
+            <!-- non-numeric amounts and mean values are reported by other checks -->
+            <xsl:if test="$refQuantity=$refQuantity">
+                <xsl:variable name="differsFrom1">
+                    <xsl:call-template name="differsBeyondTolerance">
+                        <xsl:with-param name="value" select="$refQuantity"/>
+                        <xsl:with-param name="expected" select="1"/>
+                    </xsl:call-template>
+                </xsl:variable>
+                <xsl:variable name="differsFrom1000">
+                    <xsl:call-template name="differsBeyondTolerance">
+                        <xsl:with-param name="value" select="$refQuantity"/>
+                        <xsl:with-param name="expected" select="1000"/>
+                    </xsl:call-template>
+                </xsl:variable>
+                <xsl:if test="$differsFrom1='true' and $differsFrom1000='true'">
+                    <xsl:call-template name="validationEvent">
+                        <xsl:with-param name="type" select="'warning'"/>
+                        <xsl:with-param name="message">The declared reference quantity (Bezugsgröße) is <xsl:value-of select="$refQuantity"/> (amount <xsl:value-of select="$amount"/> of the reference flow multiplied by the mean value <xsl:value-of select="$meanValue"/> of the reference flow property of the product flow '<xsl:value-of select="$flowName"/>'), but expected values are 1 (e.g. 1 kg, 1 m³, 1 m²) or 1000 (e.g. 1000 kg).</xsl:with-param>
+                    </xsl:call-template>
+                </xsl:if>
+
+                <!-- Mass: conversion factor to 1 kg must be 1 / reference quantity -->
+                <xsl:variable name="matMLContent" select="$flow/flow:flowInformation/flow:dataSetInformation/common:other/matml:MatML_Doc"/>
+                <xsl:variable name="convfactor" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$matMLContent/matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='conversion factor to 1 kg']]/@id]/matml:Data/text()"/>
+                <xsl:if test="$refFlowProperty/flow:referenceToFlowPropertyDataSet/@refObjectId='93a60a56-a3c8-11da-a746-0800200b9a66' and $convfactor!='' and $refQuantity!=0">
+                    <xsl:variable name="convfactorDiffers">
+                        <xsl:call-template name="differsBeyondTolerance">
+                            <xsl:with-param name="value" select="$convfactor"/>
+                            <xsl:with-param name="expected" select="1 div $refQuantity"/>
+                        </xsl:call-template>
+                    </xsl:variable>
+                    <xsl:if test="$convfactorDiffers='true'">
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="message">The reference flow property of the product flow '<xsl:value-of select="$flowName"/>' is 'Mass' and the reference quantity is <xsl:value-of select="$refQuantity"/> kg, so the value of its material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must be <xsl:value-of select="1 div $refQuantity"/>.</xsl:with-param>
+                        </xsl:call-template>
+                    </xsl:if>
+                </xsl:if>
+            </xsl:if>
+        </xsl:if>
+    </xsl:template>
+
+
     <xsl:template name="checkFlowMaterialProperties">
         <xsl:variable name="matMLContent" select="/flow:flowDataSet/flow:flowInformation/flow:dataSetInformation/common:other/matml:MatML_Doc"/>
 
@@ -262,14 +334,15 @@
         <!-- declared mean value of the reference flow property (e.g. 1 for 1 kg, 1000 for 1000 kg) -->
         <xsl:variable name="refFPMeanValue" select="/flow:flowDataSet/flow:flowProperties/flow:flowProperty[@dataSetInternalID=/flow:flowDataSet/flow:flowInformation/flow:quantitativeReference/flow:referenceToReferenceFlowProperty]/flow:meanValue"/>
 
-        <!-- the mean value must be a number; if it is, warn if it is neither 1 nor 1000 -->
+        <!-- the mean value must be a number; if it is and the reference quantity can't be checked from the process
+             (see checkReferenceQuantity), warn if it is neither 1 nor 1000 -->
         <xsl:choose>
             <xsl:when test="$refFPMeanValue and not(number($refFPMeanValue)=number($refFPMeanValue))">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="message">The mean value '<xsl:value-of select="$refFPMeanValue"/>' of the reference flow property is not a valid number.</xsl:with-param>
                 </xsl:call-template>
             </xsl:when>
-            <xsl:when test="$refFPMeanValue and number($refFPMeanValue)!=1 and number($refFPMeanValue)!=1000">
+            <xsl:when test="not($datasetLookupAvailable) and $refFPMeanValue and number($refFPMeanValue)!=1 and number($refFPMeanValue)!=1000">
                 <xsl:call-template name="validationEvent">
                     <xsl:with-param name="type" select="'warning'"/>
                     <xsl:with-param name="message">The declared reference quantity (Bezugsgröße) is <xsl:value-of select="$refFPMeanValue"/>, but expected values are 1 (e.g. 1 kg, 1 m³, 1 m²) or 1000 (e.g. 1000 kg).</xsl:with-param>
@@ -374,8 +447,8 @@
                         <xsl:with-param name="message">Reference flow property is 'Mass', but required material property 'gross density' is not declared.</xsl:with-param>
                     </xsl:call-template>
                 </xsl:if>
-                <!-- the conversion factor is not checked for 'Mass' as long as the reference quantity, which also depends
-                     on the amount of the reference exchange in the process dataset, cannot be determined reliably (OKW-150) -->
+                <!-- the conversion factor depends on the reference quantity, so it is checked from the process
+                     (see checkReferenceQuantity) -->
             </xsl:when>
             <!-- Number of items -->
             <xsl:when test="$refFP='01846770-4cfe-4a25-8ad9-919d8d378345'">
