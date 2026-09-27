@@ -16,6 +16,9 @@
   instead of 1e84a202-dae6-42aa-9e9d-71ea48b8be00 (via EPD-1.2-15804 profile).
 - Fix the EN15804+A2 (EF 3.1) indicator list: HTP-c now has version 01.01.000 instead of its UUID, and HTP-nc
   now has its own UUID 7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8 (version 01.00.000) instead of the one of HTP-c (via EPD-1.2-15804 profile).
+- Compare the material property 'conversion factor to 1 kg' with its expected value (gross density, grammage,
+  linear density or the fixed value for mass) numerically, with a relative tolerance of 0.1 %. Notation differences
+  such as '2400' vs. '2400.0' and values rounded within the tolerance are no longer reported as mismatches.
 
 
 

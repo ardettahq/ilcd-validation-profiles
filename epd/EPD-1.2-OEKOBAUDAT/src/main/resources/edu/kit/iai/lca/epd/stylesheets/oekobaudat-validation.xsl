@@ -224,6 +224,26 @@
     </xsl:template>
 
 
+    <!-- relative tolerance for comparing 'conversion factor to 1 kg' against its expected value (0.1 %) -->
+    <xsl:variable name="convFactorTolerance" select="0.001"/>
+
+    <!-- arguments: value, expected - the numbers to compare
+         returns:   'true' if value is not a number or deviates from expected by more than $convFactorTolerance
+                    relative to expected, empty string otherwise -->
+    <xsl:template name="differsBeyondTolerance">
+        <xsl:param name="value"/>
+        <xsl:param name="expected"/>
+
+        <xsl:variable name="v" select="number($value)"/>
+        <xsl:variable name="e" select="number($expected)"/>
+
+        <!-- XPath 1.0 has no abs(), so compare squares; NaN fails the self-equality test -->
+        <xsl:if test="not($v=$v) or not($e=$e) or ($v - $e) * ($v - $e) &gt; $convFactorTolerance * $convFactorTolerance * $e * $e">
+            <xsl:text>true</xsl:text>
+        </xsl:if>
+    </xsl:template>
+
+
     <xsl:template name="checkFlowMaterialProperties">
         <xsl:variable name="matMLContent" select="/flow:flowDataSet/flow:flowInformation/flow:dataSetInformation/common:other/matml:MatML_Doc"/>
 
@@ -273,7 +293,13 @@
                 </xsl:if>
                 <!-- if conversion factor is given, it must equal gross density -->
                 <xsl:variable name="grossdensity" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density']]/@id]/matml:Data/text()"/>
-                <xsl:if test="$convfactor!='' and $grossdensity!='' and $grossdensity!=$convfactor">
+                <xsl:variable name="grossdensityDiffers">
+                    <xsl:call-template name="differsBeyondTolerance">
+                        <xsl:with-param name="value" select="$convfactor"/>
+                        <xsl:with-param name="expected" select="$grossdensity"/>
+                    </xsl:call-template>
+                </xsl:variable>
+                <xsl:if test="$convfactor!='' and $grossdensity!='' and $grossdensityDiffers='true'">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="message">Reference flow property is 'Volume' (m³), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must match the value of the material property 'gross density' (<xsl:value-of select="$grossdensity"/>).</xsl:with-param>
                     </xsl:call-template>
@@ -294,7 +320,13 @@
                 </xsl:if>
                 <!-- if conversion factor is given, it must equal grammage -->
                 <xsl:variable name="grammage" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='grammage']]/@id]/matml:Data/text()"/>
-                <xsl:if test="$convfactor!='' and $grammage!='' and $grammage!=$convfactor">
+                <xsl:variable name="grammageDiffers">
+                    <xsl:call-template name="differsBeyondTolerance">
+                        <xsl:with-param name="value" select="$convfactor"/>
+                        <xsl:with-param name="expected" select="$grammage"/>
+                    </xsl:call-template>
+                </xsl:variable>
+                <xsl:if test="$convfactor!='' and $grammage!='' and $grammageDiffers='true'">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="message">Reference flow property is 'Area' (m²), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must match the value of the material property 'grammage' (<xsl:value-of select="$grammage"/>).</xsl:with-param>
                     </xsl:call-template>
@@ -310,7 +342,13 @@
                 </xsl:if>
                 <!-- if conversion factor is given, it must equal linear density -->
                 <xsl:variable name="lineardensity" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='linear density']]/@id]/matml:Data/text()"/>
-                <xsl:if test="$convfactor!='' and $lineardensity!='' and $lineardensity!=$convfactor">
+                <xsl:variable name="lineardensityDiffers">
+                    <xsl:call-template name="differsBeyondTolerance">
+                        <xsl:with-param name="value" select="$convfactor"/>
+                        <xsl:with-param name="expected" select="$lineardensity"/>
+                    </xsl:call-template>
+                </xsl:variable>
+                <xsl:if test="$convfactor!='' and $lineardensity!='' and $lineardensityDiffers='true'">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="message">Reference flow property is 'Length' (m), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must match the value of the material property 'linear density' (<xsl:value-of select="$lineardensity"/>).</xsl:with-param>
                     </xsl:call-template>
@@ -333,7 +371,13 @@
                                 <xsl:with-param name="message">Reference flow property is 'Mass' (1000 kg / 1 t), but the mandatory material property 'conversion factor to 1 kg' is not declared.</xsl:with-param>
                             </xsl:call-template>
                         </xsl:if>
-                        <xsl:if test="$convfactor!='' and number($convfactor)!=0.001">
+                        <xsl:variable name="convfactorDiffers">
+                            <xsl:call-template name="differsBeyondTolerance">
+                                <xsl:with-param name="value" select="$convfactor"/>
+                                <xsl:with-param name="expected" select="0.001"/>
+                            </xsl:call-template>
+                        </xsl:variable>
+                        <xsl:if test="$convfactor!='' and $convfactorDiffers='true'">
                             <xsl:call-template name="validationEvent">
                                 <xsl:with-param name="message">Reference flow property is 'Mass' (1000 kg / 1 t), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must be 0.001.</xsl:with-param>
                             </xsl:call-template>
@@ -341,7 +385,13 @@
                     </xsl:when>
                     <!-- Bezugsgröße = 1 kg: if conversion factor is given, it must be 1 -->
                     <xsl:when test="number($bezugsgroesse)=1">
-                        <xsl:if test="$convfactor!='' and $convfactor!='1'">
+                        <xsl:variable name="convfactorDiffers">
+                            <xsl:call-template name="differsBeyondTolerance">
+                                <xsl:with-param name="value" select="$convfactor"/>
+                                <xsl:with-param name="expected" select="1"/>
+                            </xsl:call-template>
+                        </xsl:variable>
+                        <xsl:if test="$convfactor!='' and $convfactorDiffers='true'">
                             <xsl:call-template name="validationEvent">
                                 <xsl:with-param name="message">Reference flow property is 'Mass' (1 kg), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must be 1.</xsl:with-param>
                             </xsl:call-template>
