@@ -1,43 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Test dataset for the 'conversion factor to 1 kg' checks in checkFlowMaterialProperties (EPD-1.2-OEKOBAUDAT).
+    Test dataset for the required material properties in checkFlowMaterialProperties (EPD-1.2-OEKOBAUDAT).
 
-    The reference flow property is Mass with a mean value of 1000. A conversion factor of 0.001 (scaled to the
-    mean value) is wrong, the conversion factor must be 1 regardless of the mean value.
+    The reference flow property is Volume and a conversion factor is declared, but the required material property
+    'gross density' is missing. This is an error, and the conversion factor cannot be compared with anything.
 
     The dataset is otherwise complete, so only the following message is expected:
 
-    Validation error: Reference flow property is 'Mass' (kg), so the value of the material property 'conversion factor to 1 kg' (0.001) must be 1.
+    Validation error: Reference flow property is 'Volume', but required material property 'gross density' is not declared.
 -->
 <f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">
    <f:flowInformation>
       <f:dataSetInformation>
-         <common:UUID>62df64cf-08fc-4d73-9cf6-181fd44c24a5</common:UUID>
+         <common:UUID>01b113af-613a-432a-bed4-1c773feb0a22</common:UUID>
          <f:name>
-            <f:baseName xml:lang="en">Conversion factor test product (convfactor mass ref 1000 mismatch)</f:baseName>
+            <f:baseName xml:lang="en">Conversion factor test product (volume missing gross density)</f:baseName>
          </f:name>
          <common:other>
             <mat:MatML_Doc xmlns:mat="http://www.matml.org/">
                <mat:Material>
                   <mat:BulkDetails>
                      <mat:Name>test material</mat:Name>
-                     <mat:PropertyData property="pr0">
-                        <mat:Data format="float">500</mat:Data>
-                     </mat:PropertyData>
                      <mat:PropertyData property="pr1">
-                        <mat:Data format="float">0.001</mat:Data>
+                        <mat:Data format="float"> 2400.0 </mat:Data>
                      </mat:PropertyData>
                   </mat:BulkDetails>
                </mat:Material>
                <mat:Metadata>
-                  <mat:PropertyDetails id="pr0">
-                     <mat:Name>gross density</mat:Name>
-                     <mat:Units name="kg/m^3" description="kilograms per cubic metre">
-                        <mat:Unit>
-                           <mat:Name>kg/m^3</mat:Name>
-                        </mat:Unit>
-                     </mat:Units>
-                  </mat:PropertyDetails>
                   <mat:PropertyDetails id="pr1">
                      <mat:Name>conversion factor to 1 kg</mat:Name>
                      <mat:Units name="-" description="none">
@@ -69,11 +58,11 @@
    </f:administrativeInformation>
    <f:flowProperties>
       <f:flowProperty dataSetInternalID="0">
-         <f:referenceToFlowPropertyDataSet type="flow property data set" refObjectId="93a60a56-a3c8-11da-a746-0800200b9a66" version="03.00.000">
-            <common:shortDescription xml:lang="de">Masse</common:shortDescription>
-            <common:shortDescription xml:lang="en">Mass</common:shortDescription>
+         <f:referenceToFlowPropertyDataSet type="flow property data set" refObjectId="93a60a56-a3c8-22da-a746-0800200c9a66" version="03.00.000">
+            <common:shortDescription xml:lang="de">Volumen</common:shortDescription>
+            <common:shortDescription xml:lang="en">Volume</common:shortDescription>
          </f:referenceToFlowPropertyDataSet>
-         <f:meanValue>1000</f:meanValue>
+         <f:meanValue>1.0</f:meanValue>
       </f:flowProperty>
    </f:flowProperties>
 </f:flowDataSet>

@@ -19,11 +19,13 @@
 - Add sanity checks for material properties in flow datasets:
   - The material property 'conversion factor to 1 kg', if declared, must match the material property 'gross density'
     if the reference flow property is 'Volume', 'grammage' if it is 'Area' and 'linear density' if it is 'Length'
-    (error). If the reference flow property is 'Mass', it must be 1 (error).
+    (error).
   - These values are compared numerically, with a relative tolerance of 0.1 %, so notation differences such as
     '2400' vs. '2400.0' and values rounded within the tolerance are not reported as mismatches.
   - The mean value of the reference flow property must be a valid number (error). If it is neither 1 nor 1000,
     a warning is issued.
+  - If the reference flow property is 'Volume', a missing material property 'gross density' is now an error
+    instead of a warning, as documented for version 1.0.29.
 
 
 
