@@ -115,7 +115,11 @@
             </xsl:call-template>
         </xsl:if>
 
-        <!-- EF 3.0: if A1-A3 GWP-biogenic != 0, warn about missing carbon content (product) -->
+        <!-- GWP-biogenic / carbon content cross-check disabled (OKW-206): without access to the product flow, the
+             warning would appear regardless of whether 'Carbon content (biogenic)' is declared there. Re-enable once
+             the flow can be looked up safely from the process.
+
+        EF 3.0: if A1-A3 GWP-biogenic != 0, warn about missing carbon content (product)
         <xsl:if test="$complianceA2_EF30_declared!=0">
             <xsl:call-template name="checkGWPBiogenicCarbonContent">
                 <xsl:with-param name="gwpBiogenicUUID" select="'2356e1ab-0185-4db5-86e5-16de51c7485c'"/>
@@ -123,13 +127,14 @@
             </xsl:call-template>
         </xsl:if>
 
-        <!-- EF 3.1: if A1-A3 GWP-biogenic != 0, warn about missing carbon content (product) -->
+        EF 3.1: if A1-A3 GWP-biogenic != 0, warn about missing carbon content (product)
         <xsl:if test="$complianceA2_EF31_declared!=0">
             <xsl:call-template name="checkGWPBiogenicCarbonContent">
                 <xsl:with-param name="gwpBiogenicUUID" select="'a7ea186c-9749-11ed-a8fc-0242ac120002'"/>
                 <xsl:with-param name="complianceLabel" select="'EN15804+A2 EF3.1'"/>
             </xsl:call-template>
         </xsl:if>
+        -->
 
         <xsl:apply-templates/>
     </xsl:template>
