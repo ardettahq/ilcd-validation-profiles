@@ -1,6 +1,6 @@
 ## Tests
 
-Profile modules inheriting from `validation-profiles` 1.0.6 or later run tests against their built profile jar with
+Profile modules inheriting from `validation-profiles` 1.0.7 or later run tests against their built profile jar with
 ilcd-validation during `mvn verify` / `mvn install`: tests for all modules, and validation cases (datasets with the expected
 messages in their header) in each module's `src/test/resources`. See `profile-test-harness/README.md`.
 

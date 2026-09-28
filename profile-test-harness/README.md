@@ -6,7 +6,7 @@ them and `mvn test` does not. Skip them with `-DskipITs`.
 
 ## Setup
 
-Nothing is needed in a module except inheriting from `validation-profiles` 1.0.6 or later. The parent's
+Nothing is needed in a module except inheriting from `validation-profiles` 1.0.7 or later. The parent's
 `profile-tests` Maven profile activates in every module that has `src/main/resources/META-INF/MANIFEST.MF`, adds this
 harness and ilcd-validation as test dependencies, and configures failsafe to run the tests contained in this jar.
 
