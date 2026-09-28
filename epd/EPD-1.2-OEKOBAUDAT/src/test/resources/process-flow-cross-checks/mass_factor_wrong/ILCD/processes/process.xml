@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Test scenario for the cross-checks between a process and its product flow (EPD-1.2-OEKOBAUDAT).
+    Validation case for the cross-checks between a process and its product flow (EPD-1.2-OEKOBAUDAT).
 
-    Message filter: Bezugsgröße|is 'Mass' and the reference quantity is|GWP-biogenic is declared as non-zero
+    Message filter: Bezugsgröße|GWP-biogenic is declared as non-zero|'conversion factor to 1 kg' is not a valid number
 
     Reference quantity 1000 kg, but conversion factor 1 instead of 0.001.
 
     Expected messages of the cross-checks (other messages are ignored, see the message filter):
 
-    Validation error: The reference flow property of the product flow 'Kalk Feinkalk (gemahlen) (generisches Produkt)' is 'Mass' and the reference quantity is 1000 kg, so the value of its material property 'conversion factor to 1 kg' (1) must be 0.001.
+    Validation error: The reference quantity (Bezugsgröße) of the product flow 'Kalk Feinkalk (gemahlen) (generisches Produkt)' is 1000 kg, so the value of its material property 'conversion factor to 1 kg' (1) must be 0.001.
 -->
 <?xml-stylesheet version="1.0" href="../../stylesheets/epd2html.xsl" type="text/xsl"?>
 <processDataSet xmlns="http://lca.jrc.it/ILCD/Process" xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013"

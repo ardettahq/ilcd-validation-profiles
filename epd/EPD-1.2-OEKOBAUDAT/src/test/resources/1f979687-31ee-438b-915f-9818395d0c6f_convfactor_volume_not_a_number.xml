@@ -2,11 +2,12 @@
 <!--
     Test dataset for the 'conversion factor to 1 kg' checks in checkFlowMaterialProperties (EPD-1.2-OEKOBAUDAT).
 
-    The conversion factor 'n/a' is not a number and can never match the gross density.
+    The conversion factor 'n/a' is not a number. Its value is compared with the expected one from the process
+    (see process-flow-cross-checks), but whether it is a number at all is checked for the flow.
 
     The dataset is otherwise complete, so only the following message is expected:
 
-    Validation error: Reference flow property is 'Volume' (m³), so the value of the material property 'conversion factor to 1 kg' (n/a) must match the value of the material property 'gross density' (2400).
+    Validation error: The value 'n/a' of the material property 'conversion factor to 1 kg' is not a valid number.
 -->
 <f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">
    <f:flowInformation>

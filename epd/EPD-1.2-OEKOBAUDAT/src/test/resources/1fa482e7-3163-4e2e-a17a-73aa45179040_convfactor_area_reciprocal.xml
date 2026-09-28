@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Test dataset for the 'conversion factor to 1 kg' checks in checkFlowMaterialProperties (EPD-1.2-OEKOBAUDAT).
+    
+    The conversion factor '0.07' is the reciprocal of the grammage '13.97' (1 / 13.97 = 0.0716), but for 'Area' it
+    must be the grammage itself (OKW-153).
+    
+    The dataset is otherwise complete, so only the following message is expected:
+
+    Validation error: Reference flow property is 'Area' (m²), so the value of the material property 'conversion factor to 1 kg' (0.07) must match the value of the material property 'grammage' (13.97).
+-->
+<f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">
+   <f:flowInformation>
+      <f:dataSetInformation>
+         <common:UUID>1fa482e7-3163-4e2e-a17a-73aa45179040</common:UUID>
+         <f:name>
+            <f:baseName xml:lang="en">Conversion factor test product (area reciprocal)</f:baseName>
+         </f:name>
+         <common:other>
+            <mat:MatML_Doc xmlns:mat="http://www.matml.org/">
+               <mat:Material>
+                  <mat:BulkDetails>
+                     <mat:Name>test material</mat:Name>
+                     <mat:PropertyData property="pr0">
+                        <mat:Data format="float">13.97</mat:Data>
+                     </mat:PropertyData>
+                     <mat:PropertyData property="pr1">
+                        <mat:Data format="float">0.02</mat:Data>
+                     </mat:PropertyData>
+                     <mat:PropertyData property="pr2">
+                        <mat:Data format="float">0.07</mat:Data>
+                     </mat:PropertyData>
+                  </mat:BulkDetails>
+               </mat:Material>
+               <mat:Metadata>
+                  <mat:PropertyDetails id="pr0">
+                     <mat:Name>grammage</mat:Name>
+                     <mat:Units name="kg/m^2" description="kilograms per square metre">
+                        <mat:Unit>
+                           <mat:Name>kg/m^2</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr1">
+                     <mat:Name>layer thickness</mat:Name>
+                     <mat:Units name="m" description="metres">
+                        <mat:Unit>
+                           <mat:Name>m</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr2">
+                     <mat:Name>conversion factor to 1 kg</mat:Name>
+                     <mat:Units name="-" description="none">
+                        <mat:Unit>
+                           <mat:Name>-</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+               </mat:Metadata>
+            </mat:MatML_Doc>
+         </common:other>
+      </f:dataSetInformation>
+      <f:quantitativeReference>
+         <f:referenceToReferenceFlowProperty>0</f:referenceToReferenceFlowProperty>
+      </f:quantitativeReference>
+   </f:flowInformation>
+   <f:modellingAndValidation>
+      <f:LCIMethod>
+         <f:typeOfDataSet>Product flow</f:typeOfDataSet>
+      </f:LCIMethod>
+   </f:modellingAndValidation>
+   <f:administrativeInformation>
+      <f:dataEntryBy>
+         <common:timeStamp>2026-09-27T12:00:00.000+02:00</common:timeStamp>
+      </f:dataEntryBy>
+      <f:publicationAndOwnership>
+         <common:dataSetVersion>00.00.001</common:dataSetVersion>
+      </f:publicationAndOwnership>
+   </f:administrativeInformation>
+   <f:flowProperties>
+      <f:flowProperty dataSetInternalID="0">
+         <f:referenceToFlowPropertyDataSet type="flow property data set" refObjectId="93a60a56-a3c8-19da-a746-0800200c9a66" version="03.00.000">
+            <common:shortDescription xml:lang="de">Fläche</common:shortDescription>
+            <common:shortDescription xml:lang="en">Area</common:shortDescription>
+         </f:referenceToFlowPropertyDataSet>
+         <f:meanValue>1.0</f:meanValue>
+      </f:flowProperty>
+   </f:flowProperties>
+</f:flowDataSet>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Test scenario for the cross-checks between a process and its product flow (EPD-1.2-OEKOBAUDAT).
+    Validation case for the cross-checks between a process and its product flow (EPD-1.2-OEKOBAUDAT).
 
-    Message filter: Bezugsgröße|is 'Mass' and the reference quantity is|GWP-biogenic is declared as non-zero
+    Message filter: Bezugsgröße|GWP-biogenic is declared as non-zero|'conversion factor to 1 kg' is not a valid number
 
     EN 15804+A2 (EF 3.1), A1-A3 GWP-biogenic is -0.5 and the product flow declares 'Carbon content (biogenic)'.
 
