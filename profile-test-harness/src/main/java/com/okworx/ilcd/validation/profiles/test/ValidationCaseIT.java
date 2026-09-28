@@ -20,19 +20,19 @@ import com.okworx.ilcd.validation.events.Severity;
 import com.okworx.ilcd.validation.profile.Profile;
 
 /**
- * Validates each {@link Scenario} of the module with the module's profile and compares the messages from the
+ * Validates each {@link ValidationCase} of the module with the module's profile and compares the messages from the
  * profile's own stylesheet (not from included profiles) with the expected ones.
  */
 @RunWith(Parameterized.class)
-public class ScenarioIT {
+public class ValidationCaseIT {
 
 	@Parameters(name = "{0}")
-	public static Collection<Object[]> scenarios() throws Exception {
-		return Scenario.discover(ProfileUnderTest.testResources()).stream().map(s -> new Object[] { s }).collect(Collectors.toList());
+	public static Collection<Object[]> validationCases() throws Exception {
+		return ValidationCase.discover(ProfileUnderTest.testResources()).stream().map(s -> new Object[] { s }).collect(Collectors.toList());
 	}
 
 	@Parameter
-	public Scenario scenario;
+	public ValidationCase validationCase;
 
 	@Test
 	public void validate() throws Exception {
@@ -40,9 +40,9 @@ public class ScenarioIT {
 
 		XSLTStylesheetValidator validator = new XSLTStylesheetValidator();
 		validator.setProfile(profile);
-		for (Map.Entry<String, Object> parameter : scenario.getParameters().entrySet())
+		for (Map.Entry<String, Object> parameter : validationCase.getParameters().entrySet())
 			validator.setTransformationParameter(parameter.getKey(), parameter.getValue());
-		validator.setObjectsToValidate(scenario.getSource());
+		validator.setObjectsToValidate(validationCase.getSource());
 		validator.validate();
 
 		List<String> actual = new ArrayList<>();
@@ -52,12 +52,12 @@ public class ScenarioIT {
 				continue;
 			if (event.getSeverity() != Severity.ERROR && event.getSeverity() != Severity.WARNING)
 				continue;
-			if (!scenario.isRelevant(event.getMessage()))
+			if (!validationCase.isRelevant(event.getMessage()))
 				continue;
 			actual.add((event.getSeverity() == Severity.ERROR ? "Validation error: " : "Validation warning: ") + event.getMessage());
 		}
 
-		assertEquals("messages for " + scenario, normalized(scenario.getExpected()), normalized(actual));
+		assertEquals("messages for " + validationCase, normalized(validationCase.getExpected()), normalized(actual));
 	}
 
 	/** sorted, with whitespace runs collapsed, one message per line for readable diffs */

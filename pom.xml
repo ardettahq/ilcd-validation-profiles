@@ -179,7 +179,7 @@
     <profiles>
         <!-- Profile tests: in every profile module (recognized by its manifest), run the tests of
              profile-test-harness against the profile jar after it has been packaged (integration-test phase,
-             so 'mvn verify' or 'mvn install'). They validate the scenarios in the module's src/test/resources,
+             so 'mvn verify' or 'mvn install'). They validate the validation cases (datasets with expected messages) in the module's src/test/resources,
              see profile-test-harness/README.md. A module can add its own *IT classes in src/test/java.
              Skip with -DskipITs. -->
         <profile>

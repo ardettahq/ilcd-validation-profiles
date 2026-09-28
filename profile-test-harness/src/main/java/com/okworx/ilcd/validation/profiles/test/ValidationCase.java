@@ -14,10 +14,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * A test scenario: a dataset file, or a folder containing an ILCD folder, whose header comment(s) state the expected
+ * A validation case: a dataset file, or a folder containing an ILCD folder, whose header comment(s) state the expected
  * validation messages.
  * <p>
- * The header is the first XML comment of a dataset. It is a scenario if it contains
+ * The header is the first XML comment of a dataset. It is a validation case if it contains
  * <ul>
  * <li>lines starting with <code>Validation error:</code> or <code>Validation warning:</code>, each an expected
  * message, or</li>
@@ -31,7 +31,7 @@ import java.util.regex.Pattern;
  * </ul>
  * For a folder, the headers of all datasets in it are combined.
  */
-public final class Scenario {
+public final class ValidationCase {
 
 	private static final Pattern HEADER = Pattern.compile("^\\s*(?:<\\?xml[^>]*\\?>\\s*)?<!--(.*?)-->", Pattern.DOTALL);
 	private static final Pattern EXPECTED = Pattern.compile("^\\s*(Validation (?:error|warning): .*?)\\s*$", Pattern.MULTILINE);
@@ -45,7 +45,7 @@ public final class Scenario {
 	private final Map<String, Object> parameters = new LinkedHashMap<>();
 	private Pattern filter;
 
-	private Scenario(String name, File source) {
+	private ValidationCase(String name, File source) {
 		this.name = name;
 		this.source = source;
 	}
@@ -79,34 +79,34 @@ public final class Scenario {
 	}
 
 	/**
-	 * Finds all scenarios below the given folder.
+	 * Finds all validation cases below the given folder.
 	 */
-	public static List<Scenario> discover(File root) throws IOException {
-		List<Scenario> result = new ArrayList<>();
+	public static List<ValidationCase> discover(File root) throws IOException {
+		List<ValidationCase> result = new ArrayList<>();
 		if (root != null && root.isDirectory())
 			discover(root, root, result);
 		return result;
 	}
 
-	private static void discover(File root, File dir, List<Scenario> result) throws IOException {
+	private static void discover(File root, File dir, List<ValidationCase> result) throws IOException {
 		File[] children = dir.listFiles();
 		if (children == null)
 			return;
 		Arrays.sort(children);
 		for (File child : children) {
 			if (child.isDirectory() && new File(child, "ILCD").isDirectory()) {
-				Scenario scenario = new Scenario(relativeName(root, child), child);
+				ValidationCase validationCase = new ValidationCase(relativeName(root, child), child);
 				boolean found = false;
 				for (File dataset : xmlFiles(child))
-					found |= scenario.readHeader(dataset);
+					found |= validationCase.readHeader(dataset);
 				if (found)
-					result.add(scenario);
+					result.add(validationCase);
 			} else if (child.isDirectory()) {
 				discover(root, child, result);
 			} else if (child.getName().toLowerCase().endsWith(".xml")) {
-				Scenario scenario = new Scenario(relativeName(root, child), child);
-				if (scenario.readHeader(child))
-					result.add(scenario);
+				ValidationCase validationCase = new ValidationCase(relativeName(root, child), child);
+				if (validationCase.readHeader(child))
+					result.add(validationCase);
 			}
 		}
 	}

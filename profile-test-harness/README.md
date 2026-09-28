@@ -22,25 +22,26 @@ it:
 ## Tests for all modules
 
 - `ProfileSanityIT`: the profile jar loads, and all its stylesheets (including those of included profiles) compile.
-- `ScenarioIT`: validates each scenario of the module (see below) and compares the messages.
+- `ValidationCaseIT`: validates each validation case of the module (see below) and compares the messages.
 
 To add a test for all modules, add a class named `*IT` here. `ProfileUnderTest` gives access to the profile jar, the
 registered profile and the module's test resources.
 
 ## Tests for one module
 
-- Scenarios in the module's `src/test/resources`, see below.
+- Validation cases in the module's `src/test/resources`, see below.
 - Classes named `*IT` in the module's `src/test/java`. They can use `ProfileUnderTest` too.
 
-## Scenarios
+## Validation cases
 
-A scenario is either a dataset file or a folder that contains an `ILCD` folder, anywhere below
+A validation case is either a dataset file or a folder that contains an `ILCD` folder, anywhere below
 `src/test/resources`. It is validated with the module's profile (all stylesheets, including those of included
 profiles), and the messages of the module's **own** stylesheet are compared with the expected ones. Order and
 whitespace don't matter.
 
 The expected messages are stated in the header, i.e. the first XML comment of the dataset. For a folder, the headers
-of all datasets in it are combined. A dataset without expectations in its header is not a scenario and is ignored.
+of all datasets in it are combined. A dataset without expectations in its header is not a validation case and is
+ignored.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -58,9 +59,9 @@ of all datasets in it are combined. A dataset without expectations in its header
 - A line containing "no messages" and "expected" (e.g. "so no messages are expected") declares that none are
   expected.
 - `Message filter: <regex>` compares only messages that contain a match of the Java regular expression, e.g. when the
-  dataset triggers other checks that the scenario isn't about.
+  dataset triggers other checks that the validation case isn't about.
 - `Stylesheet parameter: <name>=<value>` sets a stylesheet parameter, e.g. `datasetLookupAvailable=false` to test the
   behaviour without the dataset lookup of ilcd-validation. `true` and `false` are passed as booleans.
 
-The headers use the same format as the output of `xsltproc <stylesheet> <dataset>`, so single-file scenarios can still
-be checked by hand with `xsltproc`.
+The headers use the same format as the output of `xsltproc <stylesheet> <dataset>`, so single-file validation cases can
+still be checked by hand with `xsltproc`.

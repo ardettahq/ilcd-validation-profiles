@@ -13,7 +13,7 @@ public final class ProfileUnderTest {
 	/** system property with the path of the profile jar built by the module */
 	public static final String PROPERTY_JAR = "profile.jar";
 
-	/** system property with the module's test resources folder, which holds the scenarios */
+	/** system property with the module's test resources folder, which holds the validation cases */
 	public static final String PROPERTY_TEST_RESOURCES = "profile.testResources";
 
 	private static Profile profile;
