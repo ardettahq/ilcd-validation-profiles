@@ -39,110 +39,85 @@
             <LCIAIndicator name="ADPF" uuid="804ebcdf-309d-4098-8ed8-fdaf2f389981" version="" unit="93a60a57-a3c8-11da-a746-0800200c9a66"/>
         </xsl:variable>
 
+        <!-- EN 15804+A2: the module attributes (A1-A3 ... D) of the LCIA and exchange indicators state which indicator/module
+             combinations may be negative (yes), must not be negative (no), or are not relevant (n.rel).
+             Source: Pruefregel_negativeVorzeichen_2025-04-30_nachBespr.xlsx, agreed with T. Brockmann.
+             Modules A1, A2, A3, B2-B5, B7, C1-C4 individually are not listed -> not checked. -->
         <xsl:variable name="A2EF30LCIAIndicatorsLiteral">
-            <LCIAIndicator name="AP" uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.03.009" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"/>
-            <LCIAIndicator name="GWP-total" uuid="6a37f984-a4b3-458a-a20a-64418c145fa2" version="04.00.016" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
-            <LCIAIndicator name="GWP-biogenic" uuid="2356e1ab-0185-4db5-86e5-16de51c7485c" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
-            <LCIAIndicator name="GWP-fossil" uuid="5f635281-343e-44fb-83df-1971b155e6b6" version="01.00.008" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
-            <LCIAIndicator name="GWP-luluc" uuid="4331bbdb-978a-490d-8707-eeb047f01a55" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true"/>
-            <LCIAIndicator name="ETP-fw" uuid="ee1082d1-b0f7-43ca-a1f0-21e2a4a74511" version="01.00.002" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true"/>
-            <LCIAIndicator name="PM" uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true"/>
-            <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"/>
-            <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"/>
-            <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"/>
-            <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="01.00.003" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
-            <LCIAIndicator name="HTP-nc" uuid="3af763a5-b7a1-48c9-9cee-1f223481fcef" version="01.00.002" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
-            <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"/>
-            <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"/>
-            <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"/>
-            <LCIAIndicator name="POCP" uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.00.013" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6"/>
-            <LCIAIndicator name="ADP-f" uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"/>
-            <LCIAIndicator name="ADP-mm" uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"/>
-            <LCIAIndicator name="WDP" uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"/>
+            <LCIAIndicator name="AP"             uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.03.009" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="GWP-total"      uuid="6a37f984-a4b3-458a-a20a-64418c145fa2" version="04.00.016" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="GWP-biogenic"   uuid="2356e1ab-0185-4db5-86e5-16de51c7485c" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="GWP-fossil"     uuid="5f635281-343e-44fb-83df-1971b155e6b6" version="01.00.008" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="no"  A4="no"  A5="no"  B1="yes" B6="no"  C1-C4="yes" A1-C4="yes" D="yes"/>
+            <LCIAIndicator name="GWP-luluc"      uuid="4331bbdb-978a-490d-8707-eeb047f01a55" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="ETP-fw"         uuid="ee1082d1-b0f7-43ca-a1f0-21e2a4a74511" version="01.00.002" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="PM"             uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="EP-marine"      uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="EP-freshwater"  uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="HTP-c"          uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="01.00.003" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="HTP-nc"         uuid="3af763a5-b7a1-48c9-9cee-1f223481fcef" version="01.00.002" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="IRP"            uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="SQP"            uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true" A1-A3="yes" A4="yes" A5="yes" B1="yes" B6="yes" C1-C4="yes" A1-C4="yes" D="yes"/>
+            <LCIAIndicator name="ODP"            uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="POCP"           uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.00.013" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="ADP-f"          uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="ADP-mm"         uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="WDP"            uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
         </xsl:variable>
 
         <xsl:variable name="A2EF31LCIAIndicatorsLiteral">
-            <LCIAIndicator name="AP" uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.04.000" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"/>
-            <LCIAIndicator name="GWP-total" uuid="a7ea142a-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
-            <LCIAIndicator name="GWP-biogenic" uuid="a7ea186c-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
-            <LCIAIndicator name="GWP-fossil" uuid="a7ea19c0-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"/>
-            <LCIAIndicator name="GWP-luluc" uuid="a7ea1ae2-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true"/>
-            <LCIAIndicator name="ETP-fw" uuid="05316e7a-b254-4bea-9cf0-6bf33eb5c630" version="01.00.000" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true"/>
-            <LCIAIndicator name="PM" uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true"/>
-            <LCIAIndicator name="EP-marine" uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"/>
-            <LCIAIndicator name="EP-freshwater" uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"/>
-            <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"/>
-            <LCIAIndicator name="HTP-c" uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="01.01.000" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
-            <LCIAIndicator name="HTP-nc" uuid="7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8" version="01.00.000" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true"/>
-            <LCIAIndicator name="IRP" uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true"/>
-            <LCIAIndicator name="SQP" uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true"/>
-            <LCIAIndicator name="ODP" uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"/>
-            <LCIAIndicator name="POCP" uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.01.000" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6"/>
-            <LCIAIndicator name="ADP-f" uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"/>
-            <LCIAIndicator name="ADP-mm" uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"/>
-            <LCIAIndicator name="WDP" uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"/>
+            <LCIAIndicator name="AP"             uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.04.000" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="GWP-total"      uuid="a7ea142a-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="GWP-biogenic"   uuid="a7ea186c-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="GWP-fossil"     uuid="a7ea19c0-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="no"  A4="no"  A5="no"  B1="yes" B6="no"  C1-C4="yes" A1-C4="yes" D="yes"/>
+            <LCIAIndicator name="GWP-luluc"      uuid="a7ea1ae2-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="ETP-fw"         uuid="05316e7a-b254-4bea-9cf0-6bf33eb5c630" version="01.00.000" unit="aa959ded-f1eb-4efb-9c5c-2d60be36b3e6" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="PM"             uuid="b5c602c6-def3-11e6-bf01-fe55135034f3" version="02.00.011" unit="3883559b-648f-4afc-8ba2-0bd24f3affa3" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="EP-marine"      uuid="b5c619fa-def3-11e6-bf01-fe55135034f3" version="02.00.010" unit="d05bb823-ecdf-4686-8c40-bf1d9257859f"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="EP-freshwater"  uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b" version="01.00.010" unit="0429039d-a61d-4590-ba67-aa4a20a810a1"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3" version="01.02.009" unit="71b4d617-0ec9-4d3f-b65e-e438940c2401"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="HTP-c"          uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c" version="01.01.000" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="HTP-nc"         uuid="7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8" version="01.00.000" unit="d4c9523e-2d7e-49fd-8469-998f547d3a70" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="IRP"            uuid="b5c632be-def3-11e6-bf01-fe55135034f3" version="01.00.011" unit="456b05bf-1415-44a9-9993-02452f554c09" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="SQP"            uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="f130951c-e67f-4f7f-8dd4-665de3974e18" optional="true" A1-A3="yes" A4="yes" A5="yes" B1="yes" B6="yes" C1-C4="yes" A1-C4="yes" D="yes"/>
+            <LCIAIndicator name="ODP"            uuid="b5c629d6-def3-11e6-bf01-fe55135034f3" version="02.00.012" unit="d9e957c9-7309-4474-bf3a-7777df6c4e5b"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="POCP"           uuid="b5c610fe-def3-11e6-bf01-fe55135034f3" version="02.01.000" unit="d27c25f8-fbc1-44c6-b47b-4adbae4199c6"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="ADP-f"          uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="93a60a57-a3c8-11da-a746-0800200c9a66"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="ADP-mm"         uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01" version="01.00.010" unit="54ccd2d9-a32a-4fc2-923d-f2c8c93e89d4"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="WDP"            uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01" version="03.00.014" unit="6ae2df01-888e-46c8-b17d-49fa3869b476"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+        </xsl:variable>
+
+        <!-- EN 15804+A2 indicators describing resource use, waste categories and output flows (exchanges),
+             the same for EF 3.0 and EF 3.1 -->
+        <xsl:variable name="A2ExchangeIndicatorsLiteral">
+            <!-- Indicators describing resource use (exchanges) -->
+            <ExchangeIndicator name="PERE"  uuid="20f32be5-0398-4288-9b6d-accddd195317" A1-A3="no"    A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="PERM"  uuid="fb3ec0de-548d-4508-aea5-00b73bf6f702" A1-A3="no"    A4="yes" A5="yes" B1="yes" B6="no" C1-C4="yes" A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="PERT"  uuid="53f97275-fa8a-4cdd-9024-65936002acd0" A1-A3="no"    A4="yes" A5="yes" B1="yes" B6="no" C1-C4="yes" A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="PENRE" uuid="ac857178-2b45-46ec-892a-a9a4332f0372" A1-A3="no"    A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="PENRM" uuid="1421caa0-679d-4bf4-b282-0eb850ccae27" A1-A3="no"    A4="yes" A5="yes" B1="yes" B6="no" C1-C4="yes" A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="PENRT" uuid="06159210-646b-4c8d-8583-da9b3b95a6c1" A1-A3="no"    A4="yes" A5="yes" B1="yes" B6="no" C1-C4="yes" A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="SM"    uuid="c6a1f35f-2d09-4f54-8dfb-97e502e1ce92" A1-A3="no"    A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="RSF"   uuid="64333088-a55f-4aa2-9a31-c10b07816787" A1-A3="no"    A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="NRSF"  uuid="89def144-d39a-4287-b86f-efde453ddcb2" A1-A3="no"    A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="FW"    uuid="3cf952c8-f3a4-461d-8c96-96456ca62246" A1-A3="no"    A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="yes"/>
+            <!-- Environmental information describing waste categories (exchanges) -->
+            <ExchangeIndicator name="HWD"   uuid="430f9e0f-59b2-46a0-8e0d-55e0e84948fc" A1-A3="no"    A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="NHWD"  uuid="b29ef66b-e286-4afa-949f-62f1a7b4d7fa" A1-A3="no"    A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="yes"/>
+            <ExchangeIndicator name="RWD"   uuid="3449546e-52ad-4b39-b809-9fb77cea8ff6" A1-A3="no"    A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="yes"/>
+            <!-- Environmental information describing output flows (exchanges) -->
+            <ExchangeIndicator name="CRU"   uuid="a2b32f97-3fc7-4af2-b209-525bc6426f33" A1-A3="n.rel" A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="n.rel"/>
+            <ExchangeIndicator name="MFR"   uuid="d7fe48a5-4103-49c8-9aae-b0b5dfdbd6ae" A1-A3="n.rel" A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="n.rel"/>
+            <ExchangeIndicator name="MER"   uuid="59a9181c-3aaf-46ee-8b13-2b3723b6e447" A1-A3="n.rel" A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="n.rel"/>
+            <ExchangeIndicator name="EEE"   uuid="4da0c987-2b76-40d6-9e9e-82a017aaaf29" A1-A3="n.rel" A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="n.rel"/>
+            <ExchangeIndicator name="EET"   uuid="98daf38a-7a79-46d3-9a37-2b7bd0955810" A1-A3="n.rel" A4="no"  A5="no"  B1="no"  B6="no" C1-C4="no"  A1-C4="no" D="n.rel"/>
         </xsl:variable>
 
         <xsl:variable name="A1LCIAIndicators"
                       select="document('')//xsl:variable[@name='A1LCIAIndicatorsLiteral']/*" />
 
-        <xsl:variable name="A2EF30LCIAIndicators"
-                      select="document('')//xsl:variable[@name='A2EF30LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
-
-        <xsl:variable name="A2EF31LCIAIndicators"
-                      select="document('')//xsl:variable[@name='A2EF31LCIAIndicatorsLiteral']/*[not(@optional='true')]" />
-
-        <!-- Matrix: which indicator/module combinations may be negative (yes), must not be negative (no), or are not relevant (n.rel).
-             Source: Pruefregel_negativeVorzeichen_2025-04-30_nachBespr.xlsx, agreed with T. Brockmann.
-             uuid    = EF 3.0 UUID; uuidEF31 = EF 3.1 UUID (only set where the UUID differs between EF 3.0 and 3.1).
-             Modules A1, A2, A3, B2–B5, B7, C1–C4 individually are not listed → not checked. -->
-        <xsl:variable name="negativeValuesMatrixLiteral">
-            <!-- Core environmental impact indicators -->
-            <indicator name="GWP-total"      uuid="6a37f984-a4b3-458a-a20a-64418c145fa2" uuidEF31="a7ea142a-9749-11ed-a8fc-0242ac120002"  A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="GWP-fossil"     uuid="5f635281-343e-44fb-83df-1971b155e6b6" uuidEF31="a7ea19c0-9749-11ed-a8fc-0242ac120002"  A1-A3="no"  A4="no"  A5="no"  B1="yes" B6="no"  C1-C4="yes" A1-C4="yes" D="yes"/>
-            <indicator name="GWP-biogenic"   uuid="2356e1ab-0185-4db5-86e5-16de51c7485c" uuidEF31="a7ea186c-9749-11ed-a8fc-0242ac120002"  A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="GWP-luluc"      uuid="4331bbdb-978a-490d-8707-eeb047f01a55" uuidEF31="a7ea1ae2-9749-11ed-a8fc-0242ac120002"  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="ODP"            uuid="b5c629d6-def3-11e6-bf01-fe55135034f3"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="AP"             uuid="b5c611c6-def3-11e6-bf01-fe55135034f3"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="EP-freshwater"  uuid="b53ec18f-7377-4ad3-86eb-cc3f4f276b2b"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="EP-marine"      uuid="b5c619fa-def3-11e6-bf01-fe55135034f3"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="EP-terrestrial" uuid="b5c614d2-def3-11e6-bf01-fe55135034f3"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="POCP"           uuid="b5c610fe-def3-11e6-bf01-fe55135034f3"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="ADP-mm"         uuid="b2ad6494-c78d-11e6-9d9d-cec0c932ce01"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="ADP-f"          uuid="b2ad6110-c78d-11e6-9d9d-cec0c932ce01"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="WDP"            uuid="b2ad66ce-c78d-11e6-9d9d-cec0c932ce01"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <!-- Additional environmental impact indicators -->
-            <indicator name="PM"             uuid="b5c602c6-def3-11e6-bf01-fe55135034f3"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="IRP"            uuid="b5c632be-def3-11e6-bf01-fe55135034f3"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="ETP-fw"         uuid="ee1082d1-b0f7-43ca-a1f0-21e2a4a74511" uuidEF31="05316e7a-b254-4bea-9cf0-6bf33eb5c630"  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="HTP-c"          uuid="2299222a-bbd8-474f-9d4f-4dd1f18aea7c"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="HTP-nc"         uuid="3af763a5-b7a1-48c9-9cee-1f223481fcef"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="SQP"            uuid="b2ad6890-c78d-11e6-9d9d-cec0c932ce01"                                                  A1-A3="yes" A4="yes" A5="yes" B1="yes" B6="yes" C1-C4="yes" A1-C4="yes" D="yes"/>
-            <!-- Indicators describing resource use (exchanges) -->
-            <indicator name="PERE"           uuid="20f32be5-0398-4288-9b6d-accddd195317"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="PERM"           uuid="fb3ec0de-548d-4508-aea5-00b73bf6f702"                                                  A1-A3="no"  A4="yes" A5="yes" B1="yes" B6="no"  C1-C4="yes" A1-C4="no"  D="yes"/>
-            <indicator name="PERT"           uuid="53f97275-fa8a-4cdd-9024-65936002acd0"                                                  A1-A3="no"  A4="yes" A5="yes" B1="yes" B6="no"  C1-C4="yes" A1-C4="no"  D="yes"/>
-            <indicator name="PENRE"          uuid="ac857178-2b45-46ec-892a-a9a4332f0372"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="PENRM"          uuid="1421caa0-679d-4bf4-b282-0eb850ccae27"                                                  A1-A3="no"  A4="yes" A5="yes" B1="yes" B6="no"  C1-C4="yes" A1-C4="no"  D="yes"/>
-            <indicator name="PENRT"          uuid="06159210-646b-4c8d-8583-da9b3b95a6c1"                                                  A1-A3="no"  A4="yes" A5="yes" B1="yes" B6="no"  C1-C4="yes" A1-C4="no"  D="yes"/>
-            <indicator name="SM"             uuid="c6a1f35f-2d09-4f54-8dfb-97e502e1ce92"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="RSF"            uuid="64333088-a55f-4aa2-9a31-c10b07816787"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="NRSF"           uuid="89def144-d39a-4287-b86f-efde453ddcb2"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="FW"             uuid="3cf952c8-f3a4-461d-8c96-96456ca62246"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <!-- Environmental information describing waste categories (exchanges) -->
-            <indicator name="HWD"            uuid="430f9e0f-59b2-46a0-8e0d-55e0e84948fc"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="NHWD"           uuid="b29ef66b-e286-4afa-949f-62f1a7b4d7fa"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <indicator name="RWD"            uuid="3449546e-52ad-4b39-b809-9fb77cea8ff6"                                                  A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <!-- Environmental information describing output flows (exchanges) -->
-            <indicator name="CRU"            uuid="a2b32f97-3fc7-4af2-b209-525bc6426f33"                                                  A1-A3="n.rel" A4="no"    A5="no"    B1="no"    B6="no"    C1-C4="no"    A1-C4="no"    D="n.rel"/>
-            <indicator name="MFR"            uuid="d7fe48a5-4103-49c8-9aae-b0b5dfdbd6ae"                                                  A1-A3="n.rel" A4="no"    A5="no"    B1="no"    B6="no"    C1-C4="no"    A1-C4="no"    D="n.rel"/>
-            <indicator name="MER"            uuid="59a9181c-3aaf-46ee-8b13-2b3723b6e447"                                                  A1-A3="n.rel" A4="no"    A5="no"    B1="no"    B6="no"    C1-C4="no"    A1-C4="no"    D="n.rel"/>
-            <indicator name="EEE"            uuid="4da0c987-2b76-40d6-9e9e-82a017aaaf29"                                                  A1-A3="n.rel" A4="no"    A5="no"    B1="no"    B6="no"    C1-C4="no"    A1-C4="no"    D="n.rel"/>
-            <indicator name="EET"            uuid="98daf38a-7a79-46d3-9a37-2b7bd0955810"                                                  A1-A3="n.rel" A4="no"    A5="no"    B1="no"    B6="no"    C1-C4="no"    A1-C4="no"    D="n.rel"/>
-        </xsl:variable>
-
-        <xsl:variable name="negativeValuesMatrix"
-                      select="document('')//xsl:variable[@name='negativeValuesMatrixLiteral']/*"/>
+        <xsl:variable name="A2LCIAAndExchangeIndicators"
+                      select="document('')//xsl:variable[@name='A2EF30LCIAIndicatorsLiteral' or @name='A2EF31LCIAIndicatorsLiteral' or @name='A2ExchangeIndicatorsLiteral']/*"/>
 
         <!-- EN 15804+A1 -->
         <xsl:if test="$complianceA1_declared!=0">
@@ -153,11 +128,11 @@
             </xsl:call-template>
         </xsl:if>
 
-        <!-- EN 15804+A2 (EF 3.0 or EF 3.1): full module coverage via negativeValuesMatrix -->
+        <!-- EN 15804+A2 (EF 3.0 or EF 3.1): full module coverage via the module attributes of the indicators -->
         <xsl:if test="$complianceA2_EF30_declared!=0 or $complianceA2_EF31_declared!=0">
             <xsl:call-template name="checkNegativeValuesMatrix">
                 <xsl:with-param name="originalDocument" select="/"/>
-                <xsl:with-param name="negativeValuesMatrix" select="$negativeValuesMatrix"/>
+                <xsl:with-param name="indicators" select="$A2LCIAAndExchangeIndicators"/>
             </xsl:call-template>
         </xsl:if>
 
@@ -482,18 +457,18 @@
     </xsl:template>
 
 
-    <!-- Check for negative values across all modules using the negativeValuesMatrix.
-         Emits a warning whenever an epd:amount is negative and the matrix says 'no' for that
+    <!-- Check for negative values across all modules using the module attributes of the indicators.
+         Emits a warning whenever an epd:amount is negative and the indicator says 'no' for that
          indicator/module combination.  Covers both LCIA results and exchanges (resource use,
          waste, output-flow indicators).  Called only when EN 15804+A2 compliance is declared. -->
     <xsl:template name="checkNegativeValuesMatrix">
         <xsl:param name="originalDocument"/>
-        <xsl:param name="negativeValuesMatrix"/>
+        <xsl:param name="indicators"/>
 
         <!-- LCIA result indicators (GWP-*, ODP, AP, EP-*, POCP, ADP-*, WDP, PM, IRP, ETP-fw, HTP-*, SQP) -->
         <xsl:for-each select="$originalDocument/process:processDataSet/process:LCIAResults/process:LCIAResult">
             <xsl:variable name="refId" select="process:referenceToLCIAMethodDataSet/@refObjectId"/>
-            <xsl:variable name="row" select="$negativeValuesMatrix[@uuid = $refId or @uuidEF31 = $refId]"/>
+            <xsl:variable name="row" select="$indicators[@uuid = $refId][1]"/>
             <xsl:if test="$row">
                 <xsl:for-each select="common:other/epd:amount[string-length(text()) != 0 and starts-with(., '-')]">
                     <xsl:variable name="module" select="@epd:module"/>
@@ -510,7 +485,7 @@
         <!-- Exchange indicators (PERE/PERM/PERT, PENRE/PENRM/PENRT, SM, RSF, NRSF, FW, HWD, NHWD, RWD, CRU, MFR, MER, EEE, EET) -->
         <xsl:for-each select="$originalDocument/process:processDataSet/process:exchanges/process:exchange">
             <xsl:variable name="refId" select="process:referenceToFlowDataSet/@refObjectId"/>
-            <xsl:variable name="row" select="$negativeValuesMatrix[@uuid = $refId or @uuidEF31 = $refId]"/>
+            <xsl:variable name="row" select="$indicators[@uuid = $refId][1]"/>
             <xsl:if test="$row">
                 <xsl:for-each select="common:other/epd:amount[string-length(text()) != 0 and starts-with(., '-')]">
                     <xsl:variable name="module" select="@epd:module"/>
