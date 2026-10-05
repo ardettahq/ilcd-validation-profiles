@@ -22,6 +22,9 @@ import com.okworx.ilcd.validation.profile.Profile;
 /**
  * Validates each {@link ValidationCase} of the module with the module's profile and compares the messages from the
  * profile's own stylesheet (not from included profiles) with the expected ones.
+ * <p>
+ * With the system property <code>updateExpected</code> set to true (<code>mvn verify -DupdateExpected</code>), differing
+ * expected messages are replaced with the actual ones instead, see {@link ValidationCase#updateExpected(List)}.
  */
 @RunWith(Parameterized.class)
 public class ValidationCaseIT {
@@ -57,11 +60,17 @@ public class ValidationCaseIT {
 			actual.add((event.getSeverity() == Severity.ERROR ? "Validation error: " : "Validation warning: ") + event.getMessage());
 		}
 
+		if (Boolean.getBoolean("updateExpected") && !normalized(validationCase.getExpected()).equals(normalized(actual))) {
+			validationCase.updateExpected(actual);
+			System.out.println("Updated the expected messages of " + validationCase);
+			return;
+		}
+
 		assertEquals("messages for " + validationCase, normalized(validationCase.getExpected()), normalized(actual));
 	}
 
 	/** sorted, with whitespace runs collapsed, one message per line for readable diffs */
 	private static String normalized(List<String> messages) {
-		return messages.stream().map(m -> m.trim().replaceAll("\\s+", " ")).sorted().collect(Collectors.joining("\n"));
+		return messages.stream().map(ValidationCase::normalize).sorted().collect(Collectors.joining("\n"));
 	}
 }

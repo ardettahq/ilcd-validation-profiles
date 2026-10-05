@@ -65,3 +65,25 @@ ignored.
 
 The headers use the same format as the output of `xsltproc <stylesheet> <dataset>`, so single-file validation cases can
 still be checked by hand with `xsltproc`.
+
+### Updating expected messages
+
+When the wording of messages changes, run
+
+```bash
+mvn verify -DupdateExpected
+```
+
+in the module. Instead of failing, each validation case whose messages differ gets its expected messages replaced with
+the actual ones, in place of the old ones in the header. Messages that are still produced keep their order, new ones are
+added after them. Review the changes with `git diff` before committing them: update mode accepts whatever the profile
+produces, including regressions.
+
+Update mode leaves a validation case failing, to be updated by hand, if
+
+- more than one dataset of a folder lists expected messages,
+- no messages are produced any more (state in the header that none are expected instead), or
+- messages are produced although the header says that none are expected.
+
+Documentation such as `Changes_Rules.md` should describe the rules (what is checked, error or warning), not quote the
+messages, so that it doesn't need to be kept in sync with their wording.
