@@ -4,6 +4,11 @@
 
     The mean value '2' of the reference flow property is a valid number, but neither 1 nor 1000.
 
+    This is the fallback for ilcd-validation versions without the dataset lookup; with the lookup, the reference
+    quantity is checked from the process instead (see process-flow-cross-checks).
+
+    Stylesheet parameter: datasetLookupAvailable=false
+
     The dataset is otherwise complete, so only the following message is expected:
 
     Validation warning: The declared reference quantity (Bezugsgröße) is 2, but expected values are 1 (e.g. 1 kg, 1 m³, 1 m²) or 1000 (e.g. 1000 kg).
