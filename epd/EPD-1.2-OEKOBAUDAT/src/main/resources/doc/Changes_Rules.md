@@ -37,7 +37,7 @@
     (e.g. 14 or 13.87 for a grammage of 13.8696), or if it is within 0.1 % of it. 0 is never accepted.
   - If A1-A3 GWP-biogenic (EN15804+A2, EF 3.0 or EF 3.1) is a number other than 0, the product flow must declare the
     flow property 'Carbon content (biogenic)'. Otherwise a warning is issued, which points out that it may only be
-    omitted if the mass of biogenic-carbon-containing materials in the product is less than 5 % of the mass of the
+    omitted if the mass of materials containing biogenic carbon in the product is less than 5 % of the mass of the
     product (EN 15804+A2, 7.2.4). Amounts that are not numbers, e.g. 'ND', don't count as non-zero.
   - If the product flow is not available in any version, e.g. when a single process is validated, an error is issued
     saying that the associated reference flow cannot be resolved.

@@ -759,7 +759,7 @@
         <xsl:if test="$nonZeroAmounts and not($flow/flow:flowProperties/flow:flowProperty/flow:referenceToFlowPropertyDataSet[@refObjectId='62e503ce-544a-4599-b2ad-bcea15a7bf20'])">
             <xsl:call-template name="validationEvent">
                 <xsl:with-param name="type" select="'warning'"/>
-                <xsl:with-param name="message">A1-A3 GWP-biogenic is declared as non-zero (<xsl:value-of select="$complianceLabel"/>), but the product flow '<xsl:value-of select="$flow/flow:flowInformation/flow:dataSetInformation/flow:name/flow:baseName[1]"/>' does not declare the flow property 'Carbon content (biogenic)'. It may only be omitted if the mass of biogenic-carbon-containing materials in the product is less than 5 % of the mass of the product (EN 15804+A2, 7.2.4).</xsl:with-param>
+                <xsl:with-param name="message">A1-A3 GWP-biogenic is declared as non-zero (<xsl:value-of select="$complianceLabel"/>), but the product flow '<xsl:value-of select="$flow/flow:flowInformation/flow:dataSetInformation/flow:name/flow:baseName[1]"/>' does not declare the flow property 'Carbon content (biogenic)'. It may only be omitted if the mass of materials containing biogenic carbon in the product is less than 5 % of the mass of the product (EN 15804+A2, 7.2.4).</xsl:with-param>
             </xsl:call-template>
         </xsl:if>
     </xsl:template>
