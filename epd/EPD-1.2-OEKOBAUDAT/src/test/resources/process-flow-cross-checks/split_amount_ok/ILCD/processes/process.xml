@@ -2,7 +2,7 @@
 <!--
     Validation case for the cross-checks between a process and its product flow (EPD-1.2-OEKOBAUDAT).
 
-    Message filter: Bezugsgröße|GWP-biogenic is declared as non-zero|'conversion factor to 1 kg' is not a valid number
+    Message filter: Bezugsgröße|GWP-biogenic is declared as non-zero|'conversion factor to 1 kg' is not
 
     Process amount 1000 and flow mean value 0.001 give a reference quantity of 1, which is fine even though the flow mean value alone is neither 1 nor 1000.
 

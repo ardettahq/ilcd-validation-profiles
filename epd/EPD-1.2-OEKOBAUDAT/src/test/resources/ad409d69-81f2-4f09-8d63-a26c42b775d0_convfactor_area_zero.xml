@@ -4,9 +4,15 @@
     
     A conversion factor of '0' is never accepted, whatever the grammage.
     
+    The value of the conversion factor depends on the reference quantity and is checked from the process if the
+    datasets can be looked up (see process-flow-cross-checks); here the mean value 1 of the reference flow property
+    is taken as the reference quantity instead.
+
+    Stylesheet parameter: datasetLookupAvailable=false
+
     The dataset is otherwise complete, so only the following message is expected:
 
-    Validation error: Reference flow property is 'Area' (m²), so the value of the material property 'conversion factor to 1 kg' (0) must match the value of the material property 'grammage' (13.97).
+    Validation error: The reference quantity (Bezugsgröße) of the product flow 'Conversion factor test product (area zero)' is 1 m² and its material property 'grammage' is 13.97, so the value of its material property 'conversion factor to 1 kg' (0), the mass of the reference quantity in kg, must be 13.97.
 -->
 <f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">
    <f:flowInformation>

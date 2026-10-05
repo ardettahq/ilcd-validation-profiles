@@ -1,7 +1,8 @@
 # Process / product flow cross-check validation cases
 
 Validation cases for the checks in `oekobaudat-validation.xsl` that compare a process with its product flow: the
-reference quantity (Bezugsgröße, `checkReferenceQuantity`) and the biogenic carbon content
+reference quantity (Bezugsgröße, `checkReferenceQuantity`), the 'conversion factor to 1 kg' that depends on it
+(`checkConversionFactor`) and the biogenic carbon content
 (`checkGWPBiogenicCarbonContent`). These checks look up the product flow by UUID and version through ilcd-validation
 (3.1.0 or later), so they can't be run with `xsltproc` on a single file.
 

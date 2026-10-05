@@ -387,38 +387,96 @@
                     </xsl:call-template>
                 </xsl:if>
 
-                <!-- 'Mass': the conversion factor must be 1 for a reference quantity of 1 kg (if declared), and 0.001 for
-                     1000 kg, where it is mandatory (OKW-153); other reference quantities are not checked here. For
-                     'Volume', 'Area' and 'Length' it doesn't depend on the reference quantity and is checked for the flow. -->
-                <xsl:variable name="matMLContent" select="$flow/flow:flowInformation/flow:dataSetInformation/common:other/matml:MatML_Doc"/>
-                <xsl:variable name="convfactor" select="normalize-space($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$matMLContent/matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='conversion factor to 1 kg']]/@id]/matml:Data)"/>
-                <xsl:if test="$refFlowProperty/flow:referenceToFlowPropertyDataSet/@refObjectId='93a60a56-a3c8-11da-a746-0800200b9a66' and ($differsFrom1!='true' or $differsFrom1000!='true')">
-                    <xsl:variable name="expectedFactor">
-                        <xsl:choose>
-                            <xsl:when test="$differsFrom1!='true'">1</xsl:when>
-                            <xsl:otherwise>0.001</xsl:otherwise>
-                        </xsl:choose>
-                    </xsl:variable>
-                    <xsl:variable name="convfactorMismatch">
-                        <xsl:call-template name="conversionFactorMismatch">
-                            <xsl:with-param name="value" select="$convfactor"/>
-                            <xsl:with-param name="expected" select="$expectedFactor"/>
-                        </xsl:call-template>
-                    </xsl:variable>
-                    <xsl:choose>
-                        <xsl:when test="$convfactor='' and $expectedFactor='0.001'">
-                            <xsl:call-template name="validationEvent">
-                                <xsl:with-param name="message">The reference quantity (Bezugsgröße) of the product flow '<xsl:value-of select="$flowName"/>' is 1000 kg, so its material property 'conversion factor to 1 kg' must be declared, with the value 0.001.</xsl:with-param>
-                            </xsl:call-template>
-                        </xsl:when>
-                        <!-- a conversion factor that isn't a number is reported for the flow -->
-                        <xsl:when test="$convfactor!='' and number($convfactor)=number($convfactor) and $convfactorMismatch='true'">
-                            <xsl:call-template name="validationEvent">
-                                <xsl:with-param name="message">The reference quantity (Bezugsgröße) of the product flow '<xsl:value-of select="$flowName"/>' is <xsl:value-of select="$refQuantity"/> kg, so the value of its material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>) must be <xsl:value-of select="$expectedFactor"/>.</xsl:with-param>
-                            </xsl:call-template>
-                        </xsl:when>
-                    </xsl:choose>
-                </xsl:if>
+                <xsl:call-template name="checkConversionFactor">
+                    <xsl:with-param name="flow" select="$flow"/>
+                    <xsl:with-param name="refQuantity" select="$refQuantity"/>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:if>
+    </xsl:template>
+
+
+    <!-- arguments: matMLContent - the MatML_Doc element of a flow
+                    name         - the name of a material property (lower case)
+         returns:   the value of the material property, whitespace normalized (empty string if not declared) -->
+    <xsl:template name="materialPropertyValue">
+        <xsl:param name="matMLContent"/>
+        <xsl:param name="name"/>
+
+        <xsl:value-of select="normalize-space($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=$matMLContent/matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')=$name]]/@id]/matml:Data)"/>
+    </xsl:template>
+
+    <!-- checks the value of the material property 'conversion factor to 1 kg' of a product flow (OKW-153): it is the
+         mass in kg of the reference quantity (Bezugsgröße), i.e. the reference quantity itself for 'Mass' (1 for 1 kg,
+         1000 for 1000 kg), and the reference quantity multiplied by 'gross density' for 'Volume', 'grammage' for
+         'Area', 'linear density' for 'Length' and 'weight per piece' for 'Number of items' (e.g. 120 for 10 m² at a
+         grammage of 12 kg/m²). Other reference flow properties are not checked. Whether the conversion factor and the
+         other material properties are declared and are numbers is checked for the flow (checkFlowMaterialProperties).
+         arguments: flow        - the product flow dataset
+                    refQuantity - the reference quantity, in units of the reference flow property -->
+    <xsl:template name="checkConversionFactor">
+        <xsl:param name="flow"/>
+        <xsl:param name="refQuantity"/>
+
+        <xsl:variable name="flowName" select="$flow/flow:flowInformation/flow:dataSetInformation/flow:name/flow:baseName[1]"/>
+        <xsl:variable name="refFP" select="$flow/flow:flowProperties/flow:flowProperty[@dataSetInternalID=$flow/flow:flowInformation/flow:quantitativeReference/flow:referenceToReferenceFlowProperty]/flow:referenceToFlowPropertyDataSet/@refObjectId"/>
+        <xsl:variable name="matMLContent" select="$flow/flow:flowInformation/flow:dataSetInformation/common:other/matml:MatML_Doc"/>
+
+        <xsl:variable name="convfactor">
+            <xsl:call-template name="materialPropertyValue">
+                <xsl:with-param name="matMLContent" select="$matMLContent"/>
+                <xsl:with-param name="name" select="'conversion factor to 1 kg'"/>
+            </xsl:call-template>
+        </xsl:variable>
+
+        <!-- the material property giving the mass of one unit of the reference flow property, and that unit -->
+        <xsl:variable name="propertyName">
+            <xsl:choose>
+                <xsl:when test="$refFP='93a60a56-a3c8-22da-a746-0800200c9a66'">gross density</xsl:when>
+                <xsl:when test="$refFP='93a60a56-a3c8-19da-a746-0800200c9a66'">grammage</xsl:when>
+                <xsl:when test="$refFP='838aaa23-0117-11db-92e3-0800200c9a66'">linear density</xsl:when>
+                <xsl:when test="$refFP='01846770-4cfe-4a25-8ad9-919d8d378345'">weight per piece</xsl:when>
+            </xsl:choose>
+        </xsl:variable>
+        <xsl:variable name="unit">
+            <xsl:choose>
+                <xsl:when test="$refFP='93a60a56-a3c8-11da-a746-0800200b9a66'">kg</xsl:when>
+                <xsl:when test="$refFP='93a60a56-a3c8-22da-a746-0800200c9a66'">m³</xsl:when>
+                <xsl:when test="$refFP='93a60a56-a3c8-19da-a746-0800200c9a66'">m²</xsl:when>
+                <xsl:when test="$refFP='838aaa23-0117-11db-92e3-0800200c9a66'">m</xsl:when>
+                <xsl:when test="$refFP='01846770-4cfe-4a25-8ad9-919d8d378345'">piece(s)</xsl:when>
+            </xsl:choose>
+        </xsl:variable>
+        <xsl:variable name="propertyValue">
+            <xsl:if test="$propertyName!=''">
+                <xsl:call-template name="materialPropertyValue">
+                    <xsl:with-param name="matMLContent" select="$matMLContent"/>
+                    <xsl:with-param name="name" select="$propertyName"/>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:variable>
+
+        <!-- NaN if it can't be determined, e.g. because the material property is missing or not a number -->
+        <xsl:variable name="expected">
+            <xsl:choose>
+                <xsl:when test="$unit='kg'"><xsl:value-of select="number($refQuantity)"/></xsl:when>
+                <xsl:when test="$propertyName!=''"><xsl:value-of select="number($refQuantity) * number($propertyValue)"/></xsl:when>
+                <xsl:otherwise>NaN</xsl:otherwise>
+            </xsl:choose>
+        </xsl:variable>
+
+        <!-- a conversion factor that is missing or isn't a number is reported for the flow -->
+        <xsl:if test="$convfactor!='' and number($convfactor)=number($convfactor) and number($expected)=number($expected)">
+            <xsl:variable name="mismatch">
+                <xsl:call-template name="conversionFactorMismatch">
+                    <xsl:with-param name="value" select="$convfactor"/>
+                    <xsl:with-param name="expected" select="$expected"/>
+                </xsl:call-template>
+            </xsl:variable>
+            <xsl:if test="$mismatch='true'">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">The reference quantity (Bezugsgröße) of the product flow '<xsl:value-of select="$flowName"/>' is <xsl:value-of select="format-number($refQuantity, '0.##########')"/><xsl:text> </xsl:text><xsl:value-of select="$unit"/><xsl:if test="$propertyName!=''"> and its material property '<xsl:value-of select="$propertyName"/>' is <xsl:value-of select="$propertyValue"/></xsl:if>, so the value of its material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>), the mass of the reference quantity in kg, must be <xsl:value-of select="format-number($expected, '0.##########')"/>.</xsl:with-param>
+                </xsl:call-template>
             </xsl:if>
         </xsl:if>
     </xsl:template>
@@ -497,10 +555,26 @@
             </xsl:when>
         </xsl:choose>
 
-        <!-- the conversion factor, if declared, must be a number -->
-        <xsl:if test="normalize-space($convfactor)!='' and not(number($convfactor)=number($convfactor))">
-            <xsl:call-template name="validationEvent">
-                <xsl:with-param name="message">The value '<xsl:value-of select="normalize-space($convfactor)"/>' of the material property 'conversion factor to 1 kg' is not a valid number.</xsl:with-param>
+        <!-- the conversion factor is mandatory (OKW-153) and must be a number -->
+        <xsl:choose>
+            <xsl:when test="normalize-space($convfactor)=''">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">The material property 'conversion factor to 1 kg' is not declared, but it is mandatory.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:when>
+            <xsl:when test="not(number($convfactor)=number($convfactor))">
+                <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="message">The value '<xsl:value-of select="normalize-space($convfactor)"/>' of the material property 'conversion factor to 1 kg' is not a valid number.</xsl:with-param>
+                </xsl:call-template>
+            </xsl:when>
+        </xsl:choose>
+
+        <!-- its value depends on the reference quantity, which is checked from the process (see checkReferenceQuantity);
+             if that isn't possible, the mean value of the reference flow property is taken as the reference quantity -->
+        <xsl:if test="not($datasetLookupAvailable) and number($refFPMeanValue)=number($refFPMeanValue)">
+            <xsl:call-template name="checkConversionFactor">
+                <xsl:with-param name="flow" select="/flow:flowDataSet"/>
+                <xsl:with-param name="refQuantity" select="number($refFPMeanValue)"/>
             </xsl:call-template>
         </xsl:if>
 
@@ -519,10 +593,7 @@
             </xsl:when>
         </xsl:choose>
 
-        <!-- required material properties per reference flow property, and the value of 'conversion factor to 1 kg'
-             (OKW-153): it must match 'gross density' for 'Volume', 'grammage' for 'Area' and 'linear density' for
-             'Length'; for 'Mass' it depends on the reference quantity and is checked from the process
-             (see checkReferenceQuantity) -->
+        <!-- required material properties per reference flow property -->
         <xsl:choose>
             <!-- Volume (m³) -->
             <xsl:when test="$refFP='93a60a56-a3c8-22da-a746-0800200c9a66'">
@@ -530,19 +601,6 @@
                 <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density'])=0">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="message">Reference flow property is 'Volume', but required material property 'gross density' is not declared.</xsl:with-param>
-                    </xsl:call-template>
-                </xsl:if>
-                <xsl:variable name="grossdensity" select="normalize-space($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='gross density']]/@id]/matml:Data)"/>
-                <xsl:variable name="grossdensityMismatch">
-                    <xsl:call-template name="conversionFactorMismatch">
-                        <xsl:with-param name="value" select="$convfactor"/>
-                        <xsl:with-param name="expected" select="$grossdensity"/>
-                    </xsl:call-template>
-                </xsl:variable>
-                <!-- a conversion factor that isn't a number is reported above -->
-                <xsl:if test="normalize-space($convfactor)!='' and number($convfactor)=number($convfactor) and $grossdensity!='' and $grossdensityMismatch='true'">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Reference flow property is 'Volume' (m³), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="normalize-space($convfactor)"/>) must match the value of the material property 'gross density' (<xsl:value-of select="$grossdensity"/>).</xsl:with-param>
                     </xsl:call-template>
                 </xsl:if>
             </xsl:when>
@@ -559,19 +617,6 @@
                         <xsl:with-param name="message">Reference flow property is 'Area', but required material property 'layer thickness' is not declared.</xsl:with-param>
                     </xsl:call-template>
                 </xsl:if>
-                <xsl:variable name="grammage" select="normalize-space($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='grammage']]/@id]/matml:Data)"/>
-                <xsl:variable name="grammageMismatch">
-                    <xsl:call-template name="conversionFactorMismatch">
-                        <xsl:with-param name="value" select="$convfactor"/>
-                        <xsl:with-param name="expected" select="$grammage"/>
-                    </xsl:call-template>
-                </xsl:variable>
-                <!-- a conversion factor that isn't a number is reported above -->
-                <xsl:if test="normalize-space($convfactor)!='' and number($convfactor)=number($convfactor) and $grammage!='' and $grammageMismatch='true'">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Reference flow property is 'Area' (m²), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="normalize-space($convfactor)"/>) must match the value of the material property 'grammage' (<xsl:value-of select="$grammage"/>).</xsl:with-param>
-                    </xsl:call-template>
-                </xsl:if>
             </xsl:when>
             <!-- Length (m) -->
             <xsl:when test="$refFP='838aaa23-0117-11db-92e3-0800200c9a66'">
@@ -579,19 +624,6 @@
                 <xsl:if test="count($matMLContent/matml:Metadata/matml:PropertyDetails/matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='linear density'])=0">
                     <xsl:call-template name="validationEvent">
                         <xsl:with-param name="message">Reference flow property is 'Length', but required material property 'linear density' is not declared.</xsl:with-param>
-                    </xsl:call-template>
-                </xsl:if>
-                <xsl:variable name="lineardensity" select="normalize-space($matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=//matml:Metadata/matml:PropertyDetails[matml:Name[translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='linear density']]/@id]/matml:Data)"/>
-                <xsl:variable name="lineardensityMismatch">
-                    <xsl:call-template name="conversionFactorMismatch">
-                        <xsl:with-param name="value" select="$convfactor"/>
-                        <xsl:with-param name="expected" select="$lineardensity"/>
-                    </xsl:call-template>
-                </xsl:variable>
-                <!-- a conversion factor that isn't a number is reported above -->
-                <xsl:if test="normalize-space($convfactor)!='' and number($convfactor)=number($convfactor) and $lineardensity!='' and $lineardensityMismatch='true'">
-                    <xsl:call-template name="validationEvent">
-                        <xsl:with-param name="message">Reference flow property is 'Length' (m), so the value of the material property 'conversion factor to 1 kg' (<xsl:value-of select="normalize-space($convfactor)"/>) must match the value of the material property 'linear density' (<xsl:value-of select="$lineardensity"/>).</xsl:with-param>
                     </xsl:call-template>
                 </xsl:if>
             </xsl:when>

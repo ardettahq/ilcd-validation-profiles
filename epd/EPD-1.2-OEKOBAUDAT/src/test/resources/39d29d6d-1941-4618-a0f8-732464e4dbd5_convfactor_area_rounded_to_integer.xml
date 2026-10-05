@@ -5,6 +5,12 @@
     The conversion factor '14' is the grammage '13.97' rounded to an integer, which is accepted: the grammage
     rounds to the conversion factor at the number of decimals the conversion factor is given with.
     
+    The value of the conversion factor depends on the reference quantity and is checked from the process if the
+    datasets can be looked up (see process-flow-cross-checks); here the mean value 1 of the reference flow property
+    is taken as the reference quantity instead.
+
+    Stylesheet parameter: datasetLookupAvailable=false
+
     The dataset is otherwise complete, so no messages are expected.
 -->
 <f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">

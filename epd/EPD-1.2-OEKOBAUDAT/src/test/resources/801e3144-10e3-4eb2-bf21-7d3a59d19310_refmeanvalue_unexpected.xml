@@ -2,7 +2,8 @@
 <!--
     Test dataset for the mean value of the reference flow property in checkFlowMaterialProperties (EPD-1.2-OEKOBAUDAT).
 
-    The mean value '2' of the reference flow property is a valid number, but neither 1 nor 1000.
+    The mean value '2' of the reference flow property is a valid number, but neither 1 nor 1000. The conversion
+    factor 2 is the mass of 2 kg in kg, as it must be.
 
     This is the fallback for ilcd-validation versions without the dataset lookup; with the lookup, the reference
     quantity is checked from the process instead (see process-flow-cross-checks).
@@ -29,7 +30,7 @@
                         <mat:Data format="float">500</mat:Data>
                      </mat:PropertyData>
                      <mat:PropertyData property="pr1">
-                        <mat:Data format="float">1</mat:Data>
+                        <mat:Data format="float">2</mat:Data>
                      </mat:PropertyData>
                   </mat:BulkDetails>
                </mat:Material>

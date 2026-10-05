@@ -17,11 +17,8 @@
 - Fix the EN15804+A2 (EF 3.1) indicator list: HTP-c now has version 01.01.000 instead of its UUID, and HTP-nc
   now has its own UUID 7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8 (version 01.00.000) instead of the one of HTP-c (via EPD-1.2-15804 profile).
 - Add sanity checks for material properties in flow datasets:
-  - The material property 'conversion factor to 1 kg', if declared, must be a valid number (error), and it must match
-    the material property 'gross density' if the reference flow property is 'Volume', 'grammage' if it is 'Area' and
-    'linear density' if it is 'Length' (error). For 'Mass', see the cross-checks below.
-  - The conversion factor is accepted if the property it is compared with rounds to it at the number of decimals it
-    is given with (e.g. 14 or 13.87 for a grammage of 13.8696), or if it is within 0.1 % of it. 0 is never accepted.
+  - The material property 'conversion factor to 1 kg' is mandatory (error) and must be a valid number (error). Its
+    value is checked against the reference quantity, see the cross-checks below.
   - The mean value of the reference flow property must be a valid number (error).
   - If the reference flow property is 'Volume', a missing material property 'gross density' is now an error
     instead of a warning, as documented for version 1.0.29.
@@ -30,9 +27,14 @@
   available (requires ilcd-validation 3.1.0 or later):
   - The reference quantity (Bezugsgröße) is the amount of the reference flow multiplied by the mean value of the
     reference flow property of the product flow. If it is neither 1 nor 1000, a warning is issued.
-  - If the reference flow property of the product flow is 'Mass' and the reference quantity is 1 kg, its material
-    property 'conversion factor to 1 kg', if declared, must be 1 (error). If the reference quantity is 1000 kg, the
-    conversion factor is mandatory and must be 0.001 (error). Compared as above.
+  - The material property 'conversion factor to 1 kg' of the product flow must be the mass in kg of the reference
+    quantity (error): the reference quantity itself if the reference flow property is 'Mass' (1 for 1 kg, 1000 for
+    1000 kg), and the reference quantity multiplied by the material property 'gross density' for 'Volume',
+    'grammage' for 'Area', 'linear density' for 'Length' and 'weight per piece' for 'Number of items' (e.g. 120 for
+    10 m² at a grammage of 12 kg/m²). It is not checked for other reference flow properties, or if the material
+    property it is compared with is missing or not a number.
+  - The conversion factor is accepted if the expected value rounds to it at the number of decimals it is given with
+    (e.g. 14 or 13.87 for a grammage of 13.8696), or if it is within 0.1 % of it. 0 is never accepted.
   - If A1-A3 GWP-biogenic (EN15804+A2, EF 3.0 or EF 3.1) is a number other than 0, the product flow must declare the
     flow property 'Carbon content (biogenic)'. Otherwise a warning is issued, which points out that it may only be
     omitted if the mass of biogenic-carbon-containing materials in the product is less than 5 % of the mass of the
@@ -40,7 +42,8 @@
   - If the product flow is not available in any version, e.g. when a single process is validated, an error is issued
     saying that the associated reference flow cannot be resolved.
   - With older versions of ilcd-validation, these cross-checks are skipped. Only the mean value of the reference flow
-    property is checked for 1 or 1000 (warning), and 'conversion factor to 1 kg' is not checked for 'Mass'.
+    property is checked for 1 or 1000 (warning), and the value of 'conversion factor to 1 kg' is checked with that
+    mean value as the reference quantity.
 
 
 

@@ -2,9 +2,9 @@
 <!--
     Validation case for the cross-checks between a process and its product flow (EPD-1.2-OEKOBAUDAT).
 
-    Message filter: Bezugsgröße|GWP-biogenic is declared as non-zero|'conversion factor to 1 kg' is not a valid number
+    Message filter: Bezugsgröße|GWP-biogenic is declared as non-zero|'conversion factor to 1 kg' is not
 
-    Reference quantity 500 kg, which is neither 1 nor 1000. The conversion factor 0.002 matches it.
+    Reference quantity 500 kg, which is neither 1 nor 1000. The conversion factor 500 matches it.
 
     Expected messages of the cross-checks (other messages are ignored, see the message filter):
 
