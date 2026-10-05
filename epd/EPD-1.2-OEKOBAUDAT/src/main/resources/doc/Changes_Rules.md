@@ -16,6 +16,20 @@
   instead of 1e84a202-dae6-42aa-9e9d-71ea48b8be00 (via EPD-1.2-15804 profile).
 - Fix the EN15804+A2 (EF 3.1) indicator list: HTP-c now has version 01.01.000 instead of its UUID, and HTP-nc
   now has its own UUID 7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8 (version 01.00.000) instead of the one of HTP-c (via EPD-1.2-15804 profile).
+- Check negative values for EN15804+A2 (EF 3.0 and EF 3.1) against a matrix of which indicator / module
+  combinations may be negative (agreed rules of 2025-04-30). A negative value in any other combination is a warning.
+  The matrix covers modules A1-A3, A4, A5, B1, B6, C1-C4, A1-C4 and D, for the LCIA results (including the optional
+  indicators) and for the indicators of resource use, waste categories and output flows. Modules A1, A2, A3, B2-B5,
+  B7 and C1, C2, C3, C4 individually are not checked. Negative values are allowed (the same for EF 3.0 and EF 3.1):
+  - in D for all indicators except CRU, MFR, MER, EEE and EET
+  - in all modules for SQP
+  - also in A1-A3 for GWP-total and GWP-biogenic
+  - also in B1, C1-C4 and A1-C4 for GWP-fossil
+  - also in A4, A5, B1 and C1-C4 for PERM, PERT, PENRM and PENRT
+  - nowhere for CRU, MFR, MER, EEE and EET, where A1-A3 and D are not relevant and are not checked
+
+  Previously only the LCIA results in modules A1, A2, A3 and A1-A3 were checked, without the optional indicators.
+  The check for EN15804+A1 is unchanged.
 - Add sanity checks for material properties in flow datasets:
   - The material property 'conversion factor to 1 kg' is mandatory (error) and must be a valid number (error). Its
     value is checked against the reference quantity, see the cross-checks below.
