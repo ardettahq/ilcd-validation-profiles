@@ -29,6 +29,17 @@
         <xsl:variable name="complianceA2_EF30_declared" select="count(/process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = $Compliance_15804_A2_EF30])"/>
         <xsl:variable name="complianceA2_EF31_declared" select="count(/process:processDataSet/process:modellingAndValidation/process:complianceDeclarations/process:compliance/common:referenceToComplianceSystem[@refObjectId = $Compliance_15804_A2_EF31])"/>
 
+        <!-- EPDs published on or after 2026-01-01 must declare compliance with EN 15804+A2 (EF 3.1) (OKW-204). The
+             presence of the publication date is checked by EPD-1.2-Generic; a date that isn't of the form YYYY-MM-DD
+             is reported by schema validation, so both are skipped here. -->
+        <xsl:variable name="publicationDateOfEPD" select="normalize-space(/process:processDataSet/process:processInformation/process:time/common:other/epd2:publicationDateOfEPD)"/>
+        <xsl:variable name="publicationDateNumber" select="number(translate(substring($publicationDateOfEPD, 1, 10), '-', ''))"/>
+        <xsl:if test="$complianceA2_EF31_declared=0 and substring($publicationDateOfEPD, 5, 1)='-' and $publicationDateNumber &gt;= 20260101">
+            <xsl:call-template name="validationEvent">
+                <xsl:with-param name="message">The EPD was published on <xsl:value-of select="substring($publicationDateOfEPD, 1, 10)"/>, but does not declare compliance with EN 15804+A2 (EF 3.1) (compliance system <xsl:value-of select="$Compliance_15804_A2_EF31"/>), which is mandatory for EPDs published on or after 2026-01-01.</xsl:with-param>
+            </xsl:call-template>
+        </xsl:if>
+
         <xsl:variable name="A1LCIAIndicatorsLiteral">
             <LCIAIndicator name="AP" uuid="b4274add-93b7-4905-a5e4-2e878c4e4216" version="" unit="bc50c624-a9bc-45b1-a9b0-e6b10d00476f"/>
             <LCIAIndicator name="GWP" uuid="77e416eb-a363-4258-a04e-171d843a6460" version="" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" negativeAllowed="true"/>

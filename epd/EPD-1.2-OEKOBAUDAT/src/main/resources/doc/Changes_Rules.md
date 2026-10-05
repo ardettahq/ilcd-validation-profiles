@@ -44,6 +44,8 @@
   - With older versions of ilcd-validation, these cross-checks are skipped. Only the mean value of the reference flow
     property is checked for 1 or 1000 (warning), and the value of 'conversion factor to 1 kg' is checked with that
     mean value as the reference quantity.
+- EPDs published on or after 2026-01-01 (publication date of EPD) must declare compliance with EN 15804+A2 (EF 3.1)
+  (error). EPDs without a publication date are not checked.
 
 
 
