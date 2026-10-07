@@ -53,10 +53,15 @@
         <!-- EN 15804+A2: the module attributes (A1-A3 ... D) of the LCIA and exchange indicators state which indicator/module
              combinations may be negative (yes), must not be negative (no), or are not relevant (n.rel).
              Source: Pruefregel_negativeVorzeichen_2025-04-30_nachBespr.xlsx, agreed with T. Brockmann.
-             Modules A1, A2, A3, B2-B5, B7, C1-C4 individually are not listed -> not checked. -->
+             Modules A1, A2, A3, B2-B5, B7, C1-C4 individually are not listed -> not checked.
+             A total may be negative wherever one of its components may be: GWP-total (GWP-fossil + GWP-biogenic +
+             GWP-luluc), PERT (PERE + PERM) and PENRT (PENRE + PENRM). If the total equals the sum of its components and
+             these are declared, an implausible negative total implies a negative component, which is reported for
+             that component. Deviating from the source, GWP-total therefore may be negative in B1, C1-C4 and A1-C4
+             like GWP-fossil (e.g. carbonation of concrete in B1). -->
         <xsl:variable name="A2EF30LCIAIndicatorsLiteral">
             <LCIAIndicator name="AP"             uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.03.009" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <LCIAIndicator name="GWP-total"      uuid="6a37f984-a4b3-458a-a20a-64418c145fa2" version="04.00.016" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="GWP-total"      uuid="6a37f984-a4b3-458a-a20a-64418c145fa2" version="04.00.016" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="yes" B6="no"  C1-C4="yes" A1-C4="yes" D="yes"/>
             <LCIAIndicator name="GWP-biogenic"   uuid="2356e1ab-0185-4db5-86e5-16de51c7485c" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
             <LCIAIndicator name="GWP-fossil"     uuid="5f635281-343e-44fb-83df-1971b155e6b6" version="01.00.008" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="no"  A4="no"  A5="no"  B1="yes" B6="no"  C1-C4="yes" A1-C4="yes" D="yes"/>
             <LCIAIndicator name="GWP-luluc"      uuid="4331bbdb-978a-490d-8707-eeb047f01a55" version="01.00.005" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
@@ -78,7 +83,7 @@
 
         <xsl:variable name="A2EF31LCIAIndicatorsLiteral">
             <LCIAIndicator name="AP"             uuid="b5c611c6-def3-11e6-bf01-fe55135034f3" version="01.04.000" unit="42e089ac-92bf-4bf2-8ca1-5fc40d18f2ed"                 A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
-            <LCIAIndicator name="GWP-total"      uuid="a7ea142a-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
+            <LCIAIndicator name="GWP-total"      uuid="a7ea142a-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="yes" B6="no"  C1-C4="yes" A1-C4="yes" D="yes"/>
             <LCIAIndicator name="GWP-biogenic"   uuid="a7ea186c-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="yes" A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>
             <LCIAIndicator name="GWP-fossil"     uuid="a7ea19c0-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1"                 A1-A3="no"  A4="no"  A5="no"  B1="yes" B6="no"  C1-C4="yes" A1-C4="yes" D="yes"/>
             <LCIAIndicator name="GWP-luluc"      uuid="a7ea1ae2-9749-11ed-a8fc-0242ac120002" version="01.00.000" unit="1ebf3012-d0db-4de2-aefd-ef30cedb0be1" optional="true" A1-A3="no"  A4="no"  A5="no"  B1="no"  B6="no"  C1-C4="no"  A1-C4="no"  D="yes"/>

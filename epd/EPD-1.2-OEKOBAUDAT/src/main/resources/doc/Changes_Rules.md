@@ -23,10 +23,16 @@
   B7 and C1, C2, C3, C4 individually are not checked. Negative values are allowed (the same for EF 3.0 and EF 3.1):
   - in D for all indicators except CRU, MFR, MER, EEE and EET
   - in all modules for SQP
-  - also in A1-A3 for GWP-total and GWP-biogenic
-  - also in B1, C1-C4 and A1-C4 for GWP-fossil
+  - also in A1-A3 for GWP-biogenic
+  - also in B1, C1-C4 and A1-C4 for GWP-fossil (e.g. carbonation of concrete in B1)
+  - also in A1-A3, B1, C1-C4 and A1-C4 for GWP-total
   - also in A4, A5, B1 and C1-C4 for PERM, PERT, PENRM and PENRT
   - nowhere for CRU, MFR, MER, EEE and EET, where A1-A3 and D are not relevant and are not checked
+
+  A total may be negative wherever one of its components may be: GWP-total (GWP-fossil + GWP-biogenic + GWP-luluc),
+  PERT (PERE + PERM) and PENRT (PENRE + PENRM). If the total equals the sum of its components and these are declared,
+  an implausible negative total implies a negative component, which is reported for that component. For GWP-total
+  this deviates from the agreed rules, which allow negative values only in A1-A3 and D.
 
   Previously only the LCIA results in modules A1, A2, A3 and A1-A3 were checked, without the optional indicators.
   The check for EN15804+A1 is unchanged.
