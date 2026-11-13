@@ -9,7 +9,7 @@
 
     Expected messages of the cross-checks (other messages are ignored, see the message filter):
 
-    Validation error: The reference quantity (Bezugsgröße) of the product flow 'Kalk Feinkalk (gemahlen) (generisches Produkt)' is 1 piece(s) and its material property 'weight per piece' is 2.5, so the value of its material property 'conversion factor to 1 kg' (1), the mass of the reference quantity in kg, must be 2.5.
+    Validation warning: The reference quantity (Bezugsgröße) of the product flow 'Kalk Feinkalk (gemahlen) (generisches Produkt)' is 1 piece(s) and its material property 'weight per piece' is 2.5, so the value of its material property 'conversion factor to 1 kg' (1), the mass of the reference quantity in kg, must be 2.5.
 -->
 <?xml-stylesheet version="1.0" href="../../stylesheets/epd2html.xsl" type="text/xsl"?>
 <processDataSet xmlns="http://lca.jrc.it/ILCD/Process" xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013"

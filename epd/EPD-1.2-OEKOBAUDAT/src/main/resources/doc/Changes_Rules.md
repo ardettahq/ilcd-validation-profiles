@@ -38,7 +38,7 @@
   For EF 3.0, a negative POCP in A1-A3 was previously allowed and is now a warning.
   The check for EN15804+A1 is unchanged.
 - Add sanity checks for material properties in flow datasets:
-  - The material property 'conversion factor to 1 kg' is mandatory (error) and must be a valid number (error). Its
+  - The material property 'conversion factor to 1 kg' is mandatory (warning) and must be a valid number (error). Its
     value is checked against the reference quantity, see the cross-checks below.
   - The mean value of the reference flow property must be a valid number (error).
   - If the reference flow property is 'Volume', a missing material property 'gross density' is now an error
@@ -49,7 +49,7 @@
   - The reference quantity (Bezugsgröße) is the amount of the reference flow multiplied by the mean value of the
     reference flow property of the product flow. If it is neither 1 nor 1000, a warning is issued.
   - The material property 'conversion factor to 1 kg' of the product flow must be the mass in kg of the reference
-    quantity (error): the reference quantity itself if the reference flow property is 'Mass' (1 for 1 kg, 1000 for
+    quantity (warning): the reference quantity itself if the reference flow property is 'Mass' (1 for 1 kg, 1000 for
     1000 kg), and the reference quantity multiplied by the material property 'gross density' for 'Volume',
     'grammage' for 'Area', 'linear density' for 'Length' and 'weight per piece' for 'Number of items' (e.g. 120 for
     10 m² at a grammage of 12 kg/m²). It is not checked for other reference flow properties, or if the material

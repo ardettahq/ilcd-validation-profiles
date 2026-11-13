@@ -13,7 +13,7 @@
 
     The dataset is otherwise complete, so only the following message is expected:
 
-    Validation error: The reference quantity (Bezugsgröße) of the product flow 'Conversion factor test product (length beyond tolerance)' is 1 m and its material property 'linear density' is 1.2, so the value of its material property 'conversion factor to 1 kg' (1.2013), the mass of the reference quantity in kg, must be 1.2.
+    Validation warning: The reference quantity (Bezugsgröße) of the product flow 'Conversion factor test product (length beyond tolerance)' is 1 m and its material property 'linear density' is 1.2, so the value of its material property 'conversion factor to 1 kg' (1.2013), the mass of the reference quantity in kg, must be 1.2.
 -->
 <f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">
    <f:flowInformation>

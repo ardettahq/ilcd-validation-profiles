@@ -404,7 +404,8 @@
          grammage of 12 kg/m²). Other reference flow properties are not checked. Whether the conversion factor and the
          other material properties are declared and are numbers is checked for the flow (checkFlowMaterialProperties).
          arguments: flow        - the product flow dataset
-                    refQuantity - the reference quantity, in units of the reference flow property -->
+                    refQuantity - the reference quantity, in units of the reference flow property
+         A mismatch is a warning. -->
     <xsl:template name="checkConversionFactor">
         <xsl:param name="flow"/>
         <xsl:param name="refQuantity"/>
@@ -466,6 +467,7 @@
             </xsl:variable>
             <xsl:if test="$mismatch='true'">
                 <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="type" select="'warning'"/>
                     <xsl:with-param name="message">The reference quantity (Bezugsgröße) of the product flow '<xsl:value-of select="$flowName"/>' is <xsl:value-of select="format-number($refQuantity, '0.##########')"/><xsl:text> </xsl:text><xsl:value-of select="$unit"/><xsl:if test="$propertyName!=''"> and its material property '<xsl:value-of select="$propertyName"/>' is <xsl:value-of select="$propertyValue"/></xsl:if>, so the value of its material property 'conversion factor to 1 kg' (<xsl:value-of select="$convfactor"/>), the mass of the reference quantity in kg, must be <xsl:value-of select="format-number($expected, '0.##########')"/>.</xsl:with-param>
                 </xsl:call-template>
             </xsl:if>
@@ -546,10 +548,11 @@
             </xsl:when>
         </xsl:choose>
 
-        <!-- the conversion factor is mandatory (OKW-153) and must be a number -->
+        <!-- the conversion factor is mandatory (OKW-153, warning if missing) and must be a number -->
         <xsl:choose>
             <xsl:when test="normalize-space($convfactor)=''">
                 <xsl:call-template name="validationEvent">
+                    <xsl:with-param name="type" select="'warning'"/>
                     <xsl:with-param name="message">The material property 'conversion factor to 1 kg' is not declared, but it is mandatory.</xsl:with-param>
                 </xsl:call-template>
             </xsl:when>

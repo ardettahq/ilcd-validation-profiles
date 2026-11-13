@@ -13,7 +13,7 @@
 
     The dataset is otherwise complete, so only the following message is expected:
 
-    Validation error: The reference quantity (Bezugsgröße) of the product flow 'Conversion factor test product (area reciprocal)' is 1 m² and its material property 'grammage' is 13.97, so the value of its material property 'conversion factor to 1 kg' (0.07), the mass of the reference quantity in kg, must be 13.97.
+    Validation warning: The reference quantity (Bezugsgröße) of the product flow 'Conversion factor test product (area reciprocal)' is 1 m² and its material property 'grammage' is 13.97, so the value of its material property 'conversion factor to 1 kg' (0.07), the mass of the reference quantity in kg, must be 13.97.
 -->
 <f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">
    <f:flowInformation>

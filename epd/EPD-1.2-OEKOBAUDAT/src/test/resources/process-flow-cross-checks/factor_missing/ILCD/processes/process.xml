@@ -9,7 +9,7 @@
 
     Expected messages of the cross-checks (other messages are ignored, see the message filter):
 
-    Validation error: The material property 'conversion factor to 1 kg' is not declared, but it is mandatory.
+    Validation warning: The material property 'conversion factor to 1 kg' is not declared, but it is mandatory.
 -->
 <?xml-stylesheet version="1.0" href="../../stylesheets/epd2html.xsl" type="text/xsl"?>
 <processDataSet xmlns="http://lca.jrc.it/ILCD/Process" xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:epd="http://www.iai.kit.edu/EPD/2013"
