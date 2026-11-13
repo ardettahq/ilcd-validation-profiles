@@ -57,6 +57,19 @@ ef$ mvn versions:display-dependency-updates
 ```
 
 
+## Reference lists
+
+The reference lists of a profile (`*.ser.z`, e.g. the elementary flows of the EF and ILCD profiles) are created from
+the spreadsheets in `reference_data` with `ReferenceListCreator` of ilcd-validation. After creating or updating an
+elementary flows list, rewrite it so that it compresses better (about a third smaller, same content):
+
+```bash
+java reference_data/SortReferenceList.java ef/EF-3.1/src/main/resources/eu/europa/ec/jrc/lca/ilcd/reference/EF_elementary_flows_rev3.1.ser.z
+```
+
+The lists of other reference objects are only a few KB and don't need this.
+
+
 ## How profiles are organized
 
 There are basically three options to create a profile:
