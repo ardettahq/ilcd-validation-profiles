@@ -38,7 +38,7 @@
         <!-- version of ilcd-validation the profile tests run against; a module can override it -->
         <ilcd-validation.version>3.0.0</ilcd-validation.version>
         <!-- version of the tests run for every profile module, see profile-test-harness/README.md -->
-        <profile-test-harness.version>1.0.1</profile-test-harness.version>
+        <profile-test-harness.version>1.0.2</profile-test-harness.version>
     </properties>
 
     <build>
