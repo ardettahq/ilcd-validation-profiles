@@ -9,9 +9,14 @@
     <parent>
         <groupId>com.okworx.ilcd.validation.profiles</groupId>
         <artifactId>validation-profiles</artifactId>
-        <version>1.0.5</version>
+        <version>1.0.7</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
+
+    <properties>
+        <!-- the process / product flow cross-checks need the dataset lookup -->
+        <ilcd-validation.version>3.1.0</ilcd-validation.version>
+    </properties>
 
     <build>
         <plugins>
@@ -59,13 +64,13 @@
 		<dependency>
 			<groupId>com.okworx.ilcd.validation.profiles</groupId>
 			<artifactId>EPD-1.2-Generic</artifactId>
-			<version>1.1.0</version>
+			<version>1.2.0</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>com.okworx.ilcd.validation.profiles</groupId>
 			<artifactId>EPD-1.2-EN15804</artifactId>
-			<version>3.3.0</version>
+			<version>3.4.0</version>
 			<scope>provided</scope>
 		</dependency>
 	</dependencies>

@@ -6,7 +6,7 @@
     xmlns:unitgroup="http://lca.jrc.it/ILCD/UnitGroup" xmlns:source="http://lca.jrc.it/ILCD/Source" xmlns:contact="http://lca.jrc.it/ILCD/Contact"
     xmlns:common="http://lca.jrc.it/ILCD/Common">
 
-    <xsl:import href="common-1.7.xsl"/>
+    <xsl:import href="common-1.8.xsl"/>
 
     <xsl:output indent="no" method="text"/>
 
@@ -173,7 +173,7 @@
                     </xsl:variable>
                     <!-- checking categories-->
                     <xsl:call-template name="check_hierarchy">
-                        <xsl:with-param name="messagePrefix">Validation error: <xsl:value-of select="local-name()"/> "<xsl:value-of select="$name"/>"</xsl:with-param>
+                        <xsl:with-param name="messagePrefix"><xsl:value-of select="local-name()"/> "<xsl:value-of select="$name"/>"</xsl:with-param>
                         <xsl:with-param name="messageSuffix"> (using file <xsl:value-of select="$catFile"/>)</xsl:with-param>
                         <xsl:with-param name="tree" select="exslt:node-set($validCategories)/categories:CategorySystem/categories:categories[@dataType=$dataSetShortName]"/>
                     </xsl:call-template>

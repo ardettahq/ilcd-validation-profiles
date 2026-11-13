@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.okworx.ilcd.validation.profiles</groupId>
     <artifactId>validation-profiles</artifactId>
-    <version>1.0.6-SNAPSHOT</version>
+    <version>1.0.8-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>ILCD validation profiles</name>
@@ -35,6 +35,10 @@
     <properties>
 	    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <staging.timeout.minutes>10</staging.timeout.minutes>
+        <!-- version of ilcd-validation the profile tests run against; a module can override it -->
+        <ilcd-validation.version>3.0.0</ilcd-validation.version>
+        <!-- version of the tests run for every profile module, see profile-test-harness/README.md -->
+        <profile-test-harness.version>1.0.1</profile-test-harness.version>
     </properties>
 
     <build>
@@ -152,7 +156,12 @@
             <dependency>
                 <groupId>com.okworx.ilcd.validation</groupId>
                 <artifactId>ilcd-validation</artifactId>
-                <version>2.6.1</version>
+                <version>${ilcd-validation.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.okworx.ilcd.validation.profiles</groupId>
+                <artifactId>profile-test-harness</artifactId>
+                <version>${profile-test-harness.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.logging.log4j</groupId>
@@ -168,6 +177,57 @@
     </dependencyManagement>
 
     <profiles>
+        <!-- Profile tests: in every profile module (recognized by its manifest), run the tests of
+             profile-test-harness against the profile jar after it has been packaged (integration-test phase,
+             so 'mvn verify' or 'mvn install'). They validate the validation cases (datasets with expected messages) in the module's src/test/resources,
+             see profile-test-harness/README.md. A module can add its own *IT classes in src/test/java.
+             Skip with -DskipITs. -->
+        <profile>
+            <id>profile-tests</id>
+            <activation>
+                <file>
+                    <exists>${basedir}/src/main/resources/META-INF/MANIFEST.MF</exists>
+                </file>
+            </activation>
+            <dependencies>
+                <dependency>
+                    <groupId>com.okworx.ilcd.validation.profiles</groupId>
+                    <artifactId>profile-test-harness</artifactId>
+                    <scope>test</scope>
+                </dependency>
+                <dependency><!-- declared here so that a module's ilcd-validation.version wins over the harness's -->
+                    <groupId>com.okworx.ilcd.validation</groupId>
+                    <artifactId>ilcd-validation</artifactId>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <version>3.2.5</version>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>integration-test</goal>
+                                    <goal>verify</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <dependenciesToScan>
+                                <dependency>com.okworx.ilcd.validation.profiles:profile-test-harness</dependency>
+                            </dependenciesToScan>
+                            <systemPropertyVariables>
+                                <profile.jar>${project.build.directory}/${project.build.finalName}.jar</profile.jar>
+                                <profile.testResources>${project.basedir}/src/test/resources</profile.testResources>
+                            </systemPropertyVariables>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
         <profile>
             <id>release</id>
             <build>
@@ -182,6 +242,14 @@
                                 <goals>
                                     <goal>jar-no-fork</goal>
                                 </goals>
+                                <configuration>
+                                    <!-- the serialized reference lists (up to 4 MB) are binary and already in the main
+                                         jar, so keep them out of the sources jar, which would otherwise double the size
+                                         of a release -->
+                                    <excludes>
+                                        <exclude>**/*.ser.z</exclude>
+                                    </excludes>
+                                </configuration>
                             </execution>
                         </executions>
                     </plugin>
@@ -234,6 +302,7 @@
     </profiles>
 
     <modules>
+        <module>profile-test-harness</module>
         <module>ef</module>
         <module>epd</module>
         <module>ilcd</module>

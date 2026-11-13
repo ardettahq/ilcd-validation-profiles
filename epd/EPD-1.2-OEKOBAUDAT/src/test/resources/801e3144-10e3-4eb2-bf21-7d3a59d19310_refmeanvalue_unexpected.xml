@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Test dataset for the mean value of the reference flow property in checkFlowMaterialProperties (EPD-1.2-OEKOBAUDAT).
+
+    The mean value '2' of the reference flow property is a valid number, but neither 1 nor 1000. The conversion
+    factor 2 is the mass of 2 kg in kg, as it must be.
+
+    This is the fallback for ilcd-validation versions without the dataset lookup; with the lookup, the reference
+    quantity is checked from the process instead (see process-flow-cross-checks).
+
+    Stylesheet parameter: datasetLookupAvailable=false
+
+    The dataset is otherwise complete, so only the following message is expected:
+
+    Validation warning: The declared reference quantity (Bezugsgröße) is 2, but expected values are 1 (e.g. 1 kg, 1 m³, 1 m²) or 1000 (e.g. 1000 kg).
+-->
+<f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">
+   <f:flowInformation>
+      <f:dataSetInformation>
+         <common:UUID>801e3144-10e3-4eb2-bf21-7d3a59d19310</common:UUID>
+         <f:name>
+            <f:baseName xml:lang="en">Conversion factor test product (refmeanvalue unexpected)</f:baseName>
+         </f:name>
+         <common:other>
+            <mat:MatML_Doc xmlns:mat="http://www.matml.org/">
+               <mat:Material>
+                  <mat:BulkDetails>
+                     <mat:Name>test material</mat:Name>
+                     <mat:PropertyData property="pr0">
+                        <mat:Data format="float">500</mat:Data>
+                     </mat:PropertyData>
+                     <mat:PropertyData property="pr1">
+                        <mat:Data format="float">2</mat:Data>
+                     </mat:PropertyData>
+                  </mat:BulkDetails>
+               </mat:Material>
+               <mat:Metadata>
+                  <mat:PropertyDetails id="pr0">
+                     <mat:Name>gross density</mat:Name>
+                     <mat:Units name="kg/m^3" description="kilograms per cubic metre">
+                        <mat:Unit>
+                           <mat:Name>kg/m^3</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr1">
+                     <mat:Name>conversion factor to 1 kg</mat:Name>
+                     <mat:Units name="-" description="none">
+                        <mat:Unit>
+                           <mat:Name>-</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+               </mat:Metadata>
+            </mat:MatML_Doc>
+         </common:other>
+      </f:dataSetInformation>
+      <f:quantitativeReference>
+         <f:referenceToReferenceFlowProperty>0</f:referenceToReferenceFlowProperty>
+      </f:quantitativeReference>
+   </f:flowInformation>
+   <f:modellingAndValidation>
+      <f:LCIMethod>
+         <f:typeOfDataSet>Product flow</f:typeOfDataSet>
+      </f:LCIMethod>
+   </f:modellingAndValidation>
+   <f:administrativeInformation>
+      <f:dataEntryBy>
+         <common:timeStamp>2026-09-27T12:00:00.000+02:00</common:timeStamp>
+      </f:dataEntryBy>
+      <f:publicationAndOwnership>
+         <common:dataSetVersion>00.00.001</common:dataSetVersion>
+      </f:publicationAndOwnership>
+   </f:administrativeInformation>
+   <f:flowProperties>
+      <f:flowProperty dataSetInternalID="0">
+         <f:referenceToFlowPropertyDataSet type="flow property data set" refObjectId="93a60a56-a3c8-11da-a746-0800200b9a66" version="03.00.000">
+            <common:shortDescription xml:lang="de">Masse</common:shortDescription>
+            <common:shortDescription xml:lang="en">Mass</common:shortDescription>
+         </f:referenceToFlowPropertyDataSet>
+         <f:meanValue>2</f:meanValue>
+      </f:flowProperty>
+   </f:flowProperties>
+</f:flowDataSet>
