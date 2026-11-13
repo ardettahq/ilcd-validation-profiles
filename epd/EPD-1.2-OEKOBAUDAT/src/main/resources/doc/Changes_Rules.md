@@ -11,11 +11,11 @@
   which reported the same error twice (via EPD-1.2-Generic profile).
 - Label the subtype check as "subtype of dataset" rather than "type of dataset" (via EPD-1.2-Generic profile).
 - A mandatory module or indicator counts as declared only if its amount holds a value that parses as a number.
-  Empty, whitespace-only and unparseable amounts (e.g. "ND") no longer satisfy it.
+  Empty, whitespace-only and unparseable amounts (e.g. "ND") no longer satisfy it (via EPD-1.2-EN15804 profile).
 - Fix the EN15804+A1 indicator list: POCP was declared with the UUID of EP (f58827d0-b407-4ec6-be75-8b69efb98a0f)
-  instead of 1e84a202-dae6-42aa-9e9d-71ea48b8be00 (via EPD-1.2-15804 profile).
+  instead of 1e84a202-dae6-42aa-9e9d-71ea48b8be00 (via EPD-1.2-EN15804 profile).
 - Fix the EN15804+A2 (EF 3.1) indicator list: HTP-c now has version 01.01.000 instead of its UUID, and HTP-nc
-  now has its own UUID 7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8 (version 01.00.000) instead of the one of HTP-c (via EPD-1.2-15804 profile).
+  now has its own UUID 7cfdcfcf-b222-4b26-888a-a55f9fbf7ac8 (version 01.00.000) instead of the one of HTP-c (via EPD-1.2-EN15804 profile).
 - Check negative values for EN15804+A2 (EF 3.0 and EF 3.1) against a matrix of which indicator / module
   combinations may be negative (agreed rules of 2025-04-30). A negative value in any other combination is a warning.
   The matrix covers modules A1-A3, A4, A5, B1, B6, C1-C4, A1-C4 and D, for the LCIA results (including the optional
@@ -35,6 +35,7 @@
   this deviates from the agreed rules, which allow negative values only in A1-A3 and D.
 
   Previously only the LCIA results in modules A1, A2, A3 and A1-A3 were checked, without the optional indicators.
+  For EF 3.0, a negative POCP in A1-A3 was previously allowed and is now a warning.
   The check for EN15804+A1 is unchanged.
 - Add sanity checks for material properties in flow datasets:
   - The material property 'conversion factor to 1 kg' is mandatory (error) and must be a valid number (error). Its
@@ -55,10 +56,10 @@
     property it is compared with is missing or not a number.
   - The conversion factor is accepted if the expected value rounds to it at the number of decimals it is given with
     (e.g. 14 or 13.87 for a grammage of 13.8696), or if it is within 0.1 % of it. 0 is never accepted.
-  - If A1-A3 GWP-biogenic (EN15804+A2, EF 3.0 or EF 3.1) is a number other than 0, the product flow must declare the
-    flow property 'Carbon content (biogenic)' (warning). EN 15804+A2, 7.2.4 allows omitting it if materials
-    containing biogenic carbon make up less than 5 % of the mass of the product. Amounts that are not numbers, e.g.
-    'ND', don't count as non-zero.
+  - If GWP-biogenic (EN15804+A2, EF 3.0 or EF 3.1) in A1-A3, A1, A2 or A3 is a number other than 0, the product
+    flow must declare the flow property 'Carbon content (biogenic)' (warning). EN 15804+A2, 7.2.4 allows omitting
+    it if materials containing biogenic carbon make up less than 5 % of the mass of the product. Amounts that are
+    not numbers, e.g. 'ND', don't count as non-zero.
   - The product flow must be available in at least one version (error), which it is not e.g. when a single process
     is validated.
   - With older versions of ilcd-validation, these cross-checks are skipped. Only the mean value of the reference flow
