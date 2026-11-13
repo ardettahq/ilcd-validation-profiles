@@ -173,7 +173,7 @@
                     </xsl:variable>
                     <!-- checking categories-->
                     <xsl:call-template name="check_hierarchy">
-                        <xsl:with-param name="messagePrefix">Validation error: <xsl:value-of select="local-name()"/> "<xsl:value-of select="$name"/>"</xsl:with-param>
+                        <xsl:with-param name="messagePrefix"><xsl:value-of select="local-name()"/> "<xsl:value-of select="$name"/>"</xsl:with-param>
                         <xsl:with-param name="messageSuffix"> (using file <xsl:value-of select="$catFile"/>)</xsl:with-param>
                         <xsl:with-param name="tree" select="exslt:node-set($validCategories)/categories:CategorySystem/categories:categories[@dataType=$dataSetShortName]"/>
                     </xsl:call-template>
