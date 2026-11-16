@@ -1,3 +1,10 @@
+## 3.11.0
+
+- Check that each material property is declared only once in a flow dataset, either as several PropertyDetails
+  with the same name (case-insensitive) or as several PropertyData for the same PropertyDetails. Declarations that
+  differ in value or unit are an error, identical ones a warning. Values are compared as numbers, units by their name,
+  so the simple and the full MatML notation of the same unit are identical (via EPD-1.2-Generic profile).
+
 ## 3.10.0
 
 - Keep the reference match pattern within the XPath operator limit imposed by FEATURE_SECURE_PROCESSING, so the
