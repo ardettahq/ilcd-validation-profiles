@@ -232,6 +232,85 @@
 
         </xsl:for-each>
 
+        <xsl:call-template name="checkMaterialPropertyDuplicates">
+            <xsl:with-param name="matMLContent" select="$matMLContent"/>
+        </xsl:call-template>
+
+    </xsl:template>
+
+    <!-- a material property must be declared only once, whether as several PropertyDetails with the same name
+         (case-insensitive) or as several PropertyData for the same PropertyDetails: an error if the declarations
+         differ in value or unit, a warning if they are identical -->
+    <xsl:template name="checkMaterialPropertyDuplicates">
+        <xsl:param name="matMLContent"/>
+
+        <!-- one declaration element per value, or per PropertyDetails without a value -->
+        <xsl:variable name="declarationsRTF">
+            <xsl:for-each select="$matMLContent/matml:Metadata/matml:PropertyDetails">
+                <xsl:variable name="name" select="translate(normalize-space(matml:Name),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')"/>
+                <!-- the unit as given in the name attribute, or composed from the Unit elements if there is none -->
+                <xsl:variable name="unit">
+                    <xsl:choose>
+                        <xsl:when test="normalize-space(matml:Units/@name)!=''">
+                            <xsl:value-of select="normalize-space(matml:Units/@name)"/>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <xsl:for-each select="matml:Units/matml:Unit">
+                                <xsl:if test="position()>1"><xsl:text> </xsl:text></xsl:if>
+                                <xsl:value-of select="normalize-space(matml:Name)"/>
+                                <xsl:if test="@power and @power!='1'">^<xsl:value-of select="@power"/></xsl:if>
+                            </xsl:for-each>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                </xsl:variable>
+                <xsl:variable name="propertyData" select="$matMLContent/matml:Material/matml:BulkDetails/matml:PropertyData[@property=current()/@id]"/>
+                <xsl:choose>
+                    <xsl:when test="$propertyData">
+                        <xsl:for-each select="$propertyData">
+                            <declaration name="{$name}" unit="{$unit}" value="{normalize-space(matml:Data)}"/>
+                        </xsl:for-each>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <declaration name="{$name}" unit="{$unit}" value=""/>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:for-each>
+        </xsl:variable>
+        <xsl:variable name="declarations" select="exslt:node-set($declarationsRTF)/declaration"/>
+
+        <!-- report once per property name, at its first declaration -->
+        <xsl:for-each select="$declarations[@name!='' and not(@name=preceding-sibling::declaration/@name)]">
+            <xsl:variable name="first" select="."/>
+            <xsl:variable name="group" select="$declarations[@name=$first/@name]"/>
+            <xsl:if test="count($group)>1">
+                <!-- values are the same if they are equal as numbers (500 and 500.0) or as text -->
+                <xsl:variable name="differing" select="$group[@unit!=$first/@unit or not(number(@value)=number($first/@value) or @value=$first/@value)]"/>
+                <xsl:variable name="declarationList">
+                    <xsl:for-each select="$group">
+                        <xsl:if test="position()>1">, </xsl:if>
+                        <xsl:choose>
+                            <xsl:when test="@value=''">no value</xsl:when>
+                            <xsl:otherwise><xsl:value-of select="@value"/></xsl:otherwise>
+                        </xsl:choose>
+                        <xsl:if test="@unit!=''"><xsl:text> </xsl:text><xsl:value-of select="@unit"/></xsl:if>
+                    </xsl:for-each>
+                </xsl:variable>
+                <xsl:choose>
+                    <xsl:when test="$differing">
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="type" select="'error'"/>
+                            <xsl:with-param name="message">Material property '<xsl:value-of select="$first/@name"/>' is declared <xsl:value-of select="count($group)"/> times with differing values or units (<xsl:value-of select="$declarationList"/>).</xsl:with-param>
+                        </xsl:call-template>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:call-template name="validationEvent">
+                            <xsl:with-param name="type" select="'warning'"/>
+                            <xsl:with-param name="message">Material property '<xsl:value-of select="$first/@name"/>' is declared <xsl:value-of select="count($group)"/> times with identical value and unit (<xsl:choose><xsl:when test="$first/@value=''">no value</xsl:when><xsl:otherwise><xsl:value-of select="$first/@value"/></xsl:otherwise></xsl:choose><xsl:if test="$first/@unit!=''"><xsl:text> </xsl:text><xsl:value-of select="$first/@unit"/></xsl:if>).</xsl:with-param>
+                        </xsl:call-template>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:if>
+        </xsl:for-each>
     </xsl:template>
 
     <!-- a reference flow property must be present and from a list of allowed ones -->

@@ -1,3 +1,12 @@
+1.2.1
+
+- Check that each material property is declared only once in a flow dataset, either as several
+  PropertyDetails with the same name (case-insensitive) or as several PropertyData for the same
+  PropertyDetails. Declarations that differ in value or unit are an error, identical ones a warning.
+  Values are compared as numbers (500 and 500.0 are identical), units by their name, so the simple
+  and the full MatML unit notation of the same unit are identical.
+
+
 1.2.0
 
 - Upgrade to the common-1.8 stylesheet set. A missing declaration is no longer reported both as

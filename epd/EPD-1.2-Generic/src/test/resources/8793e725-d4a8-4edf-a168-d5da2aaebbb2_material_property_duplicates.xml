@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+    Test dataset for checkMaterialPropertyDuplicates (EPD-1.2-Generic 1.2.1).
+
+    A material property must be declared only once, either as several PropertyDetails with the same name
+    (case-insensitive) or as several PropertyData for the same PropertyDetails. Declarations that differ in value
+    or unit are an error, identical ones a warning.
+
+    Message filter: is declared \d+ times
+
+    Validation warning: Material property 'gross density' is declared 2 times with identical value and unit (500 kg/m^3).
+    Validation error: Material property 'grammage' is declared 2 times with differing values or units (1.5 kg/m^2, 1.6 kg/m^2).
+    Validation error: Material property 'layer thickness' is declared 2 times with differing values or units (0.02 m, 0.02 mm).
+    Validation error: Material property 'weight per piece' is declared 2 times with differing values or units (3 kg, no value kg).
+    Validation warning: Material property 'conversion factor to 1 kg' is declared 2 times with identical value and unit (1 -).
+
+    Must NOT be reported:
+    - 'gross density' as an error: the second declaration differs only in the case of the name, in the number
+      notation (500.0) and in using the full MatML unit notation
+    - 'linear density', which is declared once
+-->
+<f:flowDataSet xmlns:common="http://lca.jrc.it/ILCD/Common" xmlns:f="http://lca.jrc.it/ILCD/Flow" version="1.1">
+   <f:flowInformation>
+      <f:dataSetInformation>
+         <common:UUID>8793e725-d4a8-4edf-a168-d5da2aaebbb2</common:UUID>
+         <f:name>
+            <f:baseName xml:lang="en">material property duplicates</f:baseName>
+         </f:name>
+         <common:other>
+            <mat:MatML_Doc xmlns:mat="http://www.matml.org/">
+               <mat:Material>
+                  <mat:BulkDetails>
+                     <mat:Name>material property duplicates</mat:Name>
+                     <mat:PropertyData property="pr1">
+                        <mat:Data format="float">500</mat:Data>
+                     </mat:PropertyData>
+                     <mat:PropertyData property="pr2">
+                        <mat:Data format="float">500.0</mat:Data>
+                     </mat:PropertyData>
+                     <!-- two values for the same PropertyDetails -->
+                     <mat:PropertyData property="pr3">
+                        <mat:Data format="float">1.5</mat:Data>
+                     </mat:PropertyData>
+                     <mat:PropertyData property="pr3">
+                        <mat:Data format="float">1.6</mat:Data>
+                     </mat:PropertyData>
+                     <mat:PropertyData property="pr4">
+                        <mat:Data format="float">0.02</mat:Data>
+                     </mat:PropertyData>
+                     <mat:PropertyData property="pr5">
+                        <mat:Data format="float">0.02</mat:Data>
+                     </mat:PropertyData>
+                     <!-- pr7 (weight per piece) has no value -->
+                     <mat:PropertyData property="pr6">
+                        <mat:Data format="float">3</mat:Data>
+                     </mat:PropertyData>
+                     <mat:PropertyData property="pr8">
+                        <mat:Data format="float">0.5</mat:Data>
+                     </mat:PropertyData>
+                     <!-- the same value twice for the same PropertyDetails -->
+                     <mat:PropertyData property="pr9">
+                        <mat:Data format="float">1</mat:Data>
+                     </mat:PropertyData>
+                     <mat:PropertyData property="pr9">
+                        <mat:Data format="float">1</mat:Data>
+                     </mat:PropertyData>
+                  </mat:BulkDetails>
+               </mat:Material>
+               <mat:Metadata>
+                  <mat:PropertyDetails id="pr1">
+                     <mat:Name>gross density</mat:Name>
+                     <mat:Units name="kg/m^3">
+                        <mat:Unit>
+                           <mat:Name>kg/m^3</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr2">
+                     <mat:Name>Gross Density</mat:Name>
+                     <mat:Units name="kg/m^3">
+                        <mat:Unit>
+                           <mat:Name>kg</mat:Name>
+                        </mat:Unit>
+                        <mat:Unit power="-3">
+                           <mat:Name>m</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr3">
+                     <mat:Name>grammage</mat:Name>
+                     <mat:Units name="kg/m^2">
+                        <mat:Unit>
+                           <mat:Name>kg/m^2</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr4">
+                     <mat:Name>layer thickness</mat:Name>
+                     <mat:Units name="m">
+                        <mat:Unit>
+                           <mat:Name>m</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr5">
+                     <mat:Name>layer thickness</mat:Name>
+                     <mat:Units name="mm">
+                        <mat:Unit>
+                           <mat:Name>mm</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr6">
+                     <mat:Name>weight per piece</mat:Name>
+                     <mat:Units name="kg">
+                        <mat:Unit>
+                           <mat:Name>kg</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr7">
+                     <mat:Name>weight per piece</mat:Name>
+                     <mat:Units name="kg">
+                        <mat:Unit>
+                           <mat:Name>kg</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr8">
+                     <mat:Name>linear density</mat:Name>
+                     <mat:Units name="kg/m">
+                        <mat:Unit>
+                           <mat:Name>kg/m</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+                  <mat:PropertyDetails id="pr9">
+                     <mat:Name>conversion factor to 1 kg</mat:Name>
+                     <mat:Units name="-">
+                        <mat:Unit>
+                           <mat:Name>-</mat:Name>
+                        </mat:Unit>
+                     </mat:Units>
+                  </mat:PropertyDetails>
+               </mat:Metadata>
+            </mat:MatML_Doc>
+         </common:other>
+      </f:dataSetInformation>
+      <f:quantitativeReference>
+         <f:referenceToReferenceFlowProperty>0</f:referenceToReferenceFlowProperty>
+      </f:quantitativeReference>
+   </f:flowInformation>
+   <f:modellingAndValidation>
+      <f:LCIMethod>
+         <f:typeOfDataSet>Product flow</f:typeOfDataSet>
+      </f:LCIMethod>
+   </f:modellingAndValidation>
+   <f:administrativeInformation>
+      <f:publicationAndOwnership>
+         <common:dataSetVersion>00.00.001</common:dataSetVersion>
+      </f:publicationAndOwnership>
+   </f:administrativeInformation>
+   <f:flowProperties>
+      <f:flowProperty dataSetInternalID="0">
+         <f:referenceToFlowPropertyDataSet type="flow property data set" refObjectId="93a60a56-a3c8-11da-a746-0800200b9a66" version="03.00.000">
+            <common:shortDescription xml:lang="en">Mass</common:shortDescription>
+         </f:referenceToFlowPropertyDataSet>
+         <f:meanValue>1.0</f:meanValue>
+      </f:flowProperty>
+   </f:flowProperties>
+</f:flowDataSet>
