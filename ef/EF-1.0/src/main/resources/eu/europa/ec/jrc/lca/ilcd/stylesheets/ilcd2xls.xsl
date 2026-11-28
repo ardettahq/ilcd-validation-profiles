@@ -14,7 +14,7 @@
     <xsl:param name="includeFieldDescriptions" select="true()"/>
     <xsl:param name="includeEnumDescriptions" select="true()"/>
 
-    <xsl:param name="fileName" select="'/Users/oliver.kusche/Projekte/ILCD2XLS/x-sheet-default.xls'"/>
+    <xsl:param name="fileName" select="'x-sheet-default.xls'"/>
 
     <xsl:param name="sourceFile"/>
     <xsl:param name="timeStamp"/>

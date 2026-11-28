@@ -1,3 +1,17 @@
+# ILCD validation profiles
+
+Validation profiles for [ilcd-validation](https://central.sonatype.com/artifact/com.okworx.ilcd.validation/ilcd-validation),
+which validates life cycle assessment datasets in the ILCD format. A profile bundles the XML schemas, validation rules
+(XSLT stylesheets), categories and reference lists for one context, for example a version of the Environmental
+Footprint (`ef/`), ILCD+EPD and the EPD platforms that use it (`epd/`), or the ILCD format itself (`ilcd/`).
+
+The profiles are released to Maven Central under the group ID `com.okworx.ilcd.validation.profiles`.
+
+## License
+
+GNU Lesser General Public License, version 3: see [COPYING.LESSER](COPYING.LESSER) and [COPYING](COPYING).
+Third-party material such as the ILCD schemas and the reference data keeps its own terms, see [NOTICE.md](NOTICE.md).
+
 ## Tests
 
 Profile modules inheriting from `validation-profiles` 1.0.7 or later run tests against their built profile jar with
@@ -8,15 +22,15 @@ messages in their header) in each module's `src/test/resources`. See `profile-te
 
 To release a new version of a profile, change directory to the profile project.
 
-The first command will remove the `-SNAPSHOT` from the version, creates a commit with a git tag ([profile-name]-[version]).
-Then it will create a new commit with the next version and pushs the commits.
-If you want to skip the push you can add `-DpushChanges=flase` to the command:
+The first command will remove the `-SNAPSHOT` from the version, create a commit with a git tag ([profile-name]-[version]).
+Then it will create a new commit with the next version and push the commits.
+If you want to skip the push you can add `-DpushChanges=false` to the command:
 
 ```bash
 mvn release:prepare 
 ```
 
-Now we can perform the actually release. It will checkout the previous commit, sign the artifact and upload to maven central.
+Now perform the actual release. It will check out the previous commit, sign the artifact and upload to maven central.
 In case you skipped the git push, you have to add `-DlocalCheckout=true`:
 
 ```bash
@@ -88,7 +102,7 @@ There are basically three options to create a profile:
 - Extend: The profile uses another profile and overwrites or/and extends files
 - Inclusion: The profile may has own properties / files but it also includes aspects of one or more other profiles
 
-> __Attention__: Before you can use the described arechtype, you have to install it: cd in the `archetype` directory and run `mvn install`.
+> __Attention__: Before you can use the described archetype, you have to install it: cd in the `archetype` directory and run `mvn install`.
 
 ### Independent
 
@@ -113,7 +127,7 @@ the only thing that needs be added is:
 mvn archetype:generate \
     -DarchetypeGroupId=com.okworx.ilcd.validation.profiles \
     -DarchetypeArtifactId=generate-profile \
-    -DgroupdId=com.okworx.ilcd.validation.profiles \
+    -DgroupId=com.okworx.ilcd.validation.profiles \
     -DartifactId=<artifact-id> \
     -Dversion=1.0.0
 ```
@@ -133,7 +147,7 @@ mvn archetype:generate \
     -DartifactId=<artifact-id> \
     -Dversion=1.0.0 \
     -DextendProfile=yes \
-    -DparentProfileGroupdId=com.okworx.ilcd.validation.profiles \
+    -DparentProfileGroupId=com.okworx.ilcd.validation.profiles \
     -DparentProfileArtifactId=<parent-profile-artifactId> \
     -DparentProfileVersion=<parent-profile-version>
 ```
@@ -161,8 +175,8 @@ mvn archetype:generate \
     -DgroupId=com.okworx.ilcd.validation.profiles \
     -DartifactId=<artifact-id> \
     -Dversion=1.0.0 \
-    -DincludeProfile=yes \
-    -DincludedProfileGroupdId=com.okworx.ilcd.validation.profiles \
+    -DincludeProfiles=yes \
+    -DincludedProfileGroupId=com.okworx.ilcd.validation.profiles \
     -DincludedProfileArtifactId= \
     -DincludedProfileVersion= 
  ```
