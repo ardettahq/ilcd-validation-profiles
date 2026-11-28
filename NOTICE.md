@@ -1,5 +1,7 @@
 # Third-party notices
 
+Copyright (c) 2020-2026 ok\*worx
+
 The validation profiles in this repository are licensed under the GNU Lesser General Public License, version 3
 (see `COPYING.LESSER` and `COPYING`), except for the third-party material listed below, which keeps its own copyright
 and terms. The LGPL does not apply to it.

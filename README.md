@@ -5,9 +5,15 @@ which validates life cycle assessment datasets in the ILCD format. A profile bun
 (XSLT stylesheets), categories and reference lists for one context, for example a version of the Environmental
 Footprint (`ef/`), ILCD+EPD and the EPD platforms that use it (`epd/`), or the ILCD format itself (`ilcd/`).
 
-The profiles are released to Maven Central under the group ID `com.okworx.ilcd.validation.profiles`.
+The profiles are maintained by ok\*worx, which becomes [Ardetta GmbH](https://ardetta.net) on 1 January 2027, and are
+released to Maven Central under the group ID `com.okworx.ilcd.validation.profiles`. The `com.okworx` identifiers will
+stay the same after the change, so existing users don't have to change anything.
+
+Contact: developer@okworx.com
 
 ## License
+
+Copyright (c) 2020-2026 ok\*worx
 
 GNU Lesser General Public License, version 3: see [COPYING.LESSER](COPYING.LESSER) and [COPYING](COPYING).
 Third-party material such as the ILCD schemas and the reference data keeps its own terms, see [NOTICE.md](NOTICE.md).
