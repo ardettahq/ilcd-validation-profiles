@@ -39,11 +39,12 @@ and terms. The LGPL does not apply to it.
 
 ## Reference data
 
-- **Where:** the spreadsheets in `reference_data/` and the reference lists compiled from them
-  (`**/src/main/resources/**/reference/*.ser.z`)
+- **Where:** the reference lists (`**/src/main/resources/**/reference/*.ser.z`) and `reference_data/EPD_Reference_data.xlsx`
 - **Origin:**
-  - EF and ILCD elementary flows and characterisation factors (`EF-LCIAMethod_CF(*)`, `ILCD-ref-ElemenFlows-*`):
-    European Commission, JRC, Environmental Footprint reference packages, <https://eplca.jrc.ec.europa.eu/>
+  - EF and ILCD elementary flows and characterisation factors, compiled from the JRC spreadsheets
+    (`EF-LCIAMethod_CF(*)`, `ILCD-ref-ElemenFlows-*`; not part of this repository, see `reference_data/README.md`):
+    European Commission, JRC, Environmental Footprint reference packages,
+    <https://knowledge-for-policy.ec.europa.eu/european-platform-life-cycle-assessment-eplca/life-cycle-data-network-lcdn/reference-package_en>
   - EPD reference objects (`EPD_Reference_data.xlsx`): UUIDs and names of reference datasets (compliance systems,
     LCIA methods, background databases, contacts) as published by their owners
 - **Terms:** EF reference package conditions of use

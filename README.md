@@ -79,7 +79,8 @@ ef$ mvn versions:display-dependency-updates
 ## Reference lists
 
 The reference lists of a profile (`*.ser.z`, e.g. the elementary flows of the EF and ILCD profiles) are created from
-the spreadsheets in `reference_data` with `ReferenceListCreator` of ilcd-validation. After creating or updating an
+spreadsheets with `ReferenceListCreator` of ilcd-validation. The JRC spreadsheets are not part of this repository;
+`reference_data/README.md` says where to get them. After creating or updating an
 elementary flows list, rewrite it so that it compresses better (about a third smaller, same content):
 
 ```bash
