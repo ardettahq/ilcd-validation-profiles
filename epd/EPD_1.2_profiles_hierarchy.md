@@ -9,11 +9,6 @@
 ```plantuml
 
 @startuml
-object "ECO PLATFORM DDR1.1 1.2" as DDR11 {
-- ECO Platform specific rules from
-  Digital Data Requirements (DDR) v1.1
-}
-
 object "ÖKOBAUDAT 1.2" as OBD12 {
 - ÖKOBAUDAT specific rules 
 - ÖKOBAUDAT categories
@@ -37,10 +32,6 @@ object "EN 15804" as EN {
 
 object "EPD Generic 1.2 EN15804" as Gen12EN {
 }
-
-DDR11 *-- Gen12 : Composition
-DDR11 *-- EN : Composition
-
 
 OBD12 *-- Gen12 : Composition
 OBD12 *-- EN : Composition
