@@ -11,6 +11,9 @@ stay the same after the change, so existing users don't have to change anything.
 
 Contact: developer@okworx.com
 
+The source is public so that everyone can see what the profiles check. We don't accept pull requests or issues here;
+please send questions and bug reports to the contact address above.
+
 ## License
 
 Copyright (c) 2020-2026 ok\*worx
