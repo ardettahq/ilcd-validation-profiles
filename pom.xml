@@ -37,7 +37,6 @@
 
     <properties>
 	    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <staging.timeout.minutes>10</staging.timeout.minutes>
         <!-- version of ilcd-validation the profile tests run against; a module can override it -->
         <ilcd-validation.version>3.0.0</ilcd-validation.version>
         <!-- version of the tests run for every profile module, see profile-test-harness/README.md -->
@@ -312,14 +311,4 @@
         <module>test</module>
     </modules>
 
-    <distributionManagement>
-        <snapshotRepository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-        </snapshotRepository>
-        <repository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
-        </repository>
-    </distributionManagement>
 </project>
