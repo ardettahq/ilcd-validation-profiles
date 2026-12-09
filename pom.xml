@@ -7,7 +7,7 @@
 
     <name>ILCD validation profiles</name>
     <description>validation profiles to be used together with com.okworx.ilcd.validation.ilcd-validation</description>
-    <url>https://bitbucket.org/okusche/ilcdvalidation-profiles</url>
+    <url>https://github.com/ardettahq/ilcd-validation-profiles</url>
 
     <organization>
         <name>ok*worx</name>
@@ -29,9 +29,9 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
-        <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
-        <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
+        <connection>scm:git:https://github.com/ardettahq/ilcd-validation-profiles.git</connection>
+        <developerConnection>scm:git:https://github.com/ardettahq/ilcd-validation-profiles.git</developerConnection>
+        <url>https://github.com/ardettahq/ilcd-validation-profiles</url>
         <tag>validation-profiles-1.0.0</tag>
     </scm>
 

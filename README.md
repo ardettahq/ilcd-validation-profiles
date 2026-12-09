@@ -43,19 +43,8 @@ In case you skipped the git push, you have to add `-DlocalCheckout=true`:
 mvn release:perform
 ```
 
-Note: the credentials for the Bitbucket repo need to be stored in the ~/.m2/settings.xml file:
-
-```xml
-<settings>  
-   <servers>  
-      <server>
-         <id>bitbucket</id>  
-         <username>myUser</username>  
-         <password>myPassword</password>  
-      </server>   
-   </servers>
-</settings>
-```
+Note: the release plugin pushes to the GitHub repo over HTTPS with git's own credentials, for example after
+`gh auth setup-git`.
 
 ## Releasing a parent POM
 

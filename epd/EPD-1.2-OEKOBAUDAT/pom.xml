@@ -76,9 +76,9 @@
 	</dependencies>
 
     <scm>
-        <connection>scm:git:https://bitbucket.org/okusche/ilcdvalidation-profiles.git</connection>
-        <developerConnection>scm:git:https://okusche@bitbucket.org/okusche/ilcdvalidation-profiles.git</developerConnection>
-        <url>https://bitbucket.org/okusche/ilcdvalidation-profiles.git</url>
+        <connection>scm:git:https://github.com/ardettahq/ilcd-validation-profiles.git</connection>
+        <developerConnection>scm:git:https://github.com/ardettahq/ilcd-validation-profiles.git</developerConnection>
+        <url>https://github.com/ardettahq/ilcd-validation-profiles</url>
         <tag>EPD-1.2-OEKOBAUDAT-1.7.1</tag>
     </scm>
 </project>
