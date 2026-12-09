@@ -15,8 +15,6 @@
     <modules>
         <module>EPD-1.1-Generic</module>
         <module>EPD-1.1-IBU.data</module>
-        <module>EPD-1.1-EPDItaly</module>
-        <module>EPD-1.1-EPDNorway</module>
         <module>EPD-1.1-OEKOBAUDAT</module>
         <module>EPD-1.1-InData_2018</module>
         <module>EPD-1.2-Generic</module>
@@ -28,7 +26,6 @@
         <module>EPD-1.2-Generic-EN15804</module>
         <module>EPD-1.2-OEKOBAUDAT</module>
         <module>EPD-1.2-OEKOBAUDAT_A1</module>
-        <module>EPD-1.2-EPDNorway_A1</module>
         <module>EPD-1.2-ECOPLATFORM_DDR_1.1</module>
         <module>EPD-1.2-ECOPLATFORM_Baseline</module>
   </modules>
