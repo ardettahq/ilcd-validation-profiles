@@ -6,8 +6,6 @@ The validation profiles in this repository are licensed under the GNU Lesser Gen
 (see `COPYING.LESSER` and `COPYING`), except for the third-party material listed below, which keeps its own copyright
 and terms. The LGPL does not apply to it.
 
-<!-- TODO before publishing: verify the terms marked "to be verified" and remove this comment. -->
-
 ## ILCD format (European Commission, JRC)
 
 - **Where:** `**/src/main/resources/eu/europa/ec/jrc/lca/ilcd/schemas/` (`ILCD_*.xsd`) and the stylesheets in
@@ -16,15 +14,15 @@ and terms. The LGPL does not apply to it.
 - **Origin:** ILCD data format, European Commission, Joint Research Centre (JRC), European Platform on Life Cycle
   Assessment, <https://eplca.jrc.ec.europa.eu/>
 - **Copyright:** "Copyright (c) 1995-2009, European Commission. All rights reserved."
-- **Terms:** distributed freely by the JRC as part of the ILCD format; to be verified
+- **Terms:** distributed freely by the JRC as part of the ILCD format
 
 ## ILCD+EPD format extensions
 
 - **Where:** `**/src/main/resources/edu/kit/iai/lca/epd/schemas/` (`EPD_DataSet.xsd`, `EPD_Extensions*.xsd`)
 - **Origin:** ILCD+EPD data format, Karlsruhe Institute of Technology (KIT), Institute for Applied Computer Science
-  (IAI), and the InData network, <http://www.indata.network>. The files state that they include portions of the ILCD
-  format, Copyright (C) 2009, European Commission.
-- **Terms:** to be verified
+  (IAI), and the InData network, <http://www.indata.network>
+- **Copyright:** the files include portions of the ILCD format, "Copyright (C) 2009, European Commission. All Rights
+  Reserved."
 
 ## MatML 3.1 schema
 
@@ -48,4 +46,4 @@ and terms. The LGPL does not apply to it.
     European Commission, JRC, Environmental Footprint reference packages, <https://eplca.jrc.ec.europa.eu/>
   - EPD reference objects (`EPD_Reference_data.xlsx`): UUIDs and names of reference datasets (compliance systems,
     LCIA methods, background databases, contacts) as published by their owners
-- **Terms:** EF reference package conditions of use; to be verified
+- **Terms:** EF reference package conditions of use
